@@ -107,6 +107,13 @@ export function matchSeoRoute(pathname) {
 // Per-route metadata (title/description/canonical/JSON-LD/view HTML)
 // ---------------------------------------------------------------------
 
+// Hand-written <title> overrides for newly added, not-yet-scored operators.
+const OPERATOR_TITLE_OVERRIDES = {
+  "vega-bet": "Vega.bet Sportsbook Review: Licence, KYC & Complaints",
+  "trustdice": "Trust Dice Sportsbook Review: Licensing, Withdrawals & Complaints",
+  "jb-com": "JB.COM Sportsbook Review: Licence, Verification & Complaints",
+};
+
 function operatorMeta(op) {
   const jsonLd = [
     breadcrumb([
@@ -120,8 +127,10 @@ function operatorMeta(op) {
   const faq = faqJsonLd(op);
   if (faq) jsonLd.push(faq);
   return {
-    title: `${op.name} Review — Trust Score, KYC & Complaints | CryptoBetGrade`,
-    description: `${op.name} reviewed: Trust Score ${op.score ?? "—"}/10, ${op.complaintStats.total} reported complaints, licensing, KYC stance, and payout reliability — independently assessed by CryptoBetGrade. Read visitor complaints and reviews, or submit your own.`,
+    title: OPERATOR_TITLE_OVERRIDES[op.id] ? `${OPERATOR_TITLE_OVERRIDES[op.id]} | CryptoBetGrade` : `${op.name} Review — Trust Score, KYC & Complaints | CryptoBetGrade`,
+    description: op.score == null
+      ? `${op.name}: not yet scored by CryptoBetGrade. Licensing and verification notes, ${op.complaintStats.total} reported complaint${op.complaintStats.total === 1 ? "" : "s"} and sources. Payouts were not tested. Read visitor complaints and reviews, or submit your own.`
+      : `${op.name} reviewed: Trust Score ${op.score}/10, ${op.complaintStats.total} reported complaints, licensing, KYC stance, and payout reliability — independently assessed by CryptoBetGrade. Read visitor complaints and reviews, or submit your own.`,
     canonicalPath: `/sportsbooks/${op.id}`,
     viewHtml: op.overviewHtml,
     jsonLd,

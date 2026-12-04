@@ -204,6 +204,9 @@ const KEY_CONS = {
   "Chancer": ["Corporate identity is inconsistently documented — reviewers name it both \"Chancer Group Ltd.\" (Belize) and \"Chancer Group N.V.\" (Curaçao-style), with one source calling the operator name \"not public\"","Restricted-country list varies wildly by source, from a narrow \"Ohio only\" claim to a broader 15+-country list including the US, UK and EU","Anjouan (Comoros) licensing is a lower-tier jurisdiction with materially less oversight than MGA or UKGC","Domain-reputation scanners (ScamAdviser, Gridinsoft) flag chancer1.xyz with a low automated trust score — a domain-risk signal, not a confirmed player complaint, but worth disclosing"],
   "Kings Game": ["Very new operator (launched early 2026); eight public complaints found so far, with recurring disputes over withheld balances after sportsbook-rule or verification reviews","Anjouan licensing is a lower-tier jurisdiction with materially less oversight than MGA or UKGC","Welcome bonus terms reported inconsistently across sources (up to 500% across four stages in one place, a flat 100% match in another, within the same review)","Operator's own site could not be directly fetched during this research — figures are drawn from a third-party, commission-linked review (BitDegree) and press coverage"],
   "Jack": ["Rebranded from Jackbit to Jack.com on 29 May 2026 — too recent to have an independent complaint record under the new name","Curaçao licence (OGL/2024/1562/1139) is a lower-tier jurisdiction than MGA or UKGC","Jack's own current bonus/KYC terms could not be directly fetched during this research; figures are drawn from the rebrand press release and third-party coverage"],
+  "Vega.bet": ["Payouts not tested by CryptoBetGrade; no Trust Score yet","Terms allow identity and address checks before withdrawals or later, possibly including a selfie or call","One open public dispute: a ~909 USDT balance, with only a 355 USDT deposit refund announced (payout not confirmed)"],
+  "Trust Dice": ["Two separate licence records for the same domain (Curaçao and Anjouan); public records do not show which applies to a given customer","Published policy: withdrawals need a 10 USDT minimum deposit and 5× deposit wagering","Payouts not tested by CryptoBetGrade; no Trust Score yet"],
+  "JB.COM": ["Its AML page contains conflicting operator and licence references","Withdrawal verification process not independently confirmed","Payouts not tested by CryptoBetGrade; no Trust Score yet"],
   "RioBet": ["Dual Curaçao + Anjouan licensing (unusual)","High complaint volume (73 logged)"],
   "Betcoin.ag": ["Governing-law and licensing claims are inconsistent across its own materials — Curaçao, Costa Rica and Anjouan (Comoros) have all been cited at different times, with no licence number independently verified against a regulator","Its own Terms of Service formally ban the entire United States, yet third-party geo-block listings name only Ohio — a discrepancy consistent with continued informal accessibility to US bettors","Recurring pattern of post-win account suspensions over discretionary fraud, collusion or arbitrage accusations that the operator did not always substantiate with evidence when the player asked","Large wins (25+ BTC) are reportedly paid out over ten monthly installments rather than as a lump sum, per LCB's own testing","Account may be closed for arbitrage betting"],
   "Bspin.io": ["Restricted-country information conflicts across third-party sources — one review excludes the US and UK, another does not, and Bspin's own Terms could not be directly retrieved to resolve it","Bonus wagering requirements are reported inconsistently (10x/35x/45x depending on source and date)","A 13.7 BTC balance lockout after a large win remains unresolved on AskGamblers, alongside a separate KYC-triggered withdrawal delay with no firm timeframe given to the player"],
@@ -576,6 +579,21 @@ const BONUS_KYC_CHECKLIST = {
     { ok: false, text: "Only months old under the Jack.com name (rebranded 29 May 2026) — too recent for an independent complaint record to judge against" },
     { ok: false, text: "Curaçao licence (OGL/2024/1562/1139) is a lower-tier jurisdiction than MGA or UKGC" },
     { ok: false, text: "KYC policy not independently confirmed for Jack specifically during this research" }
+  ],
+  "Vega.bet": [
+    { ok: false, text: "Anjouan B2C licence ALSI-202504021-FI1 — a lower-tier jurisdiction than MGA or UKGC" },
+    { ok: false, text: "Terms allow identity and address checks before withdrawals or later in the account relationship; a selfie or call may be requested" },
+    { ok: false, text: "Payouts not tested by CryptoBetGrade" }
+  ],
+  "Trust Dice": [
+    { ok: false, text: "Curaçao licence OGL/2024/664/0280 (Satoshi Gaming Group N.V.) — a lower-tier jurisdiction than MGA or UKGC; the same domain also appears on Anjouan's register under a different entity" },
+    { ok: false, text: "Published policy: withdrawals require a 10 USDT minimum deposit (or equivalent) and a 5× deposit wagering requirement" },
+    { ok: false, text: "Identity checks may apply — not guaranteed no-KYC" }
+  ],
+  "JB.COM": [
+    { ok: true, text: "Curaçao Gaming Authority certificate lists Zozo Technology B.V. (registration 165255), licence OGL/2024/1519/0809, as active" },
+    { ok: false, text: "AML page contains conflicting operator and licence references" },
+    { ok: false, text: "Withdrawal verification process not independently confirmed" }
   ],
   "RioBet": [
     { ok: false, text: "35x wagering requirement is reported on most current welcome-bonus offers" },
@@ -1146,6 +1164,30 @@ const PROFILE_SIDEBAR = {
     minDeposit: "Not independently confirmed",
     cryptocurrencies: "~17 cryptocurrencies, plus Visa/Mastercard and Apple Pay/Google Pay to purchase crypto",
     source: "globenewswire.com; cryptoslate.com; coincodex.com (operator press release and third-party coverage — Jack's own current Terms page not directly fetched)", checked: "2026-11-02"
+  },
+  "Vega.bet": {
+    license: "Anjouan — B2C licence ALSI-202504021-FI1 per Anjouan's public register; terms identify GravityGroup Ltd (Belize registration 000046985)",
+    launched: "Not independently confirmed",
+    welcomeBonus: "Not independently confirmed",
+    minDeposit: "Not independently confirmed",
+    cryptocurrencies: "Cryptocurrency payments supported (currencies not itemised here)",
+    source: "vega.bet (terms and conditions); anjouangaming.com (licence register)", checked: "2026-12-04"
+  },
+  "Trust Dice": {
+    license: "Curaçao — certificate lists Satoshi Gaming Group N.V. (registration 151832), licence OGL/2024/664/0280; Anjouan's register separately lists the same domain under Satoshi Labs Ltd, licence ALSI-202605020-FI1",
+    launched: "Not independently confirmed",
+    welcomeBonus: "Not independently confirmed",
+    minDeposit: "10 USDT or equivalent minimum deposit to withdraw (operator's published policy, not tested)",
+    cryptocurrencies: "Crypto withdrawals supported (currencies not itemised here)",
+    source: "help.trustdice.win; cert.cga.cw; anjouangaming.com", checked: "2026-12-04"
+  },
+  "JB.COM": {
+    license: "Curaçao — Curaçao Gaming Authority certificate lists Zozo Technology B.V. (registration 165255), licence OGL/2024/1519/0809 as active",
+    launched: "Not independently confirmed",
+    welcomeBonus: "Not independently confirmed",
+    minDeposit: "Not independently confirmed",
+    cryptocurrencies: "Crypto casino offered alongside the sportsbook (currencies not itemised here)",
+    source: "cert.cga.cw; jb.com (terms and AML pages)", checked: "2026-12-04"
   },
   "RioBet": {
     license: "Curaçao Gaming Authority (CGA), certificate No. OGL/2024/552/0560, per Casino Guru's live licence-check widget; the same page also shows a concurrent Anjouan (Comoros) licence, No. ALSI-202507034-FI2 — an unusual dual-licence structure.",
@@ -1729,6 +1771,21 @@ const PROFILE_STATS = {
     markets: "Sportsbook (pre-match & live, many sports, esports, racing) with Bet Builder, Edit Bet and cash-out; casino also offered per CryptoSlate",
     oddsFormat: null, maxWin: null, support: "Live chat, 24/7 (per CryptoSlate review)", mobileApp: null,
     source: "cryptoslate.com; globenewswire.com", checked: "2026-11-02"
+  },
+  "Vega.bet": {
+    markets: "Online casino combined with a sportsbook",
+    oddsFormat: null, maxWin: null, support: null, mobileApp: null,
+    source: "vega.bet", checked: "2026-12-04"
+  },
+  "Trust Dice": {
+    markets: "Sports and esports betting",
+    oddsFormat: null, maxWin: null, support: null, mobileApp: null,
+    source: "trustdice.win", checked: "2026-12-04"
+  },
+  "JB.COM": {
+    markets: "Separate sportsbook alongside a crypto casino",
+    oddsFormat: null, maxWin: null, support: null, mobileApp: null,
+    source: "jb.com", checked: "2026-12-04"
   },
   "Betcoin.ag": {
     markets: "Casino, live casino, sportsbook (40+ sports)",
@@ -2502,6 +2559,15 @@ const COMPLAINT_REPORTS = {
   ], note:"These are player allegations from public platforms. Platform outcomes and operator responses are shown with each case, and a platform label such as Resolved does not by itself mean the player received the disputed funds. Casino Guru's Kings Game page showed no relevant complaints when checked on 4 Nov 2026." },
   "Jack": { items: [
   ], note:"Jack is a very recent rebrand (from Jackbit, completed 29 May 2026) with no substantiated player complaint found under the Jack.com name in the indexed public record at the time of this research. This does not cover any complaint history that may exist under the prior Jackbit brand, which was not separately reconciled here." },
+  "Vega.bet": { items: [
+    { id:"cvega1", title:"Account blocked with about 909 USDT in balance; deposit-only refund announced", category:"Sportsbook", issueTag:"Funds locked in betting-integrity review", priority:"B", amount:"~909 USDT", status:"Open — disputed", payoutOutcome:"Not confirmed", verified:false, source:"Bitcointalk", sourceUrl:"https://bitcointalk.org/index.php?topic=5598868.0", whatHappened:"Opened 4 November 2026 on Bitcointalk. The player reported that the account was blocked after a withdrawal request and disputed the operator's explanation. Vega.bet cited its internal risk review and its sportsbook provider's assessment of the player's betting patterns (side markets and value targeting) and said it would return only the original 355 USDT deposit. On 1 December 2026 Vega.bet said that refund was underway. No public receipt or full payout was confirmed in the thread at the time checked (latest page: https://bitcointalk.org/index.php?topic=5598868.60). The ~909 USDT figure is the disputed balance, not a confirmed loss, and includes the 355 USDT deposit. This is a public complaint backed by statements from both sides, without independent adjudication.", operatorReason:"Internal risk review and the sportsbook provider's assessment of the player's betting patterns; the player disputes this explanation" }
+  ], note:"A public complaint is not a verified allegation. This case is based on public statements from both sides in a Bitcointalk thread; no independent mediator has ruled on it. Checked 4 December 2026." },
+  "Trust Dice": { items: [
+    { id:"ctd1", title:"2,138 USDT sportsbook balance restored after review", category:"Sportsbook", issueTag:"Funds locked in betting-integrity review", priority:"C", amount:"2,138 USDT", status:"Closed — paid according to both parties", payoutOutcome:"Paid according to both parties", verified:false, source:"Bitcointalk", sourceUrl:"https://bitcointalk.org/index.php?topic=5425888.0", whatHappened:"Opened 5 December 2022. The player reported that an 800 USDT balance and a 1,338 USDT pending withdrawal were frozen. The operator said it revisited the decision with its sportsbook provider, unblocked the account and approved the withdrawal. The player's updated post confirmed receipt and reported an additional 100 USDT in compensation, which is not included in the amount shown. There was no independent mediation.", operatorReason:"Decision revisited with the sportsbook provider; account unblocked and withdrawal approved" }
+  ], note:"A public complaint is not a verified allegation. This 2022 case was closed with payment confirmed by both the player and the operator, based on a Bitcointalk thread; no independent mediator was involved." },
+  "JB.COM": { items: [
+    { id:"cjb1", title:"$2,400 withdrawal delay; payout not established", category:"Unknown", issueTag:"Withdrawal delayed / stuck", priority:"C", amount:"$2,400", status:"Closed — no player follow-up", payoutOutcome:"Unknown", verified:false, source:"Casino Guru", sourceUrl:"https://casino.guru/complaints/jb-com-casino-withdrawal-of-player-s-winnings-has", whatHappened:"Filed 5 December 2025 and closed 2 January 2026. Casino Guru closed the case after the player stopped responding. No payout was confirmed and no public operator response appears in the case. The product involved (casino or sportsbook) is not established here, so this is not counted as a sportsbook dispute.", operatorReason:"Not stated in the case" }
+  ], note:"A closed complaint is not necessarily a paid one: this case was closed without player follow-up and the outcome is unknown." },
   "RioBet": { items: [
     { id:"crio1", title:"€918 deposit not credited for nine days", category:"Account", issueTag:"Deposit not credited / payment-processing dispute", priority:"B", amount:"€918", status:"Unresolved", verified:true, source:"AskGamblers", sourceUrl:"https://www.askgamblers.com/casino-complaints/riobet-casino-deposit-delayed-for-9-days", whatHappened:"A player said a €918 deposit remained uncredited for nine days, with RioBet repeatedly saying it was waiting on the payment system. This is the only unresolved case among AskGamblers' nine indexed complaints against RioBet.", operatorReason:"RioBet said the deposit was pending confirmation from the payment processor" },
     { id:"crio2", title:"$3,557 in withdrawal attempts repeatedly failed across payment methods", category:"Account", issueTag:"Withdrawal repeatedly failed / payment-processing dispute", priority:"B", amount:"$3,557", status:"Resolved", verified:true, source:"AskGamblers", sourceUrl:"https://www.askgamblers.com/casino-complaints/riobet-casino-withdrawal-failed-couple-times", whatHappened:"A player reported 16 days of rejected or failed withdrawal attempts across card, Skrill and crypto payment methods. AskGamblers' indexed record shows the complaint was ultimately resolved.", operatorReason:"Not stated in the indexed source" },
@@ -2910,6 +2976,18 @@ const COMPANY_INFO = {
     overview: "Jack (jack.com) is a crypto sportsbook and casino operated by Data Link Digital B.V. under a Curaçao Gaming Authority licence, OGL/2024/1562/1139. It launched as Jackbit in 2022 and completed a rebrand to Jack.com on 29 May 2026 alongside a platform overhaul (\"Volume 2.0\"/\"Wallet 2.0\") covering payment infrastructure, transaction tracking, navigation and security; the company says existing Jackbit accounts carried over without disruption. The sportsbook covers pre-match and live betting across many sports plus esports and racing, with Bet Builder, Edit Bet and cash-out on eligible tickets, deposits/withdrawals in roughly 17 cryptocurrencies, and card on-ramps (Visa/Mastercard, Apple Pay, Google Pay). Because the Jack.com brand is only months old, no substantiated player complaint was found specifically under that name in the indexed public record at the time of this research; this does not cover any complaint history that may exist under the prior Jackbit brand, which was not separately reconciled here.",
     ownership: { parent: "Data Link Digital B.V.", jurisdiction: "Curaçao — Curaçao Gaming Authority licence OGL/2024/1562/1139", related: "Formerly operated as Jackbit (rebranded to Jack.com, 29 May 2026)" }
   },
+  "Vega.bet": {
+    overview: "Vega.bet combines an online casino with a sportsbook and supports cryptocurrency payments. Its terms identify GravityGroup Ltd (Belize registration 000046985). Anjouan's public register lists vega.bet under B2C licence ALSI-202504021-FI1. The terms allow identity and address checks before withdrawals or later during the account relationship; further verification may include a selfie or a call. CryptoBetGrade did not test payouts, so the operator has no Trust Score yet.",
+    ownership: { parent: "GravityGroup Ltd (Belize registration 000046985), per the operator's terms", jurisdiction: "Anjouan — B2C licence ALSI-202504021-FI1, per Anjouan's public register", related: "Not established in the indexed public record" }
+  },
+  "Trust Dice": {
+    overview: "Trust Dice offers sports and esports betting and supports crypto withdrawals. Curaçao's certificate lists Satoshi Gaming Group N.V. (registration 151832), licence OGL/2024/664/0280. Anjouan's register separately lists the same domain under Satoshi Labs Ltd, licence ALSI-202605020-FI1. The two entities are distinct, and the public records do not establish which contract or licence applies to a particular customer. Identity checks may apply; the operator is not described here as guaranteed no-KYC. Its help centre says withdrawals require a minimum deposit of 10 USDT or equivalent and a 5× deposit wagering requirement — this is its published policy, not a tested payout result. The operator has no Trust Score yet.",
+    ownership: { parent: "Satoshi Gaming Group N.V. (Curaçao, registration 151832) and, separately on Anjouan's register, Satoshi Labs Ltd", jurisdiction: "Curaçao licence OGL/2024/664/0280 and, separately, Anjouan licence ALSI-202605020-FI1 for the same domain; which applies to a given customer is not established", related: "Not established in the indexed public record" }
+  },
+  "JB.COM": {
+    overview: "JB.COM offers a separate sportsbook alongside a crypto casino. Its Curaçao Gaming Authority certificate identifies Zozo Technology B.V. (registration 165255) and lists licence OGL/2024/1519/0809 as active. Its AML page contains conflicting operator and licence references, so JB.COM's specific withdrawal verification process was not independently confirmed. The disputed Anjouan licence is not assigned to JB.COM, and no common ownership with any other brand is inferred from overlapping policy text. The operator has no Trust Score yet.",
+    ownership: { parent: "Zozo Technology B.V. (Curaçao, registration 165255), per the CGA certificate", jurisdiction: "Curaçao — Curaçao Gaming Authority licence OGL/2024/1519/0809 (active per certificate); the AML page's operator and licence references conflict", related: "Not established; no common ownership with another brand is inferred" }
+  },
   "RioBet": {
     overview: "RioBet (riobet.com) is a crypto and fiat casino/sportsbook operating since 2014, per Casino Guru and AskGamblers. It holds a dual-licence structure — a Curaçao Gaming Authority (CGA) certificate, No. OGL/2024/552/0560, alongside a concurrent Anjouan (Comoros) licence, No. ALSI-202507034-FI2, per Casino Guru's live licence-check widget, an unusual arrangement not seen on most operators in this database. Its complaint record is comparatively favorable for its size: AskGamblers shows 8 of 9 indexed complaints resolved, with a €918 deposit that went uncredited for nine days as the sole case still shown unresolved. Casino Guru separately tallies 73 total complaints (24 resolved, 48 rejected) — a high raw volume, though the large majority are closed rather than left open.",
     ownership: { parent: "Operating entity not independently confirmed beyond the RioBet brand itself, per the indexed third-party sources", jurisdiction: "Dual-licensed: Curaçao Gaming Authority (CGA) certificate No. OGL/2024/552/0560, and a concurrent Anjouan (Comoros) licence No. ALSI-202507034-FI2, per Casino Guru's live licence-check widget", related: "Not established in the indexed public record" }
@@ -3269,6 +3347,21 @@ const TERMS_INFO = {
     bonus: { text: "The rebrand press release and third-party coverage describe a welcome offer refunding a player's first losing qualifying bet as a free bet up to $100, plus a tiered Rakeback VIP Club (Rookie to Legend). Jack's own current bonus Terms could not be directly fetched during this research.", source: "globenewswire.com; cryptoslate.com (operator press release and third-party coverage — operator's own terms not directly fetched)", checked: "2026-11-02" },
     withdrawal: { text: "No independent withdrawal-speed or payout-delay pattern was found in the indexed public record under the Jack.com name; the May 2026 rebrand's \"Wallet 2.0\" upgrade is described as improving deposit/withdrawal flow and transaction visibility, per the operator's own press release.", source: "globenewswire.com (operator press release — third-party coverage not yet available under the new name)", checked: "2026-11-02" },
     kyc: { text: "Jack's KYC policy was not directly confirmed during this research; Curaçao-licensed crypto sportsbooks of this type typically require no verification to deposit and play, with checks triggered at withdrawal — treated here as conditional pending direct confirmation.", source: "Inferred from licensing/operator category — not independently confirmed for Jack specifically", checked: "2026-11-02" }
+  },
+  "Vega.bet": {
+    bonus: { text: "Not reviewed.", source: "", checked: "" },
+    withdrawal: { text: "Payouts were not tested by CryptoBetGrade. See the open public dispute listed under Complaints.", source: "bitcointalk.org (player and operator statements)", checked: "2026-12-04" },
+    kyc: { text: "The terms allow identity and address checks before withdrawals or later during the account relationship; further verification may include a selfie or a call.", source: "vega.bet/en/terms-and-conditions", checked: "2026-12-04" }
+  },
+  "Trust Dice": {
+    bonus: { text: "Not reviewed.", source: "", checked: "" },
+    withdrawal: { text: "The help centre says withdrawals require a minimum deposit of 10 USDT or equivalent and a 5× deposit wagering requirement. This is the operator's published policy, not a tested payout result.", source: "help.trustdice.win/en/articles/3357672-how-to-withdraw", checked: "2026-12-04" },
+    kyc: { text: "Identity checks may apply. The operator is not described here as guaranteed no-KYC.", source: "Not independently confirmed", checked: "2026-12-04" }
+  },
+  "JB.COM": {
+    bonus: { text: "Not reviewed.", source: "", checked: "" },
+    withdrawal: { text: "JB.COM's specific withdrawal verification process was not independently confirmed; its AML page contains conflicting operator and licence references.", source: "jb.com/help/aml", checked: "2026-12-04" },
+    kyc: { text: "Not independently confirmed — the AML page's operator and licence references conflict.", source: "jb.com/help/aml", checked: "2026-12-04" }
   },
   "RioBet": {
     bonus: { text: "100% up to $750 plus bonus spins per AskGamblers' current listing; other sources cite up to €500 or $1,000. Wagering reported around 30x-35x — terms vary by source/region.", source: "askgamblers.com; casino.guru (third-party)", checked: "2026-09-06" },
