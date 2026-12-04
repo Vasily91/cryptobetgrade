@@ -648,23 +648,23 @@ html[data-theme="dark"] .complaints-cta{background:linear-gradient(145deg,rgba(5
 <main class="complaints-main cbg-dashboard"><div class="wrap">
   <div class="stat-strip cbg-stats" id="statStrip">
     <div class="stat-tile"><div class="stat-label">Complaints tracked</div><div class="stat-value" id="statTotal">—</div><div class="stat-sub" id="statTotalSub">across 65 operators</div></div>
-    <div class="stat-tile"><div class="stat-label">Unresolved</div><div class="stat-value bad" id="statUnresolved">—</div><div class="stat-sub" id="statUnresolvedSub">—</div></div>
-    <div class="stat-tile"><div class="stat-label">Resolved</div><div class="stat-value good" id="statResolved">—</div><div class="stat-sub" id="statResolvedSub">—</div></div>
+    <div class="stat-tile"><div class="stat-label">Open</div><div class="stat-value bad" id="statUnresolved">—</div><div class="stat-sub" id="statUnresolvedSub">—</div></div>
+    <div class="stat-tile"><div class="stat-label">Closed</div><div class="stat-value good" id="statResolved">—</div><div class="stat-sub" id="statResolvedSub">—</div></div>
     <div class="stat-tile"><div class="stat-label">Approx. disputed amount*</div><div class="stat-value" id="statAmount">—</div><div class="stat-sub" id="statAmountSub">—</div></div>
   </div>
   <p class="strip-caption">*Only complaints with a single clearly stated USD/EUR/GBP figure. Not a total confirmed loss.</p>
   <div class="cbg-layout">
     <div class="cbg-maincol">
-      <div class="cbg-heading-row"><div><h2>Browse complaints</h2><p>Search the full complaint database or filter by issue and outcome.</p></div></div>
+      <div class="cbg-heading-row"><div><h2>Browse complaints</h2><p>Search tracked complaints or filter by issue and case status. Closed does not mean the player was paid.</p></div></div>
       <div class="explorer-shell">
         <div class="explorer-toolbar">
           <div class="explorer-search"><span>&#128269;</span><input type="text" id="complaintSearch" placeholder="Search sportsbook or complaint…"></div>
           <div class="explorer-control cs-control" id="categoryControl"><label>Issue type</label><button type="button" class="cs-trigger" aria-expanded="false"><span class="cs-trigger-label">All types</span><svg class="cs-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="cs-menu" id="categoryMenu"></div></div>
-          <div class="explorer-control cs-control" id="statusControl"><label>Status</label><button type="button" class="cs-trigger" aria-expanded="false"><span class="cs-trigger-label">All statuses</span><svg class="cs-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="cs-menu"><div class="cs-option is-active" data-value="">All statuses</div><div class="cs-option" data-value="bad">Unresolved</div><div class="cs-option" data-value="good">Resolved</div><div class="cs-option" data-value="neutral">Unclear</div></div></div>
+          <div class="explorer-control cs-control" id="statusControl"><label>Status</label><button type="button" class="cs-trigger" aria-expanded="false"><span class="cs-trigger-label">All statuses</span><svg class="cs-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="cs-menu"><div class="cs-option is-active" data-value="">All statuses</div><div class="cs-option" data-value="open">Open</div><div class="cs-option" data-value="closed">Closed</div><div class="cs-option" data-value="unknown">Unclear</div></div></div>
           <div class="explorer-control cs-control" id="sortControl"><label>Sort by</label><button type="button" class="cs-trigger" aria-expanded="false"><span class="cs-trigger-label">Amount (high→low)</span><svg class="cs-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="cs-menu"><div class="cs-option is-active" data-value="amount-desc">Amount (high→low)</div><div class="cs-option" data-value="operator-asc">Sportsbook (A→Z)</div></div></div>
           <button type="button" class="reset-btn" id="resetFilters">Reset</button>
         </div>
-        <div class="explorer-summary"><div><span>Showing</span><b id="summaryShown">—</b></div><div><span>Unresolved in view</span><b id="summaryUnresolved">—</b></div><div><span>Approx. amount in view</span><b id="summaryAmount">—</b></div></div>
+        <div class="explorer-summary"><div><span>Showing</span><b id="summaryShown">—</b></div><div><span>Open in view</span><b id="summaryUnresolved">—</b></div><div><span>Approx. amount in view</span><b id="summaryAmount">—</b></div></div>
         <div style="overflow-x:auto"><table class="complaints-table"><thead><tr><th>Sportsbook</th><th>Complaint</th><th>Amount</th><th>Status</th><th>Source</th><th></th></tr></thead><tbody id="complaintsRows"></tbody></table></div>
         <div class="explorer-pagination"><button type="button" id="pagePrev">&larr; Prev</button><span id="pageLabel">Page 1</span><button type="button" id="pageNext">Next &rarr;</button></div>
         <div class="explorer-footnote"><div class="info-dot">i</div><p>Every case is also visible on the operator profile. Verified cases were corroborated beyond the original report; other cases remain clearly marked as single-source reports. <a href="methodology.html" style="color:var(--brand-dark);font-weight:700">How it works</a>.</p></div>
@@ -672,7 +672,7 @@ html[data-theme="dark"] .complaints-cta{background:linear-gradient(145deg,rgba(5
     </div>
     <aside class="cbg-side">
 <div class="cbg-card"><div class="cbg-card-title"><b>Complaints by issue</b><span>All cases</span></div><div class="chain-bars" id="categoryBars" style="border:0!important;padding:0!important"></div></div>
-      <div class="cbg-card"><div class="cbg-card-title"><b>Complaints by status</b><span>Outcome</span></div><div class="share-chart" style="border:0!important;padding:0!important"><div class="share-donut" id="statusDonut"><div class="share-center"><strong id="donutPct">—</strong><span>unresolved</span></div></div><div class="share-legend" id="statusLegend"></div></div></div>
+      <div class="cbg-card"><div class="cbg-card-title"><b>Complaints by status</b><span>Outcome</span></div><div class="share-chart" style="border:0!important;padding:0!important"><div class="share-donut" id="statusDonut"><div class="share-center"><strong id="donutPct">—</strong><span>open</span></div></div><div class="share-legend" id="statusLegend"></div></div></div>
       <div class="rank-panel"><div class="rank-head"><div><b>Most complained sportsbooks</b><span>BY CASES TRACKED</span></div></div><div id="leaderboardRows"></div></div>
       <div class="complaints-cta"><div><span class="eyebrow">HELP IMPROVE THE DATABASE</span><h2>Have a complaint?</h2><p>Send us the case. We verify what we can before adding it to an operator record.</p></div><a href="file-a-complaint.html" class="btn" onclick="return cbgFileComplaintNavClick()">File a complaint &rarr;</a></div>
     </aside>
@@ -818,7 +818,7 @@ function renderHero(){
 }
 
 function renderStats(){
-  const bad = CX.statusCounts.bad, good = CX.statusCounts.good, total = CX.totalComplaints;
+  const bad = CX.statusCounts.open, good = CX.statusCounts.closed, total = CX.totalComplaints;
   document.getElementById("statTotal").textContent = total.toLocaleString();
   document.getElementById("statTotalSub").textContent = `across ${CX.totalOperators} operators`;
   document.getElementById("statUnresolved").textContent = bad.toLocaleString();
@@ -831,7 +831,7 @@ function renderStats(){
 
 function renderDonut(){
   const total = CX.totalComplaints;
-  const bad = CX.statusCounts.bad, good = CX.statusCounts.good, neutral = CX.statusCounts.neutral;
+  const bad = CX.statusCounts.open, good = CX.statusCounts.closed, neutral = CX.statusCounts.unknown;
   const badPct = bad/total*100, goodPct = good/total*100, neutralPct = neutral/total*100;
   const colors = isDark() ? DONUT_COLORS_DARK : DONUT_COLORS;
   const donut = document.getElementById("statusDonut");
@@ -839,8 +839,8 @@ function renderDonut(){
   donut.style.background = `conic-gradient(${colors.bad} 0 ${c1}%, ${colors.good} ${c1}% ${c2}%, ${colors.neutral} ${c2}% 100%)`;
   document.getElementById("donutPct").textContent = badPct.toFixed(0) + "%";
   document.getElementById("statusLegend").innerHTML = `
-    <div><span class="legend-dot" style="background:${colors.bad}"></span><b>Unresolved</b><span>${bad} (${badPct.toFixed(0)}%)</span></div>
-    <div><span class="legend-dot" style="background:${colors.good}"></span><b>Resolved</b><span>${good} (${goodPct.toFixed(0)}%)</span></div>
+    <div><span class="legend-dot" style="background:${colors.bad}"></span><b>Open</b><span>${bad} (${badPct.toFixed(0)}%)</span></div>
+    <div><span class="legend-dot" style="background:${colors.good}"></span><b>Closed</b><span>${good} (${goodPct.toFixed(0)}%)</span></div>
     <div><span class="legend-dot" style="background:${colors.neutral}"></span><b>Unclear</b><span>${neutral} (${neutralPct.toFixed(0)}%)</span></div>
   `;
 }
@@ -880,7 +880,7 @@ function applyFilters(){
   const q = document.getElementById("complaintSearch").value.trim().toLowerCase();
   filtered = CX.items.filter(item => {
     if(currentCategory && item.category !== currentCategory) return false;
-    if(currentStatus && item.statusCls !== currentStatus) return false;
+    if(currentStatus && item.caseState !== currentStatus) return false;
     if(q && !(item.operatorName.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.issueTag.toLowerCase().includes(q))) return false;
     return true;
   });
@@ -900,7 +900,7 @@ function applyFilters(){
 
 function renderSummary(){
   document.getElementById("summaryShown").textContent = filtered.length.toLocaleString();
-  const unresolvedShown = filtered.filter(i=>i.statusCls==="bad").length;
+  const unresolvedShown = filtered.filter(i=>i.caseState==="open").length;
   document.getElementById("summaryUnresolved").textContent = unresolvedShown.toLocaleString();
   const sum = filtered.reduce((s,i)=> s + (i.amountUsdApprox||0), 0);
   document.getElementById("summaryAmount").textContent = "~" + fmtUsd(sum);
@@ -917,7 +917,8 @@ function renderTable(){
     root.innerHTML = `<tr><td colspan="6"><div class="no-results">No complaints match these filters.</div></td></tr>`;
   } else {
     root.innerHTML = pageItems.map(item => {
-      const statusLabel = item.statusCls === "good" ? "Resolved" : item.statusCls === "bad" ? "Unresolved" : "Unclear";
+      const [statusClass, stateLabel] = {open:["bad","Open"], closed:["good","Closed"], unknown:["neutral","Unclear"]}[item.caseState];
+      const details = [item.status, item.payoutOutcome && "Payout: " + item.payoutOutcome].filter(Boolean).join(" · ");
       const amountHtml = item.amountUsdApprox != null
         ? `<span class="ct-amount">~${fmtUsd(item.amountUsdApprox)}<small>${escapeHtml(item.amount)}</small></span>`
         : `<span class="ct-amount" style="color:var(--ink-muted);font-weight:500;">${escapeHtml(item.amount||"Not stated")}</span>`;
@@ -926,7 +927,7 @@ function renderTable(){
         <td><div class="ct-op">${logoImg(item.operatorLogoDomain, item.operatorName, "ct-logo", "ct-logo-fallback")}<a href="/sportsbooks/${item.operatorId}">${item.operatorName}</a></div></td>
         <td><span class="ct-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}${item.verified ? '<span class="verified-badge">&#10003; verified</span>' : ''}</span><span class="ct-cat">${item.category}</span></td>
         <td>${amountHtml}</td>
-        <td><span class="status-pill ${item.statusCls}">${statusLabel}</span></td>
+        <td><span class="status-pill ${statusClass}">${stateLabel}</span>${details ? `<span class="ct-cat">${escapeHtml(details)}</span>` : ""}</td>
         <td>${escapeHtml(item.source||"—")}</td>
         <td><a class="ct-view" href="/complaints/${item.slug}">View case &rarr;</a></td>
       </tr>`;
