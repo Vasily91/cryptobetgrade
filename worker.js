@@ -49,7 +49,9 @@ export default {
       "/complaints/roobet-250000-usd-withdrawal-held-for-review": "/complaints/roobet-250000-usd-withdrawal-delayed-stuck",
       "/sportsbooks/": "/",
       "/complaint/": "/",
-      "/complaints/": "/",
+      "/complaints/": "/complaints",
+      "/complaints/degen-casino-352-usd-bets-voided-2": "/complaints/degen-casino-352-usd-bets-voided",
+      "/complaints/degen-casino-514-usd-winnings-confiscated": "/complaints/degen-casino-513-usdt-winnings-confiscated",
     };
     const redirectTo = REDIRECTS[url.pathname];
     if (redirectTo) return Response.redirect(url.origin + redirectTo, 301);
