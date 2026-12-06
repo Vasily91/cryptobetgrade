@@ -147,6 +147,7 @@ const ARBITRAGE_CLAUSE = {
 };
 
 const KEY_CONS = {
+  "Bookie.ag": ["Two public disputes over sports betting balances; no independent adjudication found", "Operator terms and bonus eligibility are central to these cases", "Current gaming licence not independently verified"],
   "SolCasino.io": ["No live chat support","Account may be closed for arbitrage betting"],
   "Stake": ["KYC can be demanded at any time, with no published threshold","Multiple verified AskGamblers complaints over KYC-related balance holds, though the disclosed cases were closed in Stake's favor"],
   "BC.Game": ["Arbitrage bets may be voided"],
@@ -704,6 +705,7 @@ const BONUS_KYC_CHECKLIST = {
 };
 
 const PROFILE_SIDEBAR = {
+  "Bookie.ag": {"license": "Not independently verified", "launched": "Bookie.ag says it became the primary brand in 2024", "welcomeBonus": "Promotion-specific; see current rules", "minDeposit": "", "cryptocurrencies": "Bitcoin deposits listed by the operator", "source": "bookie.ag/help-center/", "checked": "2026-12-06"},
   "SolCasino.io": {
     license: "Tobique Gaming Commission",
     launched: "December 2021",
@@ -1345,6 +1347,7 @@ const PROFILE_SIDEBAR = {
 };
 
 const PROFILE_STATS = {
+  "Bookie.ag": {"markets": "Sportsbook and live betting, plus a racebook and casino", "oddsFormat": null, "maxWin": null, "support": "Phone, email and live chat (operator-stated)", "mobileApp": null, "source": "bookie.ag/help-center/", "checked": "2026-12-06"},
   "SolCasino.io": {
     markets: "Sportsbook (40+ sports), slots, blackjack, poker, roulette",
     oddsFormat: "Decimal, Fractional, American + more",
@@ -1982,6 +1985,10 @@ const RESTRICTED_COUNTRIES = {
 };
 
 const COMPLAINT_REPORTS = {
+  "Bookie.ag": { items: [
+    {"category": "Sportsbook", "priority": "B", "status": "Open — disputed; no independent adjudication", "verified": false, "source": "Sportsbook Review", "id": "cbkg1", "title": "$1,373 sportsbook winnings disputed after account closure", "issueTag": "Winnings confiscated / forfeited", "amount": "$1,373", "payoutOutcome": "$248 deposit refund offered; receipt not confirmed", "sourceUrl": "https://www.sportsbookreview.com/forum/sportsbooks-industry/29951338-bookie-ag-confiscated-all-winnings-no-rules-website-misleads-players", "whatHappened": "In a November 24, 2026 forum post, the player reported $248 deposited, $1,373 in winnings and a $1,621 balance when the account was closed. They said they took no bonus and that the registration form accepted their country. The same dispute appears on BookmakersReview and is counted once.", "operatorReason": "The player said Bookie.ag cited a restricted jurisdiction and offered to return the deposit only. In the parallel BookmakersReview thread, a poster presenting as the operator said the player had used a non-public signup page and a VPN. The player disputed that account. The applicable terms at signup and whether the deposit was actually returned were not established in the public record."},
+    {"category": "Sportsbook", "priority": "B", "status": "Open — disputed; no independent adjudication", "verified": false, "source": "Sportsbook Review", "id": "cbkg2", "title": "$855 in FreePlay-related sports winnings disputed after deposit refund", "issueTag": "Bonus terms dispute", "amount": "$855", "payoutOutcome": "$315 deposit refund reported received; disputed $855 not paid according to player", "sourceUrl": "https://www.sportsbookreview.com/forum/sportsbooks-industry/29951287-bookie-ag-avoid", "whatHappened": "On November 23, 2026, a different player reported a $315 deposit and a matching FreePlay credit. They said the $315 deposit was returned via Zelle but that $855 in winnings remained unpaid. The disputed figure is the amount stated by the player and in the quoted operator email.", "operatorReason": "An email reproduced by the player says Bookie.ag voided the disputed winnings after finding repeated bets on specialized markets with promotional funds despite prior instructions. The public record does not independently establish the full split between cash and promotional wagers or resolve the dispute."}
+  ], note: "These are two distinct public sports betting disputes, not a finding of wrongdoing. Reported payment of a deposit is not payment of disputed winnings." },
   "Rakebit": { items: [
     { id:"cr1", title:"Account closed; balance confiscated after sports/casino play", category:"Account", issueTag:"Winnings confiscated / forfeited", priority:"A", amount:"$873", status:"Resolved", verified:true, source:"AskGamblers", sourceUrl:"https://www.askgamblers.com/casino-complaints/rakebit-casino-account-was-closed-all-the-money-was-confiscated", whatHappened:"Player alleged the account was closed roughly an hour after a withdrawal request, with the full $873 balance confiscated under generic anti-fraud/arbitrage wording. Rakebit later reassessed the decision through the AskGamblers process and paid out the full $873, which the player confirmed receiving.", operatorReason:"Generic anti-fraud / arbitrage-betting wording, no specifics given" },
     { id:"cr2", title:"Account closed; $2,404 in winnings confiscated over linked accounts", category:"Account", issueTag:"Winnings confiscated / forfeited", priority:"A", amount:"$2,404", status:"Rejected", verified:true, source:"Casino Guru", sourceUrl:"https://casino.guru/complaints/rakebit-casino-player-s-account-is-closed--winnings", whatHappened:"Player alleged an arbitrary account closure and confiscation of $2,404 in winnings, with the operator providing only a generic list of possible policy violations at first. Casino Guru later reviewed evidence linking the account to other accounts through a shared device/IP and closed the complaint as unjustified.", operatorReason:"Account linked to other accounts via shared device/IP" },
@@ -2759,6 +2766,7 @@ const COMPLAINT_REPORTS = {
 };
 
 const COMPANY_INFO = {
+  "Bookie.ag": {"overview": "Bookie.ag is an offshore sportsbook that also offers live betting, racing and casino games. Its own Help Center identifies it as the flagship brand of RDG Corp and lists Bitcoin among funding options. We have not independently verified a current gaming licence or tested payouts. The two public cases documented here concern a country-restriction dispute and a FreePlay-related winnings dispute.", "ownership": {"parent": "RDG Corp (identified by Bookie.ag)", "jurisdiction": "Offshore; current gaming licence not independently verified", "related": "Bookie.ag describes itself as a consolidation of RDG Corp sportsbook operations."}},
   "Stake": {
     overview: "Stake.com is a crypto-first online casino and sportsbook founded in 2017 by Ed Craven and Bijan Tehrani. It is the largest crypto casino by both on-chain tracking and independent industry deposit-volume reports. Alongside its original Curaçao licence, Stake has expanded into regulated markets with market-specific licensed entities in the UK (2021), Colombia (2023), Italy (2024), Peru (2024), Brazil (2025), Denmark (2025), Greenland (2026) and Mexico (2026).",
     ownership: { parent: "Medium Rare N.V.", jurisdiction: "Curaçao, plus market-specific licences (UK, Colombia, Italy, Peru, Brazil, Denmark, Greenland, Mexico)", related: "Betfair Colombia, Idealbet (Italy), Mocinoplay (Denmark) — acquired for licensed-market entry" }
@@ -3095,6 +3103,7 @@ const COMPANY_INFO = {
 };
 
 const TERMS_INFO = {
+  "Bookie.ag": {"bonus": {"text": "Bookie.ag publishes general bonus guidance; individual promotion terms and eligibility can vary.", "source": "bookie.ag/rules/", "checked": "2026-12-06"}, "withdrawal": {"text": "The operator says payout methods vary by account, funding method and location; withdrawal requests undergo verification and security review. CryptoBetGrade did not test payouts.", "source": "bookie.ag/help-center/", "checked": "2026-12-06"}, "kyc": {"text": "The Help Center says withdrawals are subject to account verification. The exact documents required are not confirmed here.", "source": "bookie.ag/help-center/", "checked": "2026-12-06"}},
   "Stake": {
     bonus: { text: "No traditional deposit-match bonus. The VIP Club (Bronze–Diamond) offers rakeback, reload and weekly/monthly bonuses at higher tiers, but exact percentages aren't published. Separately, Stake's Terms require wagering 100% of any deposit before a withdrawal (fiat or crypto) can be requested.", source: "stake.com/policies/terms · stake.com/policies/deposit-bonus-requirements (official)", checked: "2026-08-21" },
     withdrawal: { text: "No fixed timeframe is stated in the official Terms. Independent reports describe most crypto withdrawals completing within about an hour, and fiat/bank withdrawals taking 1–3 business days.", source: "stake.com/policies/terms (official, no timeframe given); third-party review sites", checked: "2026-08-21" },

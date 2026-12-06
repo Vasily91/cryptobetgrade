@@ -115,6 +115,7 @@ const OPERATOR_TITLE_OVERRIDES = {
   "hexabet": "Hexabet Review: Withdrawal, KYC & Betting Complaints",
 };
 const OPERATOR_DESCRIPTION_OVERRIDES = {
+  "bookie-ag": "Two documented Bookie.ag sports betting disputes: an account closure after a country restriction and a FreePlay winnings dispute. Includes sources and payout status.",
   "hexabet": "Review documented Hexabet withdrawal, verification and sportsbook disputes with source links, operator responses and confirmed case outcomes.",
 };
 
