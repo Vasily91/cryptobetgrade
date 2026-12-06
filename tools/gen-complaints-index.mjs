@@ -30,28 +30,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 const DATA = JSON.parse(fs.readFileSync(path.join(root, "data.json"), "utf8"));
 
-// ---- 1. status -> cls, copied from dashboard.html's COMPLAINT_STATUS_META ----
-const STATUS_CLS = {
-  "Resolved": "good",
-  "Resolved/listing": "good",
-  "Resolved in operator's favor": "bad",
-  "Operator position upheld": "bad",
-  "Rejected": "bad",
-  "Rejected after operator evidence": "bad",
-  "Unresolved": "bad",
-  "Unresolved / sportsbook scope": "bad",
-  "Closed - player stopped responding": "neutral",
-  "Closed - sportsbook scope": "neutral",
-  "Resolved by player": "neutral",
-  "Public complaint": "neutral",
-  "Community report": "neutral",
-  "Community/scam report": "neutral",
-  "Forum report": "neutral",
-};
-function statusCls(status) {
-  return STATUS_CLS[status] || "neutral"; // unmapped statuses (Open, Unknown, Complaint listing, ...) read as "unclear", same spirit as dashboard.html's own fallback
-}
-
+// Lifecycle comes from the same classifier as the operator profiles.
+const CASE_STATES = new Set(["open", "closed", "unknown"]);
 // ---- 2. issueTag -> category bucket ----
 // Built 16 Sep 2026 from the full set of issueTag strings present in
 // COMPLAINT_REPORTS at that time (grep issueTag:" across dashboard-data.js
@@ -186,7 +166,7 @@ function parseApproxUsd(amount) {
 // ---- 4. build the flat item list + aggregates ----
 const items = [];
 const categoryCounts = Object.fromEntries(CATEGORY_ORDER.map(c => [c, 0]));
-const statusCounts = { good: 0, bad: 0, neutral: 0 };
+const statusCounts = { open: 0, closed: 0, unknown: 0 };
 let amountUsdTotal = 0;
 let amountIncludedCount = 0;
 
@@ -195,11 +175,12 @@ for (const op of DATA.operators) {
   if (!op.complaints.length) continue;
   operatorsOut.push({ id: op.id, name: op.name, logoDomain: op.logoDomain || "", score: op.score, complaintCount: op.complaints.length });
   for (const c of op.complaints) {
-    const cls = statusCls(c.status);
+    const caseState = c.caseState;
+    if (!CASE_STATES.has(caseState)) throw new Error(`Invalid or missing case state: ${c.id}. Rebuild data.json first.`);
     const category = categoryFor(c.issueTag);
     const amountUsdApprox = parseApproxUsd(c.amount);
     categoryCounts[category]++;
-    statusCounts[cls]++;
+    statusCounts[caseState]++;
     if (amountUsdApprox != null) {
       amountUsdTotal += amountUsdApprox;
       amountIncludedCount++;
@@ -216,7 +197,8 @@ for (const op of DATA.operators) {
       category,
       issueTag: c.issueTag,
       status: c.status,
-      statusCls: cls,
+      caseState,
+      ...(c.payoutOutcome ? { payoutOutcome: c.payoutOutcome } : {}),
       verified: c.verified,
       source: c.source,
       sourceUrl: c.sourceUrl,
@@ -231,7 +213,7 @@ const categories = CATEGORY_ORDER.map(key => ({ key, count: categoryCounts[key] 
   .sort((a, b) => b.count - a.count);
 
 const out = {
-  generatedAt: new Date().toISOString().slice(0, 10),
+  generatedAt: DATA.generatedAt,
   totalComplaints: items.length,
   totalOperators: operatorsOut.length,
   statusCounts,
@@ -247,6 +229,33 @@ const out = {
 
 fs.writeFileSync(path.join(root, "complaints-index.json"), JSON.stringify(out));
 console.log(`complaints-index.json written: ${out.totalComplaints} complaints across ${out.totalOperators} operators.`);
-console.log(`Status split — resolved(good): ${statusCounts.good}, unresolved(bad): ${statusCounts.bad}, unclear(neutral): ${statusCounts.neutral}`);
+console.log(`Status split — open: ${statusCounts.open}, closed: ${statusCounts.closed}, unclear: ${statusCounts.unknown}`);
 console.log(`Amount: ~$${out.amountStats.totalUsdApprox.toLocaleString()} approx, from ${amountIncludedCount}/${items.length} cleanly-parseable entries.`);
 console.log("Category breakdown:", categories.map(c => `${c.key}=${c.count}`).join(", "));
+
+// ---- Selected sportsbook cases: plain server-rendered <a href> list ----
+// Written into complaints.html between the SELECTED_CASES markers so the
+// profile and case URLs are in the initial HTML (crawlable without JS).
+// Add an operator id here to feature it; only its Sportsbook-category cases
+// are listed (cases of unknown product scope stay on the profile only).
+const SELECTED_OPERATORS = ["vega-bet", "trustdice", "jb-com", "hexabet"];
+{
+  const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const stateLabel = { open: "Open", closed: "Closed", unknown: "Unclear" };
+  const rows = [];
+  for (const id of SELECTED_OPERATORS) {
+    const op = DATA.operators.find(o => o.id === id);
+    if (!op) continue;
+    const cases = op.complaints.filter(c => c.category === "Sportsbook");
+    const caseLinks = cases.map(c => `<li><a href="/complaints/${esc(c.slug)}">${esc(c.title)}</a> <span>— ${stateLabel[c.caseState] || "Unclear"}${c.payoutOutcome ? "; payout: " + esc(c.payoutOutcome) : ""}</span></li>`);
+    rows.push(`<li><a href="/sportsbooks/${esc(op.id)}">${esc(op.name)} profile</a> <span>— not yet scored</span>${caseLinks.length ? `<ul>${caseLinks.join("")}</ul>` : ""}</li>`);
+  }
+  const block = `<!--SELECTED_CASES:START-->
+      <section class="cbg-card selected-cases" id="selectedCases"><h2>Selected sportsbook cases</h2><p>Recently added operator profiles and their public sportsbook complaints. A public complaint is not a verified allegation, and a closed case is not necessarily a paid one.</p><ul>${rows.join("")}</ul></section>
+      <!--SELECTED_CASES:END-->`;
+  const htmlPath = path.join(root, "complaints.html");
+  const html = fs.readFileSync(htmlPath, "utf8");
+  if (!/<!--SELECTED_CASES:START-->[\s\S]*?<!--SELECTED_CASES:END-->/.test(html)) throw new Error("SELECTED_CASES markers not found in complaints.html");
+  fs.writeFileSync(htmlPath, html.replace(/<!--SELECTED_CASES:START-->[\s\S]*?<!--SELECTED_CASES:END-->/, () => block));
+  console.log(`complaints.html: selected cases list written (${rows.length} operators).`);
+}

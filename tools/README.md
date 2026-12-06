@@ -32,6 +32,14 @@ skipping a step is exactly how the homepage hero card went stale twice (it
 kept showing "BC.Game 9.0" after the score had already changed) before
 `gen-hero.mjs` existed.
 
+Run `node tools/rebuild-public-data.mjs` followed by
+`node tools/check-public-data.mjs` after changing static operator or complaint data.
+The rebuild also refreshes `complaints-index.json` and the server-rendered
+homepage fallbacks and leaderboard. Do not edit the generated snapshots
+manually. Complaint state is separate from case outcome and payment: a closed
+case is not proof of a payout. When forum URLs overlap, verify that they describe
+the same dispute before consolidating; redirect any retired public case URL.
+
 1. **Balance-check both dashboard.html AND dashboard-data.js** before doing
    anything else — a quick `node -e` counting `{`/`}`, `[`/`]`, `(`/`)` in
    each file. Catches a typo before it corrupts every downstream artifact.

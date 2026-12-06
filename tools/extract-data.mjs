@@ -241,6 +241,8 @@ const out = {
         issueTag: c.issueTag,
         amount: c.amount,
         status: c.status,
+        caseState: sandbox.complaintCaseState(c.status),
+        ...(c.payoutOutcome ? { payoutOutcome: c.payoutOutcome } : {}),
         verified: c.verified,
         source: c.source,
         sourceUrl: c.sourceUrl,
