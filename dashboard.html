@@ -2271,9 +2271,12 @@ const PAYOUT_TIME_SHORT = {
 "Kings Game":"Varies","Jack":"Varies",
 };
 
+// Published separately from the weighted score when no category ratings are available.
+const EDITORIAL_SCORES = { "Hexabet": 5.8 };
+
 function computeTrustScore(name){
   const b = TRUST_BREAKDOWN[name];
-  if(!b) return { breakdown:{ licence:null, payout:null, complaintsRec:null, kyc:null, tc:null, reputation:null }, score:null };
+  if(!b) return { breakdown:{ licence:null, payout:null, complaintsRec:null, kyc:null, tc:null, reputation:null }, score:Object.hasOwn(EDITORIAL_SCORES, name) ? EDITORIAL_SCORES[name] : null, editorial:Object.hasOwn(EDITORIAL_SCORES, name) };
   const full = {...b, reputation: reputationScore(name)};
   let total = 0;
   for(const k in TRUST_CATEGORY_WEIGHTS) total += (full[k]||0) * TRUST_CATEGORY_WEIGHTS[k];
@@ -2512,7 +2515,7 @@ function seedOperators(){
     ["Vega.bet","vega.bet", null, null, null, null],
     ["Trust Dice","trustdice.win", null, null, null, null],
     ["JB.COM","jb.com", null, null, null, null],
-    // Hexabet added 2026-12-05 — unrated (no TRUST_BREAKDOWN entry), no affiliate link.
+    // Hexabet has a provisional editorial score and no affiliate link.
     ["Hexabet","hexabet.io", null, null, null, null],
   ];
   return seed.map(([name,domain,deposits24h,uaw24h,balance,rank]) => {
@@ -2527,6 +2530,7 @@ function seedOperators(){
       logoDomain: domain, logoData: LOGO_OVERRIDES[name] || null,
       officialUrl: "", affiliateUrl: AFFILIATE_URLS[name] || "",
       grade: null, score: trust.score,
+      ...(trust.editorial ? { scoreSource:"editorial" } : {}),
       reliability: RELIABILITY_SCORE[name] ?? null,
       breakdown: trust.breakdown,
       overview: info ? info.overview : "",
@@ -2592,9 +2596,9 @@ function trustRingColor(cls){
 // an operator with no score yet, falls back to the highest-scored other
 // operators rather than making a false "similar" claim.
 function similarOperatorsHtml(op){
-  const others = state.operators.filter(o => o.id !== op.id && o.score !== null && o.score !== undefined);
+  const others = state.operators.filter(o => o.id !== op.id && o.scoreSource !== "editorial" && o.score !== null && o.score !== undefined);
   if(!others.length) return "";
-  const hasScore = op.score !== null && op.score !== undefined;
+  const hasScore = op.scoreSource !== "editorial" && op.score !== null && op.score !== undefined;
   const picks = hasScore
     ? others.slice().sort((a,b) => Math.abs(a.score-op.score) - Math.abs(b.score-op.score)).slice(0,4)
     : others.slice().sort((a,b) => b.score - a.score).slice(0,4);
@@ -2997,7 +3001,7 @@ function renderList(){
           </div>
           <div class="op-col-score">
             <div class="n">${op.score===null?"—":op.score.toFixed(1)}<span style="font-size:13px;font-weight:600;color:var(--ink-muted);">/10</span></div>
-            <div class="l"><span class="grade-pill ${g.cls}">${g.label}</span></div>
+            <div class="l"><span class="grade-pill ${g.cls}">${g.label}</span>${op.scoreSource==="editorial" ? ' <small>Provisional</small>' : ""}</div>
           </div>
           <div class="op-col-deposits">
             <div class="n">${fmtCompact(op.onchain ? op.onchain.deposits24h : null)}</div>
@@ -3087,9 +3091,9 @@ function renderDetail(id){
               ? `<input type="number" min="0" max="10" step="0.1" value="${op.score===null?"":op.score}" oninput="op_('${id}').score=this.value===''?null:parseFloat(this.value)" style="width:70px;text-align:center;font-size:20px;font-weight:800;border:1px solid var(--line);border-radius:8px;padding:4px;">
                  <input type="text" placeholder="Grade e.g. B+" value="${op.grade||""}" oninput="op_('${id}').grade=this.value" style="width:90px;text-align:center;font-size:11px;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:3px;">`
               : `<div class="trust-copy">
-                   <span class="trust-label">TRUST SCORE</span>
+                   <span class="trust-label">${op.scoreSource==="editorial" ? "EDITORIAL TRUST SCORE" : "TRUST SCORE"}</span>
                    <div class="trust-number">${op.score===null?"—":op.score.toFixed(1)}<small>/10</small></div>
-                   <div class="trust-grade"><span class="status-dot"></span>${g.label}${op.grade?" · "+op.grade:""}</div>
+                   <div class="trust-grade"><span class="status-dot"></span>${g.label}${op.grade?" · "+op.grade:""}${op.scoreSource==="editorial" ? " · Provisional" : ""}</div>
                  </div>`
             }
           </div>
@@ -3366,7 +3370,7 @@ function renderOverviewTab(op, id, editing, ctx){
               <p class="cmeta" style="font-size:12px;color:var(--ink-muted);margin-top:10px;">Summarized from the fuller sourced text below — see each field's source for the exact citation.</p>
             ` : ""}
             <div style="background:var(--warning-bg);border:1px solid #f3d38a;border-radius:10px;padding:10px 14px;margin:14px 0;font-size:12.5px;color:var(--warning-ink);">
-              Detailed background research on stated policy — broader than any single number in the score breakdown above, though it informs it. Where an operator's own terms couldn't be fetched, that's noted and the figures are flagged as third-party rather than operator-confirmed.
+              Detailed background research on stated policy${op.scoreSource==="editorial" ? "" : " — broader than any single number in the score breakdown above, though it informs it"}. Where an operator's own terms couldn't be fetched, that's noted and the figures are flagged as third-party rather than operator-confirmed.
             </div>
             ${["bonus","withdrawal","kyc"].map(k => {
               const t = op.terms?.[k] || {text:"",source:"",checked:""};
@@ -3397,7 +3401,7 @@ function renderOverviewTab(op, id, editing, ctx){
             ` : ""}
 
             <div class="section-title">Trust Score breakdown</div>
-            ${Object.keys(breakdownLabels).map(k => `
+            ${op.scoreSource==="editorial" ? '<p class="empty-note">This provisional editorial score is not calculated from the weighted category ratings. Payouts have not been independently tested.</p>' : Object.keys(breakdownLabels).map(k => `
               <div class="breakdown-row">
                 <span class="lbl">${breakdownLabels[k]}</span>
                 <div class="scorebar"><div class="scorebar-fill" style="width:${((op.breakdown[k]||0)/10)*100}%"></div></div>
@@ -4459,6 +4463,7 @@ function ratingDistribution(r){
   return pcts;
 }
 function playerRatingWidgetHtml(op){
+  if(op.scoreSource==="editorial") return `<div class="empty-note">A provisional editorial score is not used to model player ratings.</div>`;
   if(op.score===null || op.score===undefined) return `<div class="empty-note">No Trust Score yet to model a rating from.</div>`;
   const r = Math.round((op.score/10)*5*10)/10;
   const dist = ratingDistribution(r);

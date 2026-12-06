@@ -258,6 +258,7 @@ const out = {
       name: op.name,
       type: op.type,
       score: op.score,
+      ...(op.scoreSource ? { scoreSource: op.scoreSource } : {}),
       gradeLabel: grade.label,
       reliabilityLabel: rel.label,
       overview: op.overview,
