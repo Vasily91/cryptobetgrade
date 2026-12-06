@@ -9,6 +9,7 @@
 // would drift out of sync every time the dashboard is edited. Instead we
 // execute the real script and read back its real output.
 
+import { caseState } from "./complaint-lifecycle.mjs";
 import fs from "node:fs";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
@@ -241,6 +242,8 @@ const out = {
         issueTag: c.issueTag,
         amount: c.amount,
         status: c.status,
+        caseState: caseState(c),
+        ...(c.payoutOutcome != null ? { payoutOutcome: c.payoutOutcome } : {}),
         verified: c.verified,
         source: c.source,
         sourceUrl: c.sourceUrl,

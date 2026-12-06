@@ -22,6 +22,7 @@
 //      equivalent existed before this file), built 16 Sep 2026 specifically
 //      for complaints.html's "Complaints by issue type" chart, grouping the
 //      ~40 raw issueTag strings into 7 meaningful buckets + "Other".
+import { caseState } from "./complaint-lifecycle.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,28 +30,6 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 const DATA = JSON.parse(fs.readFileSync(path.join(root, "data.json"), "utf8"));
-
-// ---- 1. status -> cls, copied from dashboard.html's COMPLAINT_STATUS_META ----
-const STATUS_CLS = {
-  "Resolved": "good",
-  "Resolved/listing": "good",
-  "Resolved in operator's favor": "bad",
-  "Operator position upheld": "bad",
-  "Rejected": "bad",
-  "Rejected after operator evidence": "bad",
-  "Unresolved": "bad",
-  "Unresolved / sportsbook scope": "bad",
-  "Closed - player stopped responding": "neutral",
-  "Closed - sportsbook scope": "neutral",
-  "Resolved by player": "neutral",
-  "Public complaint": "neutral",
-  "Community report": "neutral",
-  "Community/scam report": "neutral",
-  "Forum report": "neutral",
-};
-function statusCls(status) {
-  return STATUS_CLS[status] || "neutral"; // unmapped statuses (Open, Unknown, Complaint listing, ...) read as "unclear", same spirit as dashboard.html's own fallback
-}
 
 // ---- 2. issueTag -> category bucket ----
 // Built 16 Sep 2026 from the full set of issueTag strings present in
@@ -186,7 +165,7 @@ function parseApproxUsd(amount) {
 // ---- 4. build the flat item list + aggregates ----
 const items = [];
 const categoryCounts = Object.fromEntries(CATEGORY_ORDER.map(c => [c, 0]));
-const statusCounts = { good: 0, bad: 0, neutral: 0 };
+const statusCounts = { open: 0, closed: 0, unknown: 0 };
 let amountUsdTotal = 0;
 let amountIncludedCount = 0;
 
@@ -195,11 +174,11 @@ for (const op of DATA.operators) {
   if (!op.complaints.length) continue;
   operatorsOut.push({ id: op.id, name: op.name, logoDomain: op.logoDomain || "", score: op.score, complaintCount: op.complaints.length });
   for (const c of op.complaints) {
-    const cls = statusCls(c.status);
+    const state = caseState(c);
     const category = categoryFor(c.issueTag);
     const amountUsdApprox = parseApproxUsd(c.amount);
     categoryCounts[category]++;
-    statusCounts[cls]++;
+    statusCounts[state]++;
     if (amountUsdApprox != null) {
       amountUsdTotal += amountUsdApprox;
       amountIncludedCount++;
@@ -216,7 +195,8 @@ for (const op of DATA.operators) {
       category,
       issueTag: c.issueTag,
       status: c.status,
-      statusCls: cls,
+      caseState: state,
+      ...(c.payoutOutcome != null ? { payoutOutcome: c.payoutOutcome } : {}),
       verified: c.verified,
       source: c.source,
       sourceUrl: c.sourceUrl,
@@ -247,6 +227,6 @@ const out = {
 
 fs.writeFileSync(path.join(root, "complaints-index.json"), JSON.stringify(out));
 console.log(`complaints-index.json written: ${out.totalComplaints} complaints across ${out.totalOperators} operators.`);
-console.log(`Status split — resolved(good): ${statusCounts.good}, unresolved(bad): ${statusCounts.bad}, unclear(neutral): ${statusCounts.neutral}`);
+console.log("Lifecycle counts:", statusCounts);
 console.log(`Amount: ~$${out.amountStats.totalUsdApprox.toLocaleString()} approx, from ${amountIncludedCount}/${items.length} cleanly-parseable entries.`);
 console.log("Category breakdown:", categories.map(c => `${c.key}=${c.count}`).join(", "));
