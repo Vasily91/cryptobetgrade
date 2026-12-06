@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://cryptobetgrade.com/complaints</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cryptobetgrade.com/research-sharp-player-limits-vs-confiscation</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cryptobetgrade.com/research-degen-weak-lines-value-betting</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cryptobetgrade.com/file-a-complaint.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cryptobetgrade.com/write-a-review.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cryptobetgrade.com/research-crypto-sportsbook-withdrawal-evidence</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://cryptobetgrade.com/</loc><changefreq>daily</changefreq><priority>1.0</priority></url>
   <url><loc>https://cryptobetgrade.com/dashboard</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
-  <url><loc>https://cryptobetgrade.com/complaints</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://cryptobetgrade.com/analytics</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://cryptobetgrade.com/methodology</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/research</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
@@ -12,10 +17,6 @@
   <url><loc>https://cryptobetgrade.com/research-arbitrage-vs-value-betting</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://cryptobetgrade.com/research-no-kyc-sportsbooks-requested-kyc</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://cryptobetgrade.com/research-bcgame-vs-500casino-same-bet-different-outcome</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://cryptobetgrade.com/research-sharp-player-limits-vs-confiscation</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://cryptobetgrade.com/research-degen-weak-lines-value-betting</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://cryptobetgrade.com/file-a-complaint.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://cryptobetgrade.com/write-a-review.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://cryptobetgrade.com/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://cryptobetgrade.com/privacy-policy</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
   <url><loc>https://cryptobetgrade.com/cookies</loc><changefreq>yearly</changefreq><priority>0.2</priority></url>
@@ -743,5 +744,16 @@
   <url><loc>https://cryptobetgrade.com/sportsbooks/jb-com/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/jb-com/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/jb-com-2400-usd-withdrawal-delayed-stuck</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://cryptobetgrade.com/research-crypto-sportsbook-withdrawal-evidence</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/hexabet</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/hexabet/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/hexabet/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-200000-nok-withdrawal-delayed-stuck</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-451-eur-funds-locked-review</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-500-eur-bonus-terms-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-986-eur-withdrawal-delayed-stuck</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-3800-eur-account-blocked-restricted-pending-review</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-501-eur-withdrawal-withheld-pending-verification-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-50-eur-deposit-not-credited-payment-processing-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-withdrawal-balance-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/hexabet-self-exclusion-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>

@@ -112,6 +112,10 @@ const OPERATOR_TITLE_OVERRIDES = {
   "vega-bet": "Vega.bet Sportsbook Review: Licence, KYC & Complaints",
   "trustdice": "Trust Dice Sportsbook Review: Licensing, Withdrawals & Complaints",
   "jb-com": "JB.COM Sportsbook Review: Licence, Verification & Complaints",
+  "hexabet": "Hexabet Review: Withdrawal, KYC & Betting Complaints",
+};
+const OPERATOR_DESCRIPTION_OVERRIDES = {
+  "hexabet": "Review documented Hexabet withdrawal, verification and sportsbook disputes with source links, operator responses and confirmed case outcomes.",
 };
 
 function operatorMeta(op) {
@@ -128,7 +132,7 @@ function operatorMeta(op) {
   if (faq) jsonLd.push(faq);
   return {
     title: OPERATOR_TITLE_OVERRIDES[op.id] ? `${OPERATOR_TITLE_OVERRIDES[op.id]} | CryptoBetGrade` : `${op.name} Review — Trust Score, KYC & Complaints | CryptoBetGrade`,
-    description: op.score == null
+    description: OPERATOR_DESCRIPTION_OVERRIDES[op.id] ? OPERATOR_DESCRIPTION_OVERRIDES[op.id] : op.score == null
       ? `${op.name}: not yet scored by CryptoBetGrade. Licensing and verification notes, ${op.complaintStats.total} reported complaint${op.complaintStats.total === 1 ? "" : "s"} and sources. Payouts were not tested. Read visitor complaints and reviews, or submit your own.`
       : `${op.name} reviewed: Trust Score ${op.score}/10, ${op.complaintStats.total} reported complaints, licensing, KYC stance, and payout reliability — independently assessed by CryptoBetGrade. Read visitor complaints and reviews, or submit your own.`,
     canonicalPath: `/sportsbooks/${op.id}`,
