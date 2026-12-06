@@ -107,7 +107,7 @@ export function matchSeoRoute(pathname) {
 // Per-route metadata (title/description/canonical/JSON-LD/view HTML)
 // ---------------------------------------------------------------------
 
-// Hand-written <title> overrides for newly added, not-yet-scored operators.
+// Hand-written <title> overrides for selected operator profiles.
 const OPERATOR_TITLE_OVERRIDES = {
   "vega-bet": "Vega.bet Sportsbook Review: Licence, KYC & Complaints",
   "trustdice": "Trust Dice Sportsbook Review: Licensing, Withdrawals & Complaints",
@@ -205,7 +205,7 @@ function breadcrumb(items) {
 // AggregateRating — we don't aggregate multiple third-party ratings, this
 // is our own independently-researched assessment.
 function reviewJsonLd(op) {
-  if (typeof op.score !== "number" || Number.isNaN(op.score)) return null;
+  if (op.scoreSource === "editorial" || typeof op.score !== "number" || Number.isNaN(op.score)) return null;
   return {
     "@context": "https://schema.org",
     "@type": "Review",
@@ -236,7 +236,9 @@ function faqJsonLd(op) {
   const qas = [];
   qas.push({
     q: `Is ${op.name} safe and trustworthy?`,
-    a: typeof op.score === "number" && !Number.isNaN(op.score)
+    a: op.scoreSource === "editorial"
+      ? `CryptoBetGrade gives ${op.name} a provisional editorial score of ${op.score.toFixed(1)}/10. It is not a weighted score or a guarantee of payouts.`
+      : typeof op.score === "number" && !Number.isNaN(op.score)
       ? `CryptoBetGrade rates ${op.name} ${op.score.toFixed(1)}/10 (${op.gradeLabel}), based on licensing, payout reliability, KYC practice, complaint record and terms fairness — see the full sourced breakdown on this page.`
       : `${op.name} has not yet been assigned a Trust Score by CryptoBetGrade. See this page for the research completed so far.`,
   });
