@@ -238,7 +238,7 @@ function faqJsonLd(op) {
   qas.push({
     q: `Is ${op.name} safe and trustworthy?`,
     a: op.scoreSource === "editorial"
-      ? `CryptoBetGrade gives ${op.name} a provisional editorial score of ${op.score.toFixed(1)}/10. It is not a weighted score or a guarantee of payouts.`
+      ? `CryptoBetGrade gives ${op.name} an editorial score of ${op.score.toFixed(1)}/10. It is not a weighted score or a guarantee of payouts.`
       : typeof op.score === "number" && !Number.isNaN(op.score)
       ? `CryptoBetGrade rates ${op.name} ${op.score.toFixed(1)}/10 (${op.gradeLabel}), based on licensing, payout reliability, KYC practice, complaint record and terms fairness — see the full sourced breakdown on this page.`
       : `${op.name} has not yet been assigned a Trust Score by CryptoBetGrade. See this page for the research completed so far.`,

@@ -2516,7 +2516,7 @@ function seedOperators(){
     ["Vega.bet","vega.bet", null, null, null, null],
     ["Trust Dice","trustdice.win", null, null, null, null],
     ["JB.COM","jb.com", null, null, null, null],
-    // Hexabet has a provisional editorial score and no affiliate link.
+    // Hexabet has an editorial score and no affiliate link.
     ["Hexabet","hexabet.io", null, null, null, null],
     ["Bookie.ag","bookie.ag", null, null, null, null],
   ];
@@ -3004,7 +3004,7 @@ function renderList(){
           </div>
           <div class="op-col-score">
             <div class="n">${op.score===null?"—":op.score.toFixed(1)}<span style="font-size:13px;font-weight:600;color:var(--ink-muted);">/10</span></div>
-            <div class="l"><span class="grade-pill ${g.cls}">${g.label}</span>${op.scoreSource==="editorial" ? ' <small>Provisional</small>' : ""}</div>
+            <div class="l"><span class="grade-pill ${g.cls}">${g.label}</span></div>
           </div>
           <div class="op-col-deposits">
             <div class="n">${fmtCompact(op.onchain ? op.onchain.deposits24h : null)}</div>
@@ -3096,7 +3096,7 @@ function renderDetail(id){
               : `<div class="trust-copy">
                    <span class="trust-label">${op.scoreSource==="editorial" ? "EDITORIAL TRUST SCORE" : "TRUST SCORE"}</span>
                    <div class="trust-number">${op.score===null?"—":op.score.toFixed(1)}<small>/10</small></div>
-                   <div class="trust-grade"><span class="status-dot"></span>${g.label}${op.grade?" · "+op.grade:""}${op.scoreSource==="editorial" ? " · Provisional" : ""}</div>
+                   <div class="trust-grade"><span class="status-dot"></span>${g.label}${op.grade?" · "+op.grade:""}</div>
                  </div>`
             }
           </div>
@@ -3404,7 +3404,7 @@ function renderOverviewTab(op, id, editing, ctx){
             ` : ""}
 
             <div class="section-title">Trust Score breakdown</div>
-            ${op.scoreSource==="editorial" ? '<p class="empty-note">This provisional editorial score is not calculated from the weighted category ratings. Payouts have not been independently tested.</p>' : Object.keys(breakdownLabels).map(k => `
+            ${op.scoreSource==="editorial" ? '<p class="empty-note">This editorial score is not calculated from the weighted category ratings. Payouts have not been independently tested.</p>' : Object.keys(breakdownLabels).map(k => `
               <div class="breakdown-row">
                 <span class="lbl">${breakdownLabels[k]}</span>
                 <div class="scorebar"><div class="scorebar-fill" style="width:${((op.breakdown[k]||0)/10)*100}%"></div></div>
@@ -4468,7 +4468,7 @@ function ratingDistribution(r){
   return pcts;
 }
 function playerRatingWidgetHtml(op){
-  if(op.scoreSource==="editorial") return `<div class="empty-note">A provisional editorial score is not used to model player ratings.</div>`;
+  if(op.scoreSource==="editorial") return `<div class="empty-note">An editorial score is not used to model player ratings.</div>`;
   if(op.score===null || op.score===undefined) return `<div class="empty-note">No Trust Score yet to model a rating from.</div>`;
   const r = Math.round((op.score/10)*5*10)/10;
   const dist = ratingDistribution(r);
