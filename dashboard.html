@@ -2535,6 +2535,7 @@ function seedOperators(){
       officialUrl: "", affiliateUrl: AFFILIATE_URLS[name] || "",
       grade: null, score: trust.score,
       ...(trust.editorial ? { scoreSource:"editorial" } : {}),
+      ...(Object.hasOwn(EDITORIAL_REVIEWS, name) ? { editorialReview:EDITORIAL_REVIEWS[name] } : {}),
       reliability: RELIABILITY_SCORE[name] ?? null,
       breakdown: trust.breakdown,
       overview: info ? info.overview : "",
@@ -3985,9 +3986,11 @@ async function cbgSubmitCommunityReply(id, complaintId){
    collected from real visitors. */
 
 function renderReviewsTab(op, id){
+  const editorial = op.editorialReview ? `<section class="sidebar-box" aria-labelledby="editorial-review-title"><h2 id="editorial-review-title">CryptoBetGrade editorial review</h2>${op.editorialReview}</section>` : "";
   return `
+      ${editorial}
       <div class="section-title" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-        <span>Reviews</span>
+        <span>${op.editorialReview ? "Visitor reviews" : "Reviews"}</span>
         <button class="btn btn-sm" onclick="cbgOpenWriteReview('${id}','${(op.name||"").replace(/'/g,"\\'")}')">Write a review</button>
       </div>
       <p class="cmeta" style="margin:-4px 0 12px;">Star ratings and reviews from site visitors, reviewed by CryptoBetGrade before publishing — separate from the modeled player-rating widget on the Overview tab.</p>

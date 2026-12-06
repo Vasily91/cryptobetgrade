@@ -159,8 +159,8 @@ function operatorComplaintsMeta(op) {
 
 function operatorReviewsMeta(op) {
   return {
-    title: `${op.name} Reviews — Visitor Ratings & Feedback | CryptoBetGrade`,
-    description: `Real visitor reviews and star ratings for ${op.name}, submitted directly and checked by CryptoBetGrade before publishing — read them, or write your own.`,
+    title: op.reviewsHtml ? `${op.name} — Editorial Review & Visitor Ratings | CryptoBetGrade` : `${op.name} Reviews — Visitor Ratings & Feedback | CryptoBetGrade`,
+    description: op.reviewsHtml ? `CryptoBetGrade’s editorial assessment of ${op.name}: licence, withdrawals, complaints, verification and betting rules. Visitor reviews are listed separately.` : `Real visitor reviews and star ratings for ${op.name}, submitted directly and checked by CryptoBetGrade before publishing — read them, or write your own.`,
     canonicalPath: `/sportsbooks/${op.id}/reviews`,
     viewHtml: op.reviewsHtml,
     jsonLd: [breadcrumb([

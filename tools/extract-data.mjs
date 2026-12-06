@@ -226,6 +226,11 @@ const out = {
     fakeLocation.hash = `#/operator/${op.id}`;
     sandbox.render();
     const overviewHtml = viewHtml();
+    let reviewsHtml;
+    if (op.editorialReview) {
+      sandbox.setDetailTab(op.id, "reviews");
+      reviewsHtml = viewHtml();
+    }
 
     sandbox.setDetailTab(op.id, "complaints");
     const complaintsHtml = viewHtml();
@@ -273,6 +278,7 @@ const out = {
       logoDomain: op.logoDomain,
       overviewHtml,
       complaintsHtml,
+      ...(reviewsHtml ? { reviewsHtml } : {}),
       // Added for the homepage's dynamic "current top operator" hero card
       // (see gen-hero.mjs / index.html) — breakdown/onchain/annualVolume
       // mirror the same fields already on the live op object in
