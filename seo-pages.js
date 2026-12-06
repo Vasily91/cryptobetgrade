@@ -115,6 +115,7 @@ const OPERATOR_TITLE_OVERRIDES = {
   "hexabet": "Hexabet Review: Withdrawal, KYC & Betting Complaints",
 };
 const OPERATOR_DESCRIPTION_OVERRIDES = {
+  "bookie-ag": "Two documented Bookie.ag sports betting disputes: an account closure after a country restriction and a FreePlay winnings dispute. Includes sources and payout status.",
   "hexabet": "Review documented Hexabet withdrawal, verification and sportsbook disputes with source links, operator responses and confirmed case outcomes.",
 };
 
@@ -158,8 +159,8 @@ function operatorComplaintsMeta(op) {
 
 function operatorReviewsMeta(op) {
   return {
-    title: `${op.name} Reviews — Visitor Ratings & Feedback | CryptoBetGrade`,
-    description: `Real visitor reviews and star ratings for ${op.name}, submitted directly and checked by CryptoBetGrade before publishing — read them, or write your own.`,
+    title: op.reviewsHtml ? `${op.name} — Editorial Review & Visitor Ratings | CryptoBetGrade` : `${op.name} Reviews — Visitor Ratings & Feedback | CryptoBetGrade`,
+    description: op.reviewsHtml ? `CryptoBetGrade’s editorial assessment of ${op.name}: licence, withdrawals, complaints, verification and betting rules. Visitor reviews are listed separately.` : `Real visitor reviews and star ratings for ${op.name}, submitted directly and checked by CryptoBetGrade before publishing — read them, or write your own.`,
     canonicalPath: `/sportsbooks/${op.id}/reviews`,
     viewHtml: op.reviewsHtml,
     jsonLd: [breadcrumb([
