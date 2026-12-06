@@ -140,7 +140,7 @@ const ARBITRAGE_CLAUSE = {
   // directly fetched and quoted; no arbitrage clause was found for the
   // other two.
   "BetBolt": {
-    text: "BetBolt's own Terms of Service (Section 4.4) list \"arbitrage betting and live delay abuse\" as grounds for account closure and withdrawal refusal: \"we will block withdrawals and close your account.\" Read directly from betbolt.com's own Terms, not inferred from the shared BetBy white-label template used by several other operators in this database — the wording differs from that template's usual \"Section 7.4.4 / exploiting differences in odds\" phrasing, which may mean BetBolt customized its standard template or drafted independently.",
+    text: "BetBolt's Terms (section 4.4) explicitly name BetBy as its sportsbook provider. If that provider flags and confirms sports betting abuse, including arbitrage or live-delay abuse, BetBolt says it can refuse the withdrawal and close the account, and that its team will arrange a return of the initial deposit.",
     source: "betbolt.com official Terms of Service, Section 4.4",
     checked: "2026-09-28"
   }
@@ -3019,7 +3019,7 @@ const COMPANY_INFO = {
     ownership: { parent: "Data Link Digital B.V.", jurisdiction: "Curaçao — Curaçao Gaming Authority licence OGL/2024/1562/1139", related: "Formerly operated as Jackbit (rebranded to Jack.com, 29 May 2026)" }
   },
   "Vega.bet": {
-    overview: "Vega.bet combines an online casino with a sportsbook and supports cryptocurrency payments. Its terms identify GravityGroup Ltd (Belize registration 000046985). Anjouan's public register lists vega.bet under B2C licence ALSI-202504021-FI1. The terms allow identity and address checks before withdrawals or later during the account relationship; further verification may include a selfie or a call. CryptoBetGrade did not test payouts, so the operator has no Trust Score yet.",
+    overview: "Vega.bet combines an online casino with a sportsbook and supports cryptocurrency payments. The sportsbook is identified as BetBy by CryptoBetGrade’s site owner; Vega.bet’s published betting rules also identify Betby Games for virtual sports. Its terms identify GravityGroup Ltd (Belize registration 000046985). Anjouan's public register lists vega.bet under B2C licence ALSI-202504021-FI1. The terms allow identity and address checks before withdrawals or later during the account relationship; further verification may include a selfie or a call. CryptoBetGrade did not test payouts, so the operator has no Trust Score yet.",
     ownership: { parent: "GravityGroup Ltd (Belize registration 000046985), per the operator's terms", jurisdiction: "Anjouan — B2C licence ALSI-202504021-FI1, per Anjouan's public register", related: "Not established in the indexed public record" }
   },
   "Trust Dice": {
