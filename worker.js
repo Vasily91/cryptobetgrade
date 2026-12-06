@@ -616,7 +616,76 @@ async function postMessage(request, env, complaintId) {
 
   await env.DB.prepare(`UPDATE complaints SET updated_at = datetime('now') WHERE id = ?`).bind(complaintId).run();
 
+  // Best-effort reply notification — never fail the reply itself over an
+  // email hiccup, the message is already saved above.
+  try {
+    await sendReplyNotificationEmail(env, { complaintId, role, text });
+  } catch (e) {
+    console.error("Reply notification email failed:", e);
+  }
+
   return json({ ok: true });
+}
+
+// Reply notification — fired after a message is posted in a complaint thread
+// (see postMessage). An admin/operator reply emails the submitter ("you have
+// a reply"); a submitter reply emails ADMIN_EMAILS so a follow-up (new
+// evidence, screenshots) doesn't go unnoticed. Replies to the submitter's
+// email go to complaints@ (a Zoho alias). The submitter's message text is
+// included in the admin email; the submitter email only links back to the
+// thread and does not repeat the reply text.
+async function sendReplyNotificationEmail(env, { complaintId, role, text }) {
+  if (!env.RESEND_API_KEY || !env.SITE_URL) {
+    console.warn(`RESEND_API_KEY/SITE_URL not set — would have sent reply notification for complaint #${complaintId}`);
+    return;
+  }
+  const c = await env.DB.prepare(
+    `SELECT c.id, c.operator_slug, c.operator_name, c.title, u.email AS submitter_email
+       FROM complaints c JOIN users u ON u.id = c.submitter_user_id WHERE c.id = ?`
+  ).bind(complaintId).first();
+  if (!c) return;
+
+  const host = new URL(env.SITE_URL).hostname;
+  const from = `${env.SITE_NAME || "CryptoBetGrade"} <complaints@${host}>`;
+  const threadUrl = `${env.SITE_URL}/sportsbooks/${encodeURIComponent(c.operator_slug)}/complaints/${c.id}`;
+  let payload;
+
+  if (role === "submitter") {
+    const adminEmails = (env.ADMIN_EMAILS || "").split(",").map(e => e.trim()).filter(Boolean);
+    if (!adminEmails.length) return;
+    payload = {
+      from,
+      to: adminEmails,
+      reply_to: c.submitter_email,
+      subject: `New reply from submitter: ${c.operator_name} — ${c.title}`,
+      text: `The submitter replied to their complaint.\n\nSportsbook: ${c.operator_name}\nTitle: ${c.title}\nSubmitted by: ${c.submitter_email}\n\nReply:\n${text}\n\nOpen it: ${env.SITE_URL}/admin-complaints.html`,
+      html: `<p>The submitter replied to their complaint.</p>
+        <p><b>Sportsbook:</b> ${escapeHtml(c.operator_name)}<br>
+        <b>Title:</b> ${escapeHtml(c.title)}<br>
+        <b>Submitted by:</b> ${escapeHtml(c.submitter_email)}</p>
+        <p><b>Reply:</b><br>${escapeHtml(text).replace(/\n/g, "<br>")}</p>
+        <p><a href="${env.SITE_URL}/admin-complaints.html">Open admin-complaints.html</a></p>`,
+    };
+  } else {
+    const who = role === "operator" ? "the operator" : "the CryptoBetGrade team";
+    payload = {
+      from,
+      to: [c.submitter_email],
+      reply_to: `complaints@${host}`,
+      subject: `You have a new reply to your complaint: ${c.title}`,
+      text: `You have received a reply from ${who} on your complaint about ${c.operator_name}.\n\nRead it and respond here (log in with this email address if asked):\n${threadUrl}\n\nYou can also email screenshots or other evidence to complaints@${host} and mention your complaint title. Please don't send ID documents or full bank details.`,
+      html: `<p>You have received a reply from ${who} on your complaint about <b>${escapeHtml(c.operator_name)}</b>.</p>
+        <p><a href="${threadUrl}">Read it and respond</a> (log in with this email address if asked).</p>
+        <p>You can also email screenshots or other evidence to <a href="mailto:complaints@${host}">complaints@${host}</a> and mention your complaint title. Please don't send ID documents or full bank details.</p>`,
+    };
+  }
+
+  const res = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: { "Authorization": `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) console.error("Resend send failed (reply notification):", res.status, await res.text());
 }
 
 // ---------------------------------------------------------------------
