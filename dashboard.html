@@ -3162,13 +3162,13 @@ function renderDetail(id){
               ? `<input type="number" min="0" max="10" step="0.1" value="${op.score===null?"":op.score}" oninput="op_('${id}').score=this.value===''?null:parseFloat(this.value)" style="width:70px;text-align:center;font-size:20px;font-weight:800;border:1px solid var(--line);border-radius:8px;padding:4px;">
                  <input type="text" placeholder="Grade e.g. B+" value="${op.grade||""}" oninput="op_('${id}').grade=this.value" style="width:90px;text-align:center;font-size:11px;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:3px;">`
               : `<div class="trust-copy">
-                   <span class="trust-label">${op.scoreSource==="editorial" ? "EDITORIAL TRUST SCORE" : "TRUST SCORE"}</span>
+                   <span class="trust-label">TRUST SCORE</span>
                    <div class="trust-number">${op.score===null?"—":op.score.toFixed(1)}<small>/10</small></div>
                    <div class="trust-grade"><span class="status-dot"></span>${g.label}${op.grade?" · "+op.grade:""}</div>
                  </div>`
             }
           </div>
-          ${!editing && visitUrl(op) ? `<div class="profile-visit-wrap"><a href="${visitUrl(op)}" target="_blank" rel="sponsored noopener nofollow" class="btn profile-visit-btn">Visit sportsbook ↗</a>${op.affiliateUrl ? `<small class="aff-note">Affiliate link. We may earn a commission. This does not affect our ratings.</small>` : ""}</div>` : ""}
+          ${!editing && visitUrl(op) ? `<div class="profile-visit-wrap"><a href="${visitUrl(op)}" target="_blank" rel="sponsored noopener nofollow" class="btn profile-visit-btn">Visit sportsbook ↗</a>${op.affiliateUrl ? `<small class="aff-note">Affiliate link</small>` : ""}</div>` : ""}
         </div>
       </div>
 
