@@ -3168,7 +3168,7 @@ function renderDetail(id){
                  </div>`
             }
           </div>
-          ${!editing && visitUrl(op) ? `<div class="profile-visit-wrap"><a href="${visitUrl(op)}" target="_blank" rel="sponsored noopener nofollow" class="btn profile-visit-btn">Visit sportsbook ↗</a>${op.affiliateUrl ? `<small class="aff-note">Affiliate link</small>` : ""}</div>` : ""}
+          ${!editing && visitUrl(op) ? `<div class="profile-visit-wrap"><a href="${visitUrl(op)}" target="_blank" rel="sponsored noopener nofollow" class="btn profile-visit-btn">Visit sportsbook ↗</a></div>` : ""}
         </div>
       </div>
 
@@ -3507,11 +3507,15 @@ function renderOverviewTab(op, id, editing, ctx){
                 ["minDeposit","Min. deposit", sidebar.minDeposit, `<circle cx="12" cy="12" r="9"/><path d="M12 6v12"/><path d="M15.5 9.5c0-1.5-1.5-2.5-3.5-2.5s-3.5 1-3.5 2.5 1.5 2 3.5 2.5 3.5 1 3.5 2.5-1.5 2.5-3.5 2.5-3.5-1-3.5-2.5"/>`],
                 ["cryptocurrencies","Cryptocurrencies", sidebar.cryptocurrencies, `<circle cx="8" cy="10" r="5"/><circle cx="15" cy="14" r="5"/>`]
               ].map(([key,label,val,path]) => {
-                if(key==="website") return `
+                if(key==="website"){
+                  const website = visitUrl(op);
+                  const sponsored = website && website === op.affiliateUrl;
+                  return `
                   <div class="sidebar-row">
                     <div class="si-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.5 4 6 4 9s-1.5 6.5-4 9c-2.5-2.5-4-6-4-9s1.5-6.5 4-9z"/></svg></div>
-                    <div class="si-text"><div class="si-label">Website</div><div class="si-value">${op.id === "hexabet" ? op.logoDomain : `<a href="${op.logoDomain ? "https://" + op.logoDomain : visitUrl(op)}" target="_blank" rel="noopener">${op.logoDomain} ↗</a>`}</div></div>
+                    <div class="si-text"><div class="si-label">Website</div><div class="si-value">${website ? `<a href="${escAttr(website)}" target="_blank" rel="${sponsored ? "sponsored noopener nofollow" : "noopener noreferrer"}">${op.logoDomain} ↗</a>` : op.logoDomain}</div></div>
                   </div>`;
+                }
                 if(!val) return "";
                 return `
                   <div class="sidebar-row">
