@@ -441,6 +441,7 @@
   <url><loc>https://cryptobetgrade.com/sportsbooks/sportbet-one</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/sportbet-one/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/sportbet-one/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/sportbet-one-10-usd-account-blocked-restricted-pending-review</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/sportbet-one-610-eur-winnings-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/sportbet-one-612-usd-winnings-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/sportbet-one-0-btc-winnings-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -592,6 +593,7 @@
   <url><loc>https://cryptobetgrade.com/complaints/betcoin-ag-withdrawal-balance-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/betcoin-ag-3000-usd-account-blocked-restricted-pending-review</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/betcoin-ag-270-usd-bets-voided</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/betcoin-ag-1581-usd-funds-locked-review</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/bspin-io</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/bspin-io/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/bspin-io/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -761,4 +763,11 @@
   <url><loc>https://cryptobetgrade.com/sportsbooks/bookie-ag/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/bookie-ag-1373-usd-winnings-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/bookie-ag-855-usd-bonus-terms-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/bitz-io</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/bitz-io/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/bitz-io/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/bitz-io-440-usdt-balance-confiscated-after-alleged-sportsbook-rule-breach</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/bitz-io-3912-usdt-winnings-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/bitz-io-320-eur-sportsbook-arbitrage-value-betting-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/bitz-io-160-usd-bets-voided</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
