@@ -69,6 +69,8 @@ jobs:
               print("No account connection event is available to verify.")
               sys.exit(0)
           last = connections[-1]
+          expected = last.get("user", {}).get("username", "").lower() == "cryptobetgrade"
+          print("Expected public account handle verified." if expected else "Expected public account handle does not match.")
           if last.get("is_enabled") and last.get("rights", {}).get("can_reply"):
               print("An active account connection with reply permission was verified.")
           elif last.get("is_enabled"):
