@@ -1,0 +1,147 @@
+name: Announce new Research on Telegram
+'on':
+  push:
+    branches: [main, ops/telegram-research-announcements]
+    paths: [research.html, sitemap.xml, .github/workflows/telegram-research.yml]
+permissions: {}
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check for newly published Research and announce it
+        env:
+          BOT_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.CRYPTOBETGRADE_BOT || '' }}
+        run: |
+          python3 - <<'PY'
+          import html, json, os, re, sys, time, urllib.error, urllib.request
+          from concurrent.futures import ThreadPoolExecutor
+          from xml.etree import ElementTree
+
+          SITE = "https://cryptobetgrade.com"
+          CHANNEL = "@cryptobetgradechannel"
+          SLUG = r"/research-[a-z0-9]+(?:-[a-z0-9]+)*"
+
+          def candidates(before_index, after_index, before_sitemap, after_sitemap):
+              def links(source):
+                  return set(re.findall(r"""href\s*=\s*["'](""" + SLUG + r""")["']""", source, re.I))
+              def urls(source):
+                  return {v.text[len(SITE):] for v in ElementTree.fromstring(source).iter()
+                          if v.tag.split("}")[-1] == "loc" and v.text
+                          and re.fullmatch(SITE.replace(".", r"\.") + SLUG, v.text)}
+              return sorted((links(after_index) - links(before_index)) &
+                            (urls(after_sitemap) - urls(before_sitemap)))
+
+          def test():
+              old = "/research-existing"
+              new = "/research-release"
+              index = lambda *paths: "".join(f'<a href="{p}">Read</a>' for p in paths)
+              sitemap = lambda *paths: '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
+                  f'<url><loc>{SITE}{p}</loc></url>' for p in paths) + '</urlset>'
+              assert candidates(index(old), index(old, new), sitemap(old), sitemap(old, new)) == [new]
+              assert not candidates(index(old), index(old), sitemap(old), sitemap(old, new))
+              assert not candidates(index(old), index(old, new), sitemap(old), sitemap(old))
+              assert not candidates(index(old), index(old), sitemap(old), sitemap(old))
+              assert not candidates(index(old), index(old, "/sportsbooks/test"), sitemap(old), sitemap(old, "/sportsbooks/test"))
+
+          test()
+          print("Selection tests passed.")
+          if os.environ.get("GITHUB_REF") != "refs/heads/main":
+              print("Validation branch: nothing sent.")
+              sys.exit(0)
+          if os.environ.get("GITHUB_RUN_ATTEMPT") != "1":
+              print("A rerun never resends announcements.")
+              sys.exit(0)
+          with open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8") as f:
+              event = json.load(f)
+          before, after = event.get("before", ""), event.get("after", "")
+          if event.get("forced") or event.get("deleted") or any(
+              not re.fullmatch(r"[a-f0-9]{40}", sha) or sha == "0" * 40 for sha in (before, after)
+          ):
+              print("No normal push to process.")
+              sys.exit(0)
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          direct = urllib.request.build_opener(NoRedirect)
+          raw_base = "https://raw.githubusercontent.com/Vasily91/cryptobetgrade"
+          def load(url):
+              with direct.open(url, timeout=9) as response:
+                  return response.read(2500000).decode("utf-8", "replace")
+          def raw(sha, path):
+              return load(f"{raw_base}/{sha}/{path}")
+
+          with ThreadPoolExecutor(max_workers=4) as pool:
+              files = list(pool.map(lambda p: raw(*p), [
+                  (before, "research.html"), (after, "research.html"),
+                  (before, "sitemap.xml"), (after, "sitemap.xml")]))
+          paths = candidates(*files)
+          if len(paths) > 3:
+              sys.exit("More than three candidates; nothing sent.")
+          if not paths:
+              print("No new Research articles. Nothing sent.")
+              sys.exit(0)
+
+          def article_title(page):
+              m = re.search(r"<title\b[^>]*>(.*?)</title>", page, re.I | re.S)
+              if not m:
+                  return ""
+              t = " ".join(html.unescape(m.group(1)).split())
+              return re.sub(r"\s+[—–|-]\s+CryptoBetGrade(?: Research)?$", "", t, flags=re.I)
+
+          pending = []
+          for path in paths:
+              filename = path[1:] + ".html"
+              try:
+                  raw(before, filename)
+              except urllib.error.HTTPError as error:
+                  if error.code != 404:
+                      raise
+              else:
+                  continue
+              expected_title = article_title(raw(after, filename))
+              if not expected_title or len(expected_title) > 280:
+                  sys.exit("Invalid article title. Nothing sent.")
+              pending.append((SITE + path, expected_title))
+          if not pending:
+              sys.exit(0)
+
+          deadline = time.monotonic() + 155
+          while pending:
+              available = []
+              for url, title in pending:
+                  try:
+                      page = load(url)
+                      if article_title(page) == title and url in page:
+                          available.append((url, title))
+                  except (OSError, ValueError):
+                      pass
+              if len(available) == len(pending):
+                  break
+              if time.monotonic() >= deadline:
+                  sys.exit("New Research is not visibly deployed. Nothing sent.")
+              time.sleep(8)
+
+          token = os.environ.get("BOT_TOKEN", "")
+          if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+              sys.exit("Telegram credential unavailable. Nothing sent.")
+          def send(url, title):
+              payload = json.dumps({"chat_id": CHANNEL, "text": f"New CryptoBetGrade Research\n\n{title}\n{url}"}).encode()
+              request = urllib.request.Request(
+                  "https://api.telegram.org/bot" + token + "/sendMessage",
+                  data=payload, headers={"Content-Type": "application/json"})
+              try:
+                  with direct.open(request, timeout=10) as response:
+                      result = json.load(response)
+                  if not result.get("ok"):
+                      return False
+              except Exception:
+                  return False
+              return True
+
+          for url, title in pending:
+              if not send(url, title):
+                  sys.exit("Telegram did not confirm delivery. Do not retry blindly.")
+              print(f"Telegram confirmed announcement for {url}.")
+          PY
