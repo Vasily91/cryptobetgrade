@@ -1189,9 +1189,6 @@ html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="set
 html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .stat-tile{
   box-shadow:inset 0 1px 0 #72e6ae60,0 -2px 9px -5px #21e2957a!important;
 }
-.detail-card > .tab-bar:has(> .profile-bonus-jump){flex-wrap:wrap;}
-#bonuses-500casino{scroll-margin-block-start:100px;}
-#bonuses-500casino:focus-visible{outline:2px solid var(--brand);outline-offset:4px;}
 @media (min-width:1000px){
   html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .detail-head{padding:24px 25px!important;}
   html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .warning-row{padding:14px 25px 16px!important;}
@@ -3419,21 +3416,6 @@ function renderDetail(id){
     </div>
   `;
   if(!editing) initGeoStatus(id);
-  if(!editing && id === "500casino" && detailTab === "overview" && typeof view.querySelectorAll === "function"){
-    const tabs = view.querySelector(".tab-bar");
-    const target = Array.from(view.querySelectorAll(".ov-main > .section-title")).find(el => el.textContent.trim() === "Bonuses, withdrawals & KYC");
-    if(tabs && target){
-      target.id = "bonuses-500casino";
-      target.tabIndex = -1;
-      const jump = document.createElement("button");
-      jump.type = "button";
-      jump.className = "tab-btn profile-bonus-jump";
-      jump.textContent = "Bonuses";
-      jump.setAttribute("aria-controls", target.id);
-      jump.addEventListener("click", () => { target.scrollIntoView({block:"start"}); target.focus({preventScroll:true}); });
-      tabs.appendChild(jump);
-    }
-  }
   if(!editing && detailTab === "complaints" && activeCommunityComplaintId) cbgLoadCommunityDetail(id, activeCommunityComplaintId);
   else if(!editing && detailTab === "complaints") cbgLoadComplaints(id, op.name);
   if(!editing && detailTab === "reviews") cbgLoadReviews(id, op.name);
