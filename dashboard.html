@@ -1712,6 +1712,8 @@ const PAYOUT_COMPLAINT_WARNING = {
 // trustworthiness generally. Marked verified:false where the claim is
 // confirmed only against marketing pages, not the binding Terms & Conditions.
 const WINNERS_WELCOME = {
+  "MadMarket": {"text": "MadMarket’s FAQ says it welcomes winning players, including value and arbitrage bettors. This is the broker’s stated policy, not a guarantee: partner rules may differ and MadMarket’s own terms (§9.11) still apply.", "verified": false},
+  "Sportmarket": {"text": "Sportmarket’s website says winning players are welcome. This is the broker’s stated policy, not a guarantee of partner limits or payout terms. Partner rules apply to singles and separate limits apply to Sportmarket accumulators.", "verified": false},
   "bet105.ag": {
     text: "bet105's own homepage, About page and a dedicated arbitrage-strategy page all state it does “not limit or ban winning players” and is “designed to support pricing-based strategies like arbitrage and expected-value (+EV) betting,” with a public press release adding that “the updated platform explicitly supports arbitrage betting.”",
     verified: false
@@ -3069,9 +3071,10 @@ function renderList(){
             <div class="op-main" onclick="goDetail('${op.id}')">
               <div class="op-title"><a class="name" href="/sportsbooks/${op.id}">${op.name}</a></div>
               <div class="op-meta">
-                ${op.type === "Betting broker" ? "" : `<span>${op.type}</span>`}
+                <span>${op.type === "Betting broker" ? "Sportsbook broker" : op.type}</span>
                 ${kycTagHtml(op)}
                 ${year!=="—" ? `<span>Est. ${year}</span>` : ""}
+                ${op.type === "Betting broker" && Number.isInteger(op.sidebar?.cryptoCount) ? `<span>${op.sidebar.cryptoCount} crypto assets</span>` : ""}
               </div>
               <div class="op-tagrow">
                 ${sevCon ? `<span class="mini-tag bad">${sevCon}</span>` : ""}
