@@ -201,7 +201,49 @@ function cbgInjectAuthModal(){
   document.body.appendChild(div.firstElementChild);
 }
 
+// Social links share the public footer across static and dashboard-backed
+// pages. Do not mount them on admin pages, which have no public footer.
+function cbgMountSocialFooter(){
+  const footer = document.querySelector("footer .footer-bottom");
+  if(!footer || footer.querySelector(".cbg-footer-socials")) return;
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .cbg-footer-socials { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 0; }
+    footer .cbg-footer-socials .cbg-social-link {
+      display:inline-flex; align-items:center; justify-content:center;
+      box-sizing:border-box; inline-size:44px; block-size:44px;
+      border:1px solid var(--line,#a6b0aa); border-radius:50%;
+      color:var(--ink,#17261e)!important; text-decoration:none;
+    }
+    footer .cbg-footer-socials .cbg-social-link:hover,
+    footer .cbg-footer-socials .cbg-social-link:focus-visible {
+      border-color:currentColor; color:var(--brand-dark,#166534)!important;
+    }
+    html[data-theme="dark"] footer .cbg-footer-socials .cbg-social-link { color:#b7c8be!important; }
+    html[data-theme="dark"] footer .cbg-footer-socials .cbg-social-link:hover,
+    html[data-theme="dark"] footer .cbg-footer-socials .cbg-social-link:focus-visible { color:#72e6a1!important; }
+    footer .cbg-footer-socials .cbg-social-link:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+    .cbg-footer-socials svg { display:block; inline-size:20px; block-size:20px; fill:currentColor; }
+  `;
+  document.head.appendChild(style);
+
+  const links = document.createElement("nav");
+  links.className = "cbg-footer-socials";
+  links.setAttribute("aria-label", "CryptoBetGrade social media");
+  links.innerHTML = `
+    <a class="cbg-social-link" href="https://t.me/cryptobetgradechannel" aria-label="Telegram channel" title="Telegram channel">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 3.8 18.7 20c-.24 1.14-.9 1.42-1.82.87l-5.06-3.74-2.44 2.35c-.27.27-.5.5-1.03.5l.37-5.15L18.1 6.7c.4-.35-.09-.55-.61-.21L5.88 13.8l-5-1.57c-1.08-.34-1.1-1.08.23-1.6l19.55-7.54c.91-.33 1.7.21 1.34.71Z"/></svg>
+    </a>
+    <a class="cbg-social-link" href="https://www.facebook.com/1537797106078278" aria-label="Facebook page" title="Facebook page">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 21v-8h2.7l.4-3H14V8c0-.9.25-1.5 1.55-1.5h1.65V3.8a22 22 0 0 0-2.4-.13c-2.4 0-4.05 1.46-4.05 4.12V10H8v3h2.75v8H14Z"/></svg>
+    </a>
+  `;
+  footer.appendChild(links);
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  cbgMountSocialFooter();
   cbgInjectAuthModal();
   // Stashed on window so a page can `await window.cbgSessionReady` to know
   // CBG_USER has been resolved (e.g. dashboard.html deciding whether a
