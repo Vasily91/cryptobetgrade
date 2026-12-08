@@ -119,7 +119,128 @@ const OPERATOR_DESCRIPTION_OVERRIDES = {
   "hexabet": "Review documented Hexabet withdrawal, verification and sportsbook disputes with source links, operator responses and confirmed case outcomes.",
 };
 
+const OPERATOR_REVIEW_NOTES = {
+  "bets-io": [
+    "Bets.io Review: Withdrawals, KYC & Complaints",
+    "A look at Bets.io withdrawal reviews, identity checks and public complaints, including a reported 4 BTC payout and disputed account closures.",
+    "What do Bets.io’s withdrawal complaints show?",
+    "The outcomes differ. A 4 BTC withdrawal was reported paid after a public complaint. In a separate account-closure dispute, AskGamblers accepted the operator’s position and the eligible deposit was returned. Neither case tells us how long a future withdrawal will take.",
+    [
+      [
+        "/complaints/bets-io-4-btc-funds-locked-review",
+        "4 BTC withdrawal case"
+      ],
+      [
+        "/complaints/bets-io-balance-confiscated",
+        "Account-closure case"
+      ]
+    ]
+  ],
+  "500casino": [
+    "500Casino (CSGO500) Review: Payouts & Disputes",
+    "Is CSGO500 the same as 500Casino? See the brand history and compare a reported €24,000 payout with a rejected account-freeze complaint.",
+    "Is CSGO500 the same as 500Casino?",
+    "CSGO500 is the original name of 500Casino. Our case records include a €24,000 withdrawal that was initially declined and later paid, and a separate account-freeze complaint that a mediator rejected after reviewing the operator’s evidence.",
+    [
+      [
+        "/complaints/500casino-24000-eur-winnings-confiscated",
+        "€24,000 payout case"
+      ],
+      [
+        "/complaints/500casino-33300-eur-funds-locked-review",
+        "Account-freeze case"
+      ]
+    ]
+  ],
+  "shuffle": [
+    "Shuffle Casino Review: Withdrawals & Sportsbook Complaints",
+    "Read Shuffle’s withdrawal and sportsbook complaint history, including a resolved $20,000 case and an unresolved $12,859 winnings dispute.",
+    "What does the Shuffle Casino complaint record show?",
+    "A roughly $20,000 withdrawal dispute was marked resolved. A separate $12,859 sportsbook winnings dispute was marked unresolved. The case records show what the players and operator reported and distinguish a complaint status from evidence of payment.",
+    [
+      [
+        "/complaints/shuffle-20000-usd-funds-locked-review",
+        "$20,000 withdrawal case"
+      ],
+      [
+        "/complaints/shuffle-12859-usd-winnings-confiscated",
+        "$12,859 sportsbook case"
+      ]
+    ]
+  ],
+  "sportbet-one": [
+    "Sportbet.one Review: Licensing, Restrictions & Complaints",
+    "See the licence Sportbet.one lists, why it is not proof of local authorisation, and what public reports say about held deposits and voided bets.",
+    "Does Sportbet.one’s licence make it legal in my country?",
+    "Not necessarily. Sportbet.one lists a Mwali licence for Reedll Limited and says it excludes jurisdictions where online gambling is prohibited. An offshore licence does not establish local authorisation. Check your local regulator’s register for the exact domain.",
+    [
+      [
+        "https://sportbet.one/rules",
+        "Sportbet.one’s published rules"
+      ],
+      [
+        "/complaints/sportbet-one-10-usd-account-blocked-restricted-pending-review",
+        "Disputed deposit case"
+      ]
+    ]
+  ],
+  "sol-casino": [
+    "Sol Casino (sol.casino) Review: Withdrawals & Complaints",
+    "This review covers sol.casino, not SolCasino.io. Compare documented withdrawal delays, verification issues and published complaint outcomes.",
+    "Which Sol Casino is this review about?",
+    "This profile covers sol.casino, not the similarly named SolCasino.io. The cases here include a $6,342.22 payment delay marked resolved and a separate €80 withdrawal case marked unresolved.",
+    [
+      [
+        "/complaints/sol-casino-6342-usd-funds-locked-review",
+        "$6,342.22 payment case"
+      ],
+      [
+        "/complaints/sol-casino-80-eur-funds-locked-review",
+        "€80 withdrawal case"
+      ]
+    ]
+  ],
+  "chancer": [
+    "Chancer Casino Review: Operator, Licence Claims & KYC",
+    "Our Chancer review looks at conflicting reports about the operator, licensing claims and identity-check terms, and explains what we could not verify.",
+    "What could we verify about Chancer Casino?",
+    "Public sources give conflicting names for the company behind Chancer. The licence cited by third-party reviews should be checked against the exact operator and domain. We do not have a sourced complaint in this profile, which does not establish a payout record.",
+    []
+  ],
+  "lucky-block": [
+    "Lucky Block Casino Review: KYC & Sportsbook Complaints",
+    "Compare Lucky Block’s sportsbook complaints, including accounts reportedly closed after KYC and a case where an offered refund did not resolve the winnings dispute.",
+    "What did players report about Lucky Block’s sportsbook?",
+    "Several publicly sourced reports describe account closures or disputed balances after sports betting. In one case involving about $27,444, a deposit refund was offered; the winnings remained disputed. An offer is not evidence that the payment was received.",
+    [
+      [
+        "/complaints/lucky-block-27444-usd-balance-confiscated",
+        "$27,444 account-closure case"
+      ],
+      [
+        "/complaints/lucky-block-1300-usd-balance-confiscated",
+        "$1,300 sportsbook case"
+      ]
+    ]
+  ]
+};
+
+function operatorReviewNoteHtml(op) {
+  const note = OPERATOR_REVIEW_NOTES[op.id];
+  if (!note) return "";
+  const [, , question, answer, sources] = note;
+  const links = [...sources, ["/sportsbooks/" + op.id + "/complaints", op.name + " complaints"]];
+  return `<section class="wrap" aria-labelledby="operator-review-note" style="margin-block:0 24px;">
+    <div class="sidebar-box">
+      <h2 id="operator-review-note">${esc(question)}</h2>
+      <p class="overview-text">${esc(answer)}</p>
+      <ul class="overview-text" style="padding-inline-start:20px;margin-block:8px 0;">${links.map(([href, label]) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join("")}</ul>
+    </div>
+  </section>`;
+}
+
 function operatorMeta(op) {
+  const note = OPERATOR_REVIEW_NOTES[op.id];
   const jsonLd = [
     breadcrumb([
       ["Home", `${SITE_URL}/`],
@@ -132,10 +253,10 @@ function operatorMeta(op) {
   const faq = faqJsonLd(op);
   if (faq) jsonLd.push(faq);
   return {
-    title: OPERATOR_TITLE_OVERRIDES[op.id] ? `${OPERATOR_TITLE_OVERRIDES[op.id]} | CryptoBetGrade` : `${op.name} Review — Trust Score, KYC & Complaints | CryptoBetGrade`,
-    description: OPERATOR_DESCRIPTION_OVERRIDES[op.id] ? OPERATOR_DESCRIPTION_OVERRIDES[op.id] : op.score == null
+    title: (note || OPERATOR_TITLE_OVERRIDES[op.id]) ? `${note?.[0] || OPERATOR_TITLE_OVERRIDES[op.id]} | CryptoBetGrade` : `${op.name} Review — Trust Score, KYC & Complaints | CryptoBetGrade`,
+    description: note?.[1] || OPERATOR_DESCRIPTION_OVERRIDES[op.id] || (op.score == null
       ? `${op.name}: not yet scored by CryptoBetGrade. Licensing and verification notes, ${op.complaintStats.total} reported complaint${op.complaintStats.total === 1 ? "" : "s"} and sources. Payouts were not tested. Read visitor complaints and reviews, or submit your own.`
-      : `${op.name} reviewed: Trust Score ${op.score}/10, ${op.complaintStats.total} reported complaints, licensing, KYC stance, and payout reliability — independently assessed by CryptoBetGrade. Read visitor complaints and reviews, or submit your own.`,
+      : `${op.name} reviewed: Trust Score ${op.score}/10, ${op.complaintStats.total} reported complaints, licensing, KYC stance, and payout reliability — independently assessed by CryptoBetGrade. Read visitor complaints and reviews, or submit your own.`),
     canonicalPath: `/sportsbooks/${op.id}`,
     viewHtml: op.overviewHtml,
     jsonLd,
@@ -697,7 +818,7 @@ ${jsonLdBlocks}
   }
   html = html.replace(
     '<div class="wrap" id="view"></div>',
-    `<div class="wrap" id="view">${viewHtml}</div>`
+    `<div class="wrap" id="view">${viewHtml}</div>${match.kind === "operator" ? operatorReviewNoteHtml(OPERATORS_BY_ID.get(match.id)) : ""}`
   );
 
   // Splice in the live, visitor-submitted complaints list for the normal
