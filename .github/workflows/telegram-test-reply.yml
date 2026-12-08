@@ -43,7 +43,7 @@ jobs:
                       reason = str(json.load(error).get("description", "")).lower()
                   except Exception:
                       reason = ""
-                  for safe_reason in ("chat not found", "bot is not a member", "not enough rights", "user not found"):
+                  for safe_reason in ("chat not found", "bot is not a member", "not enough rights", "user not found", "message to be replied not found", "business connection not found", "business_connection_invalid", "message can\'t be replied"):
                       if safe_reason in reason:
                           stop(f"Telegram {method} returned HTTP {error.code}: {safe_reason}.")
                   stop(f"Telegram {method} returned HTTP {error.code}.")
@@ -90,7 +90,7 @@ jobs:
                   and m.get("message_id", 0) > mid and (m.get("from") or {}).get("id") != chat):
                   stop("This test appears already answered. Nothing sent.")
           post = call("sendMessage", business_connection_id=cid, chat_id=chat,
-                      reply_parameters={"message_id": mid},
+                      reply_parameters=json.dumps({"message_id": mid}),
                       text="Labas, Antanai! Tavo bandomąją žinutę gavau. Atsakymas iš „CryptoBetGrade“ paskyros veikia.")
           if not post.get("message_id"):
               stop("Telegram did not confirm the reply.")
