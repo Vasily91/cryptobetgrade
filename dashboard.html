@@ -1090,8 +1090,8 @@ html[data-theme="dark"] #cbgPickOperatorSearch{background:#0C1210;color:#EDF3EF;
 }
 </style>
 <style>
-/* Dark public profile tabs: consistent header, shell and tabs; content stays intact. */
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1){
+/* Dark public Overview: shared profile styles; existing content and links stay intact. */
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1){
   --overview-rim:#2b4338;
   --overview-green:#5fe7ad;
   --overview-surface:#101b16;
@@ -1101,32 +1101,32 @@ html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="
   box-shadow:none!important;
   overflow:visible!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{
   border:1px solid var(--overview-rim)!important;
   border-radius:17px 17px 0 0!important;
   background:radial-gradient(ellipse at 61% 0%,rgba(58,177,129,.10),transparent 75%),#101a16!important;
   box-shadow:none!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .detail-head::after{display:none;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .warning-row{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .detail-head::after{display:none;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .warning-row{
   border:1px solid var(--overview-rim);
   border-top:0;
   border-radius:0 0 17px 17px;
   padding-bottom:14px!important;
   background:var(--overview-surface)!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .trust-box{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .trust-box{
   border-color:#335949!important;
   background:#152a21!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .trust-number{color:var(--overview-green)!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .profile-visit-btn{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .trust-number{color:var(--overview-green)!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .profile-visit-btn{
   border:1px solid #61e8ad!important;
   background:linear-gradient(130deg,#6cf1b5,#38d397)!important;
   color:#071a12!important;
   box-shadow:0 4px 14px #2ce3a32b!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{
   width:fit-content;
   max-width:100%;
   flex-wrap:wrap;
@@ -1137,66 +1137,66 @@ html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="
   border:1px solid #263a30;
   border-radius:11px;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .tab-btn{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .tab-btn{
   padding:7px clamp(6px,1vw,12px)!important;
   min-height:36px;
   border:1px solid transparent!important;
   border-radius:7px;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .tab-btn.active{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .tab-btn.active{
   background:#1b3328!important;
   border-color:#355545!important;
   color:#ebfbf3!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .tab-panel{margin-inline:0!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) :is(.sidebar-box,.stat-tile){
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-panel{margin-inline:0!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) :is(.sidebar-box,.stat-tile){
   border-color:var(--overview-rim)!important;
   background:linear-gradient(145deg,#14221b,#101914)!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .sidebar-box{border-radius:15px!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .sidebar-box .section-title{font-size:14px!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .sidebar-row .si-label{color:var(--overview-muted)!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .stat-tile{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .sidebar-box{border-radius:15px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .sidebar-box .section-title{font-size:14px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .sidebar-row .si-label{color:var(--overview-muted)!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .stat-tile{
   box-shadow:inset 0 1px 0 #72e6ae45!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .complaints-preview-box{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .complaints-preview-box{
   border-color:#56342f!important;
   background:linear-gradient(135deg,#251916,#181412)!important;
 }
 @media (max-width:520px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .tab-btn{
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .tab-btn{
     font-size:11.5px!important;
     min-height:44px;
   }
 }
 
-/* Profile layout; the Overview sidebar starts alongside the tabs on wide screens. */
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1){
+/* Overview layout: the sidebar starts alongside the tabs on wide screens. */
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1){
   max-width:1076px!important;
   --overview-rim:#2b4438;
   --overview-surface:#101b17;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{
   background:radial-gradient(ellipse at 56% 0%,rgba(59,172,123,.12),transparent 74%),#101a16!important;
 }
 html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .ov-main > .overview-text{max-inline-size:none;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .profile-visit-btn{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .profile-visit-btn{
   background:linear-gradient(130deg,#26ed9d,#0dd48a)!important;
   box-shadow:0 3px 14px #14df9350!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{margin-top:24px!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .tab-panel{padding-top:22px!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .stat-tile{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{margin-top:24px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-panel{padding-top:22px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .stat-tile{
   box-shadow:inset 0 1px 0 #72e6ae60,0 -2px 9px -5px #21e2957a!important;
 }
 @media (min-width:1000px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{padding:24px 25px!important;}
-  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .warning-row{padding:14px 25px 16px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{padding:24px 25px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .warning-row{padding:14px 25px 16px!important;}
   html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .ov-grid{grid-template-columns:minmax(0,1fr) 318px!important;gap:18px!important;}
   html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .ov-side{margin-top:-64px;}
 }
 @media (max-width:520px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{width:auto;justify-content:flex-start;gap:3px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{width:auto;justify-content:flex-start;gap:3px!important;}
   html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .ov-main > .complaints-preview-box{order:0;}
 }
 
@@ -1220,155 +1220,33 @@ html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="
 }
 
 /* Small pills: neutral, confirmed and warning states stay distinguishable. */
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > :is(.tag:not(.warn-tag),.geo-good,.kyc-tag.kyc-required){
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > :is(.tag:not(.warn-tag),.geo-good,.kyc-tag.kyc-required){
   border:1px solid #2b4037!important;background:#132019!important;color:#cee1d6!important;
   border-radius:999px!important;font-weight:550!important;padding:4px 8px!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > .tag:first-child{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > .tag:first-child{
   color:#8ce7c0!important;background:#143126!important;border-color:#2d5a48!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > .warn-tag{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > .warn-tag{
   color:#f1ce86!important;background:#2c2718!important;border:1px solid #544330!important;
   font-weight:600!important;padding:4px 8px!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.neutral-warning,.fact-pill){
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.neutral-warning,.fact-pill){
   border-radius:7px!important;padding:5px 9px!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.fact-pill.good){
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.fact-pill.good){
   color:#8be2bd!important;background:#142b22!important;border-color:#2b4d40!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.neutral-warning) .h,
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .fact-pill{font-weight:550!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .good-warning .h{color:#8be2bd!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .neutral-warning{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.neutral-warning) .h,
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .fact-pill{font-weight:550!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .good-warning .h{color:#8be2bd!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .neutral-warning{
   background:#2b2618!important;border-color:#554433!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .neutral-warning .h{color:#f2ce86!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .neutral-warning .h{color:#f2ce86!important;}
 
 /* Profiles with no warning or status pills still have a complete header outline. */
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .warning-row)) > .detail-head{border-radius:17px!important;}
-
-/* Secondary profile panels share the Overview palette without changing charts or status colors. */
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel > .section-title{
-  font-size:17px!important;
-  letter-spacing:-.015em;
-  color:#e7f2eb!important;
-}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel :is(.complaint,.complaint-detail-card,.chart-box,.sidebar-box){
-  background:linear-gradient(145deg,#14221b,#101914)!important;
-  border-color:var(--overview-rim)!important;
-  border-radius:14px!important;
-  box-shadow:none!important;
-}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel :is(a.complaint,.complaint[tabindex]):hover{
-  border-color:#426b56!important;
-}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel :is(.complaint,.tab-btn,.btn):focus-visible{
-  outline:2px solid #78d6a8;
-  outline-offset:3px;
-}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel .empty-note{
-  padding:clamp(12px,2vw,18px);
-  border:1px dashed #354c40;
-  border-radius:12px;
-  background:#101a15;
-  color:#aabeb1!important;
-  line-height:1.55;
-}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel .section-title button:not(.btn-critical){
-  min-height:36px;border-radius:8px;
-  background:#1b3529!important;border:1px solid #39634f!important;color:#c5f3d9!important;
-}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel .section-title .btn-critical{
-  min-height:36px;border-radius:8px;
-  background:#35211f!important;border:1px solid #68413c!important;color:#f5c4ba!important;
-}
-html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel .chart-box{min-width:0;}
-@media (min-width:901px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel .profile-grid{grid-template-columns:minmax(0,1fr) minmax(230px,286px);gap:18px;}
-}
-@media (max-width:620px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel .stat-tiles{grid-template-columns:repeat(2,minmax(0,1fr))!important;}
-  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick^="setDetailTab("]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"])) > .tab-panel .stat-tile{min-width:0;overflow-wrap:anywhere;}
-}
-
-/* Sportsbook directory: dark styling scoped to the listing, not profile views. */
-.sportsbooks-count,.sportsbooks-position,.sportsbooks-score-gauge{display:none;}
-.sportsbooks-search-icon{width:15px;height:15px;flex:none;color:var(--ink-muted);margin-right:7px;}
-html[data-theme="dark"] #view:has(> .op-list){max-width:1340px!important;}
-html[data-theme="dark"] body:has(#view > .op-list) nav .navlinks a.active{
-  background:#13251d!important;border:1px solid #2b493a!important;border-radius:8px;
-}
-html[data-theme="dark"] #view:has(> .op-list) .page-head{align-items:center!important;margin-bottom:26px!important;}
-html[data-theme="dark"] #view:has(> .op-list) .sportsbooks-heading-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
-html[data-theme="dark"] #view:has(> .op-list) .sportsbooks-heading-line h1{margin:0!important;}
-html[data-theme="dark"] #view:has(> .op-list) .sportsbooks-heading p{color:#a7b9af!important;margin-top:8px!important;}
-html[data-theme="dark"] #view:has(> .op-list) .sportsbooks-count{
-  display:inline-flex;align-items:center;padding:4px 9px;border-radius:999px;
-  color:#90dfb9;background:#152d23;border:1px solid #2e5442;
-  font-size:11px;font-weight:650;white-space:nowrap;
-}
-html[data-theme="dark"] #view:has(> .op-list) .list-controls{
-  margin:0;padding:9px 10px;gap:9px;
-  background:#111c17!important;border-color:#2b4237!important;border-radius:12px;
-}
-html[data-theme="dark"] #view:has(> .op-list) .list-controls .search{background:#15231d!important;border-color:#334d40!important;}
-html[data-theme="dark"] #view:has(> .op-list) .list-controls .search input::placeholder{color:#a0b4a9!important;}
-html[data-theme="dark"] #view:has(> .op-list) .result-count{background:#1b2c25!important;color:#b1c2b9!important;border-color:#2b4237!important;}
-html[data-theme="dark"] #view:has(> .op-list) .filter-btn{color:#e0ede5!important;border-color:#355143!important;background:#162820!important;}
-html[data-theme="dark"] #view:has(> .op-list) .list-table-head{
-  color:#acbeb4!important;background:#102019;border:1px solid #294338;border-bottom:0;
-  border-radius:12px 12px 0 0;padding:13px 18px!important;align-items:center;
-}
-html[data-theme="dark"] #view:has(> .op-list) .list-table-head .th-sort.active{color:#8ce4bb!important;}
-html[data-theme="dark"] #view:has(> .op-list) .sportsbooks-actions-label{text-align:end;}
-html[data-theme="dark"] #view:has(> .op-list) .op-list{gap:10px;}
-html[data-theme="dark"] #view:has(> .op-list) .op-row{
-  background:linear-gradient(110deg,#131f19,#101b16)!important;border-color:#2b4438!important;
-  border-radius:12px!important;box-shadow:none!important;
-}
-html[data-theme="dark"] #view:has(> .op-list) .op-row:first-child{border-top-left-radius:0!important;border-top-right-radius:0!important;}
-html[data-theme="dark"] #view:has(> .op-list) .op-row.op-row-lead{
-  background:linear-gradient(105deg,#142c22,#101f18)!important;border-color:#355647!important;
-}
-html[data-theme="dark"] #view:has(> .op-list) .op-row.op-row-lead::before{background:#65d9a3!important;}
-html[data-theme="dark"] #view:has(> .op-list) .op-row:focus-within,html[data-theme="dark"] #view:has(> .op-list) .op-row:hover{border-color:#507664!important;}
-html[data-theme="dark"] #view:has(> .op-list) .op-logo{background:#15201e!important;border-color:#35493f!important;border-radius:11px!important;}
-html[data-theme="dark"] #view:has(> .op-list) .op-meta{color:#a2b3aa!important;}
-html[data-theme="dark"] #view:has(> .op-list) .op-col-score{position:relative;}
-html[data-theme="dark"] #view:has(> .op-list) .op-col-score .n{color:#81dfb0!important;font-variant-numeric:tabular-nums;}
-html[data-theme="dark"] #view:has(> .op-list) .op-col-info .ki-label,html[data-theme="dark"] #view:has(> .op-list) .op-col-deposits .l,html[data-theme="dark"] #view:has(> .op-list) .op-col-reliability .l{color:#a4b7ac!important;}
-html[data-theme="dark"] #view:has(> .op-list) .op-col-actions .btn{border-radius:8px!important;}
-html[data-theme="dark"] #view:has(> .op-list) .op-col-actions .btn-outline{background:#122219!important;border-color:#365346!important;color:#e3f2ea!important;}
-html[data-theme="dark"] #view:has(> .op-list) .op-col-actions .btn:not(.btn-outline){
-  background:linear-gradient(125deg,#75e4b0,#55d49b)!important;border-color:#5bd49f!important;
-  color:#092017!important;box-shadow:0 3px 12px #2ce3a325!important;
-}
-html[data-theme="dark"] #view:has(> .op-list) .op-col-actions a:focus-visible,html[data-theme="dark"] #view:has(> .op-list) .filter-btn:focus-visible{outline:2px solid #8ce4bb;outline-offset:3px;}
-@media (min-width:1101px){
-  html[data-theme="dark"] #view:has(> .op-list) .list-table-head,html[data-theme="dark"] #view:has(> .op-list) .op-row{
-    grid-template-columns:minmax(285px,2.4fr) minmax(100px,.88fr) minmax(98px,.9fr) minmax(98px,.9fr) minmax(146px,1.1fr) minmax(138px,166px)!important;
-  }
-  html[data-theme="dark"] #view:has(> .op-list) .sportsbooks-position{
-    display:block;position:absolute;inset-block-start:5px;inset-inline-start:7px;
-    background:#20352c;border:1px solid #355043;border-radius:8px;padding:1px 5px;
-    font-size:9px;line-height:1.2;color:#b2d8c6;font-variant-numeric:tabular-nums;
-  }
-  html[data-theme="dark"] #view:has(> .op-list) .op-row{min-height:110px;}
-}
-@media (min-width:1210px){
-  html[data-theme="dark"] #view:has(> .op-list) .sportsbooks-score-gauge{display:block;position:absolute;inset-inline-end:0;inset-block-start:1px;width:39px;height:22px;fill:none;stroke-width:3.5;stroke-linecap:round;}
-  html[data-theme="dark"] #view:has(> .op-list) .gauge-track{stroke:#2d4339;}
-  html[data-theme="dark"] #view:has(> .op-list) .gauge-value{stroke:#72d7a8;}
-}
-@media (max-width:900px){
-  html[data-theme="dark"] #view:has(> .op-list) .op-row:first-child{border-radius:12px!important;}
-}
-@media (max-width:520px){
-  html[data-theme="dark"] #view:has(> .op-list) .list-controls{width:100%;margin:0;}
-  html[data-theme="dark"] #view:has(> .op-list) .list-controls .search{flex:1 0 100%;min-width:0;}
-  html[data-theme="dark"] #view:has(> .op-list) .list-controls .search input{width:100%;min-width:0;}
-}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .warning-row)) > .detail-head{border-radius:17px!important;}
 </style>
 </head>
 <body>
@@ -3305,9 +3183,9 @@ function renderList(){
   const view = document.getElementById("view");
   view.innerHTML = `
     <div class="page-head">
-      <div class="sportsbooks-heading"><div class="sportsbooks-heading-line"><h1>Crypto sportsbooks</h1><span class="sportsbooks-count">${rows.length} ${rows.length===1?"sportsbook":"sportsbooks"} found</span></div><p>Click any crypto sportsbook to see the full profile.</p></div>
+      <div><h1>Crypto sportsbooks</h1><p>Click any crypto sportsbook to see the full profile.</p></div>
       <div class="list-controls">
-        <div class="search"><svg class="sportsbooks-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="searchBox" aria-label="Search crypto sportsbooks" placeholder="Search crypto sportsbooks…" value="${cbgEscape(rawQ)}" oninput="renderList()"></div>
+        <div class="search"><span>🔍</span>&nbsp;<input id="searchBox" placeholder="Search crypto sportsbooks…" value="${(rawQ||"").replace(/"/g,"&quot;")}" oninput="renderList()"></div>
         <span class="result-count">${rows.length} of ${state.operators.length} shown</span>
         <div style="position:relative;">
           <button class="filter-btn ${activeFilterCount?"has-active":""}" onclick="toggleFilterPanel()">
@@ -3332,10 +3210,10 @@ function renderList(){
       <div class="th-sort ${sortKey==="deposits"?"active":""}" onclick="setSort('deposits')">24h Deposits ${sortKey==="deposits"?sortArrowSvg(sortDir):""}</div>
       <div class="th-sort ${sortKey==="reliability"?"active":""}" onclick="setSort('reliability')">Reliability ${sortKey==="reliability"?sortArrowSvg(sortDir):""}</div>
       <div>Key info</div>
-      <div class="sportsbooks-actions-label">Actions</div>
+      <div></div>
     </div>
     <div class="op-list">
-      ${pageRows.map((op,index) => {
+      ${pageRows.map(op => {
         const g = gradeInfo(op.score);
         const rel = reliabilityInfo(op);
         const winnersPill = WINNERS_WELCOME[op.name] ? "Winners welcome" : null;
@@ -3345,12 +3223,8 @@ function renderList(){
         const url = visitUrl(op);
         const filledBars = rel.score===null ? 0 : Math.round(rel.score/2);
         const sportsTier = sportsTierInfo(op);
-        const scorePercent = typeof op.score === "number" && Number.isFinite(op.score) ? Math.min(100,Math.max(0,op.score*10)) : null;
-        const overallPosition = (page-1)*pageSize+index+1;
-        const lead = page===1 && index===0 && sortKey==="trust" && sortDir==="desc" && !q && !activeFilterCount;
         return `
-        <div class="op-row${lead?" op-row-lead":""}">
-          <span class="sportsbooks-position" aria-hidden="true">${String(overallPosition).padStart(2,"0")}</span>
+        <div class="op-row">
           <div class="op-col-main">
             <div class="op-logo">${logoHtml(op)}</div>
             <div class="op-main" onclick="goDetail('${op.id}')">
@@ -3368,7 +3242,6 @@ function renderList(){
             </div>
           </div>
           <div class="op-col-score">
-            ${scorePercent===null ? "" : `<svg class="sportsbooks-score-gauge" viewBox="0 0 42 23" aria-hidden="true"><path class="gauge-track" d="M3 20a18 18 0 0 1 36 0"/><path class="gauge-value" d="M3 20a18 18 0 0 1 36 0" pathLength="100" stroke-dasharray="${scorePercent} 100"/></svg>`}
             <div class="n">${op.score===null?"—":op.score.toFixed(1)}<span style="font-size:13px;font-weight:600;color:var(--ink-muted);">/10</span></div>
             <div class="l"><span class="grade-pill ${g.cls}">${g.label}</span></div>
           </div>
@@ -3391,7 +3264,7 @@ function renderList(){
             ${url ? `<a class="btn btn-sm" href="${url}" target="_blank" rel="${op.affiliateUrl ? "sponsored noopener nofollow" : "noopener noreferrer"}">${op.type === "Betting broker" ? "Visit site" : "Visit sportsbook"}</a>` : ""}
           </div>
         </div>`;
-      }).join("") || `<div class="empty-note">No crypto sportsbooks match "${cbgEscape(q)}".</div>`}
+      }).join("") || `<div class="empty-note">No crypto sportsbooks match "${q}".</div>`}
     </div>
     ${renderPagination(page, totalPages)}
   `;
@@ -4713,7 +4586,7 @@ function blockchainMixFor(op){
 // that operator). Notable this pass: Rollbit's 30D volume has collapsed to
 // near-zero ($66.89K, -99.8%, FairGambling rank fell from 26 to 54) — still
 // carried here since it remains a reviewed operator, just now barely active.
-// Refreshed 8 Nov 2026 from fairgambling.com/analytics's public API (30D window, 73 casinos
+// Refreshed 8 Dec 2026 (volume/deposits/change; wallet+mix still 8 Nov) from fairgambling.com/analytics's public API (30D window, 73 casinos
 // tracked): fgRank = position by 30D deposit volume, volume/deposits/change = deposit volume ($M) /
 // deposit count (K) / 30D deposit-volume % change, wallet/mix = current hot-wallet balance ($M) and its
 // per-chain split. Rollbit no longer appears in FairGambling's 30D ranking so its row is left at the
@@ -4738,59 +4611,59 @@ function blockchainMixFor(op){
 // apparently a display bug on FairGambling's end) so its wallet/mix were
 // left unchanged too, pending a cleaner read next refresh.
 const FAIRGAMBLING_MARKET_DATA = {
-  "Stake": { fgRank:1, volume:1917, deposits:3665.3, wallet:74.71, change:-11.7,
+  "Stake": { fgRank:1, volume:1900, deposits:3940, wallet:74.71, change:-2.8,
                 mix:[["Ethereum",28.7],["Solana",23.1],["TRON",19.5],["BNB Chain",11.6],["Polygon",10.7],["XRP",6.4]] },
-  "Roobet": { fgRank:2, volume:519.3, deposits:684.59, wallet:52.35, change:7.9,
+  "Roobet": { fgRank:3, volume:320, deposits:678.23, wallet:52.35, change:-39.2,
                 mix:[["TRON",42.6],["Ethereum",29.5],["Bitcoin",9.9],["Solana",9.3],["BNB Chain",2.7],["Other",2.7],["XRP",2.2],["Litecoin",1.2]] },
-  "Rainbet": { fgRank:3, volume:380.3, deposits:1072.9, wallet:98.07, change:5.2,
+  "Rainbet": { fgRank:2, volume:328, deposits:946.94, wallet:98.07, change:-16.3,
                 mix:[["Ethereum",25.3],["Solana",21.6],["Other",15.2],["BNB Chain",12.1],["TRON",10.6],["Bitcoin",5.5],["Litecoin",5.2],["Polygon",4.5]] },
-  "Duel": { fgRank:6, volume:241.7, deposits:213.01, wallet:18.64, change:-30.7,
+  "Duel": { fgRank:5, volume:234.5, deposits:225.31, wallet:18.64, change:-5.5,
                 mix:[["Ethereum",36.8],["TRON",23.1],["Solana",17],["BNB Chain",9.1],["Polygon",6.8],["Other",5.1],["XRP",2.1]] },
-  "Shuffle": { fgRank:4, volume:289.1, deposits:604.17, wallet:24.97, change:22.4,
+  "Shuffle": { fgRank:4, volume:263.4, deposits:596.83, wallet:24.97, change:-10.3,
                 mix:[["Ethereum",26.1],["Solana",21.2],["BNB Chain",14.6],["Other",13.7],["Polygon",13.3],["TRON",5.8],["XRP",2.5],["Bitcoin",1.6],["Litecoin",1.1]] },
-  "Gamdom": { fgRank:7, volume:194.8, deposits:214.28, wallet:5.37, change:-19.9,
+  "Gamdom": { fgRank:7, volume:150.9, deposits:217.45, wallet:5.37, change:-24.2,
                 mix:[["Ethereum",50.9],["Solana",23.9],["TRON",13],["BNB Chain",7.3],["XRP",4.9]] },
-  "BC.Game": { fgRank:5, volume:269.1, deposits:206.22, wallet:26.02, change:-1.5,
+  "BC.Game": { fgRank:6, volume:220.6, deposits:311.23, wallet:26.02, change:-19.2,
                 mix:[["BNB Chain",29],["Ethereum",28.1],["Solana",27.5],["Other",7],["Polygon",3.5],["TRON",3.1],["XRP",1.9]] },
-  "1win": { fgRank:9, volume:123.3, deposits:372.77, wallet:24.8, change:-15.1,
+  "1win": { fgRank:8, volume:103.7, deposits:391.05, wallet:24.8, change:-16.7,
                 mix:[["BNB Chain",33.4],["TRON",22.3],["Ethereum",18.5],["Solana",9.2],["Other",5.3],["Litecoin",4.1],["Bitcoin",3.7],["Polygon",3.2],["XRP",0.2]] },
-  "StakeUS": { fgRank:10, volume:85.73, deposits:175.54, wallet:11.02, change:1.8,
+  "StakeUS": { fgRank:9, volume:94.1, deposits:167.68, wallet:11.02, change:5.8,
                 mix:[["Polygon",41.5],["Ethereum",24],["XRP",11.9],["Solana",11.3],["TRON",6.5],["BNB Chain",4.8]] },
-  "Sportsbet.io": { fgRank:16, volume:34.18, deposits:12.242, wallet:0.8719, change:-49.3,
+  "Sportsbet.io": { fgRank:18, volume:22, deposits:25.39, wallet:0.8719, change:-78.3,
                 mix:[["BNB Chain",79.6],["Solana",20.4]] },
-  "Thrill": { fgRank:12, volume:64.37, deposits:132.93, wallet:2.563, change:27.9,
+  "Thrill": { fgRank:11, volume:55.7, deposits:135.4, wallet:2.563, change:-14.4,
                 mix:[["TRON",20.8],["Ethereum",20.5],["BNB Chain",20.4],["Solana",15.3],["Other",9.6],["Polygon",7.2],["XRP",3.5],["Bitcoin",2.8]] },
-  "Winna": { fgRank:15, volume:40.48, deposits:60.95, wallet:1.566, change:13.3,
+  "Winna": { fgRank:15, volume:28.8, deposits:100.23, wallet:1.566, change:-29.7,
                 mix:[["Ethereum",43.3],["Solana",29.2],["TRON",13.3],["BNB Chain",10.4],["XRP",2.3],["Other",1.2],["Bitcoin",0.2],["Litecoin",0.1]] },
-  "Betpanda": { fgRank:13, volume:62.67, deposits:138.14, wallet:5.528, change:5.6,
+  "Betpanda": { fgRank:10, volume:55.8, deposits:140.82, wallet:5.528, change:-13.8,
                 mix:[["Ethereum",64.8],["TRON",23.4],["BNB Chain",5.9],["Solana",2.9],["Other",2.2],["XRP",0.9]] },
-  "Duelbits": { fgRank:25, volume:22.5, deposits:49.398, wallet:6.066, change:-28.2,
+  "Duelbits": { fgRank:21, volume:19.5, deposits:39.9, wallet:6.066, change:-14.8,
                 mix:[["Ethereum",58.8],["Solana",17.9],["TRON",13.5],["BNB Chain",9.7],["XRP",0.1]] },
-  "500Casino": { fgRank:19, volume:28.39, deposits:87.425, wallet:2.33, change:17.9,
+  "500Casino": { fgRank:13, volume:38.6, deposits:83.06, wallet:2.33, change:33.6,
                 mix:[["Ethereum",31.3],["TRON",18.6],["Solana",16.1],["BNB Chain",10.4],["Other",8.5],["Litecoin",6.2],["Bitcoin",4.3],["Polygon",4.3],["XRP",0.3]] },
-  "Razed": { fgRank:21, volume:27.36, deposits:33.403, wallet:4.016, change:-4.9,
+  "Razed": { fgRank:16, volume:26.6, deposits:34.39, wallet:4.016, change:-4.1,
                 mix:[["Ethereum",63.3],["TRON",22.1],["Solana",11.7],["Litecoin",2],["BNB Chain",0.9]] },
-  "Yeet": { fgRank:23, volume:23.49, deposits:35.357, wallet:3.741, change:-35.3,
+  "Yeet": { fgRank:17, volume:24.6, deposits:28.74, wallet:3.741, change:2.3,
                 mix:[["Ethereum",28.8],["TRON",23.5],["Solana",14.3],["BNB Chain",11.8],["Polygon",8.5],["Other",8.1],["Bitcoin",3.7],["Litecoin",1],["XRP",0.4]] },
-  "Dicey.com": { fgRank:17, volume:32.98, deposits:15.249, wallet:7.117, change:93.4,
+  "Dicey.com": { fgRank:22, volume:18.4, deposits:17.71, wallet:7.117, change:-45.5,
                 mix:[["Ethereum",44.8],["Solana",40.3],["Bitcoin",7.5],["TRON",7.3]] },
-  "Cloudbet": { fgRank:14, volume:45.89, deposits:13.166, wallet:15.68, change:27.9,
+  "Cloudbet": { fgRank:12, volume:45, deposits:16.59, wallet:15.68, change:-2.0,
                 mix:[["TRON",24.4],["Ethereum",17.7],["Other",17.6],["Solana",16.1],["Polygon",10.3],["BNB Chain",10.1],["Bitcoin",3.5],["Litecoin",0.3]] },
-  "BetFury": { fgRank:20, volume:28.17, deposits:40.136, wallet:3.827, change:-36.1,
+  "BetFury": { fgRank:14, volume:32.8, deposits:40.72, wallet:3.827, change:12.5,
                 mix:[["Ethereum",22.6],["Other",22.5],["BNB Chain",19.4],["TRON",14.3],["Polygon",10.6],["Solana",7.8],["XRP",2.6]] },
-  "SolCasino.io": { fgRank:31, volume:12.95, deposits:55.781, wallet:6.455, change:-15.8,
+  "SolCasino.io": { fgRank:24, volume:11.2, deposits:52.22, wallet:6.455, change:-14.7,
                 mix:[["Solana",73],["TRON",10.7],["Other",7],["BNB Chain",4],["XRP",2.9],["Polygon",1.9],["Ethereum",0.5]] },
   "Rollbit": { fgRank:21, volume:0.001, deposits:0.137, wallet:0.1593, change:-99.8,
                 mix:[["Ethereum",97.5],["Solana",2.5]] },
-  "Acebet": { fgRank:40, volume:4.611, deposits:6.801, wallet:0.2873, change:26.1,
+  "Acebet": { fgRank:31, volume:4.2, deposits:6.44, wallet:0.2873, change:-10.2,
                 mix:[["Ethereum",52.9],["Solana",17.2],["Litecoin",14.5],["Bitcoin",11.6],["XRP",3.6],["BNB Chain",0.3]] },
-  "Whale.io": { fgRank:42, volume:3.851, deposits:10.959, wallet:0.1995, change:45.9,
+  "Whale.io": { fgRank:37, volume:2, deposits:10.02, wallet:0.1995, change:-50.0,
                 mix:[["TRON",61.9],["BNB Chain",25.6],["Solana",8.5],["Ethereum",3.9]] },
-  "Goated": { fgRank:46, volume:3.209, deposits:19.087, wallet:0.6756, change:-20.3,
+  "Goated": { fgRank:34, volume:2.4, deposits:18.52, wallet:0.6756, change:-26.0,
                 mix:[["Ethereum",35.1],["TRON",20.8],["BNB Chain",20],["Solana",16.6],["Litecoin",2.8],["XRP",2.5],["Bitcoin",2.2]] },
-  "DuckDice": { fgRank:49, volume:2.645, deposits:13.704, wallet:0.4239, change:54.1,
+  "DuckDice": { fgRank:35, volume:2.2, deposits:17.43, wallet:0.4239, change:-18.7,
                 mix:[["Ethereum",28.2],["Polygon",19.2],["BNB Chain",15.7],["Solana",14.6],["TRON",10.6],["XRP",7.8],["Other",3.8]] },
-  "Chips.gg": { fgRank:55, volume:1.11, deposits:6.063, wallet:3.858, change:2.7,
+  "Chips.gg": { fgRank:43, volume:0.7801, deposits:4.66, wallet:3.858, change:-31.2,
                 mix:[["Bitcoin",57],["BNB Chain",14.5],["Ethereum",9.7],["Litecoin",9.7],["TRON",9.1]] }
 ,
   // MetaWin, Toshi.bet (listed by FairGambling as "Toshibet") and Qzino
@@ -4801,11 +4674,11 @@ const FAIRGAMBLING_MARKET_DATA = {
   // reported as negligible/"N/S" for some) — the mix below only includes
   // chains FairGambling itself reported a nonzero balance for for that
   // operator.
-  "MetaWin": { fgRank:22, volume:25.72, deposits:85.549, wallet:3.303, change:-7.9,
+  "MetaWin": { fgRank:19, volume:22, deposits:73.86, wallet:3.303, change:-16.5,
                 mix:[["Solana",50.2],["Ethereum",43.3],["BNB Chain",2.8],["TRON",2],["Bitcoin",0.9],["Litecoin",0.8]] },
-  "Toshi.bet": { fgRank:29, volume:17.53, deposits:24.398, wallet:0.4873, change:-50.3,
+  "Toshi.bet": { fgRank:25, volume:7.4, deposits:21.05, wallet:0.4873, change:-58.2,
                 mix:[["Solana",36.3],["Ethereum",19.2],["Other",12.6],["TRON",11.9],["Bitcoin",8.5],["BNB Chain",6.9],["Litecoin",2.8],["Polygon",1.9]] },
-  "Qzino": { fgRank:41, volume:4.32, deposits:22.055, wallet:0.9781, change:25.6,
+  "Qzino": { fgRank:30, volume:4.5, deposits:21.16, wallet:0.9781, change:3.7,
                 mix:[["BNB Chain",36.2],["Ethereum",23.9],["TRON",23.5],["Solana",8.6],["Polygon",4.3],["Other",3.4]] },
 };
 function blockchainDonutSvg(mix){
