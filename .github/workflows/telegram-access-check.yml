@@ -11,7 +11,7 @@ jobs:
     steps:
       - name: Verify bot identity and channel permission without posting
         env:
-          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BOT_TOKEN: ${{ secrets.CRYPTOBETGRADE_BOT }}
         run: |
           python3 - <<'PY'
           import json, os, re, sys, urllib.error, urllib.parse, urllib.request
@@ -22,7 +22,7 @@ jobs:
 
           token = os.environ.get("BOT_TOKEN", "")
           if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
-              stop("TELEGRAM_BOT_TOKEN is missing or invalid.")
+              stop("CRYPTOBETGRADE_BOT is missing or invalid.")
 
           class NoRedirect(urllib.request.HTTPRedirectHandler):
               def redirect_request(self, *args, **kwargs):
