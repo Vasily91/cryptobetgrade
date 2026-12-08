@@ -1,0 +1,79 @@
+name: Publish first CryptoBetGrade Telegram post
+'on':
+  push:
+    branches: [ops/telegram-access-check]
+    paths: [.github/workflows/telegram-first-post.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Publish the authorized first post once
+        env:
+          BOT_TOKEN: ${{ secrets.CRYPTOBETGRADE_BOT }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.error, urllib.parse, urllib.request
+
+          def stop(message):
+              print(message)
+              sys.exit(1)
+
+          if os.environ.get("GITHUB_RUN_ATTEMPT") != "1":
+              print("Reruns do not resend this post.")
+              sys.exit(0)
+
+          token = os.environ.get("BOT_TOKEN", "")
+          if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+              stop("CRYPTOBETGRADE_BOT is missing or invalid.")
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect)
+
+          def call(method, **params):
+              query = urllib.parse.urlencode(params).encode("ascii")
+              request = urllib.request.Request(
+                  "https://api.telegram.org/bot" + token + "/" + method, data=query
+              )
+              try:
+                  with opener.open(request, timeout=12) as result:
+                      response = json.load(result)
+              except urllib.error.HTTPError as error:
+                  try:
+                      reason = str(json.load(error).get("description", "")).lower()
+                  except Exception:
+                      reason = ""
+                  for safe_reason in ("chat not found", "bot is not a member", "not enough rights", "user not found"):
+                      if safe_reason in reason:
+                          stop(f"Telegram {method} returned HTTP {error.code}: {safe_reason}.")
+                  stop(f"Telegram {method} returned HTTP {error.code}.")
+              except Exception:
+                  stop(f"Telegram {method} could not be verified.")
+              if not response.get("ok"):
+                  stop(f"Telegram rejected {method}.")
+              return response["result"]
+
+          bot = call("getMe")
+          if bot.get("username", "").lower() != "cryptobetgrade_bot":
+              stop("The credential does not belong to @cryptobetgrade_bot.")
+          channel = call("getChat", chat_id="@cryptobetgradechannel")
+          if channel.get("type") != "channel" or channel.get("username", "").lower() != "cryptobetgradechannel":
+              stop("The target is not the expected Telegram channel.")
+          membership = call("getChatMember", chat_id="@cryptobetgradechannel", user_id=bot["id"])
+          if membership.get("status") != "administrator" or membership.get("can_post_messages") is not True:
+              stop("The bot lacks Post Messages permission.")
+          body = (
+              "Welcome to CryptoBetGrade. Here we’ll share new research and documented sportsbook disputes.\n\n"
+              "First up: The House Takes the Bet. Does It Take the Risk? "
+              "We look at three disputes and what sportsbooks should explain when they void bets or withhold balances.\n\n"
+              "https://cryptobetgrade.com/research-house-bet-risk"
+          )
+          post = call("sendMessage", chat_id="@cryptobetgradechannel", text=body)
+          if post.get("chat", {}).get("username", "").lower() != "cryptobetgradechannel":
+              stop("Telegram did not confirm the intended channel.")
+          print("Published: https://t.me/cryptobetgradechannel/" + str(post["message_id"]))
+          PY
