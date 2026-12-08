@@ -1,0 +1,78 @@
+name: Verify Telegram account connection
+'on':
+  push:
+    branches: [ops/telegram-access-check]
+    paths: [.github/workflows/telegram-account-check.yml]
+permissions: {}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify Secretary Mode and account access
+        env:
+          BOT_TOKEN: ${{ secrets.CRYPTOBETGRADE_BOT }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, urllib.error, urllib.parse, urllib.request
+
+          def stop(message):
+              print(message)
+              sys.exit(1)
+
+          token = os.environ.get("BOT_TOKEN", "")
+          if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+              stop("CRYPTOBETGRADE_BOT is missing or invalid.")
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          opener = urllib.request.build_opener(NoRedirect)
+
+          def call(method, **params):
+              query = urllib.parse.urlencode(params).encode("ascii")
+              request = urllib.request.Request(
+                  "https://api.telegram.org/bot" + token + "/" + method, data=query
+              )
+              try:
+                  with opener.open(request, timeout=12) as result:
+                      response = json.load(result)
+              except urllib.error.HTTPError as error:
+                  try:
+                      reason = str(json.load(error).get("description", "")).lower()
+                  except Exception:
+                      reason = ""
+                  for safe_reason in ("chat not found", "bot is not a member", "not enough rights", "user not found"):
+                      if safe_reason in reason:
+                          stop(f"Telegram {method} returned HTTP {error.code}: {safe_reason}.")
+                  stop(f"Telegram {method} returned HTTP {error.code}.")
+              except Exception:
+                  stop(f"Telegram {method} could not be verified.")
+              if not response.get("ok"):
+                  stop(f"Telegram rejected {method}.")
+              return response["result"]
+
+          bot = call("getMe")
+          if bot.get("username", "").lower() != "cryptobetgrade_bot":
+              stop("The credential does not belong to @cryptobetgrade_bot.")
+          if bot.get("can_connect_to_business") is not True:
+              stop("Secretary Mode is not enabled for this bot.")
+          print("Secretary Mode is enabled.")
+          webhook = call("getWebhookInfo")
+          if webhook.get("url"):
+              print("An existing webhook is configured; this check does not change it.")
+              sys.exit(0)
+          updates = call("getUpdates", allowed_updates=json.dumps(["business_connection"]), limit=100, timeout=0)
+          connections = [u["business_connection"] for u in updates if "business_connection" in u]
+          if not connections:
+              print("No account connection event is available to verify.")
+              sys.exit(0)
+          last = connections[-1]
+          if last.get("is_enabled") and last.get("rights", {}).get("can_reply"):
+              print("An active account connection with reply permission was verified.")
+          elif last.get("is_enabled"):
+              print("An active account connection exists without reply permission.")
+          else:
+              print("The last account connection event shows it is disconnected.")
+          PY
