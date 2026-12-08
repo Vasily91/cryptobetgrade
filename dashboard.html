@@ -3343,6 +3343,7 @@ function renderList(){
         const url = visitUrl(op);
         const filledBars = rel.score===null ? 0 : Math.round(rel.score/2);
         const sportsTier = sportsTierInfo(op);
+        const cryptoCount = op.type === "Betting broker" && Number.isInteger(op.sidebar?.cryptoCount) && op.sidebar.cryptoCount > 0 ? op.sidebar.cryptoCount : null;
         const scorePercent = typeof op.score === "number" && Number.isFinite(op.score) ? Math.min(100,Math.max(0,op.score*10)) : null;
         const overallPosition = (page-1)*pageSize+index+1;
         const lead = page===1 && index===0 && sortKey==="trust" && sortDir==="desc" && !q && !activeFilterCount;
@@ -3357,11 +3358,11 @@ function renderList(){
                 <span>${op.type === "Betting broker" ? "Sportsbook broker" : op.type}</span>
                 ${kycTagHtml(op)}
                 ${year!=="—" ? `<span>Est. ${year}</span>` : ""}
-                ${op.type === "Betting broker" && Number.isInteger(op.sidebar?.cryptoCount) ? `<span>${op.sidebar.cryptoCount} crypto assets</span>` : ""}
               </div>
               <div class="op-tagrow">
                 ${sevCon ? `<span class="mini-tag bad">${sevCon}</span>` : ""}
                 ${pros.map(p => `<span class="mini-tag good">${p}</span>`).join("")}
+                ${cryptoCount ? `<span class="mini-tag good">${cryptoCount} ${cryptoCount===1?"cryptocurrency":"cryptocurrencies"} accepted</span>` : ""}
               </div>
             </div>
           </div>
