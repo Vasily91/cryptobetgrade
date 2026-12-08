@@ -2045,6 +2045,62 @@ html[data-theme="dark"] #top-operators .btn-mini-primary:hover{
 </style>
 
 <style>nav{zoom:1.1;}</style>
+<style>
+/* Homepage: foreground the research pitch and preserve the generated results and scores. */
+html[data-theme="dark"] .hero{
+  background:radial-gradient(770px 330px at 79% 4%,#19442c55,transparent 71%),linear-gradient(180deg,#0b120e,#101913)!important;
+  border-bottom-color:#20382c!important;
+}
+html[data-theme="dark"] .hero .kicker{
+  color:#87e8b6!important;border-color:#2d5641!important;
+  background:#13271e!important;border-radius:999px!important;
+}
+html[data-theme="dark"] .hero h1{color:#f2f8f4!important;}
+html[data-theme="dark"] .hero h1 > span{color:#43e99c!important;}
+html[data-theme="dark"] .hero p.sub{color:#b4c5ba!important;}
+html[data-theme="dark"] .hero-proof{color:#a8b8ae!important;}
+html[data-theme="dark"] .hero-proof b{color:#e2f2e8!important;}
+html[data-theme="dark"] .search-wrap .searchbar{
+  background:#131f19!important;border-color:#354d40!important;border-radius:13px!important;
+  box-shadow:0 9px 22px #0004!important;
+}
+html[data-theme="dark"] .search-wrap .searchbar:focus-within{border-color:#6edba6!important;}
+html[data-theme="dark"] .searchbar input::placeholder{color:#a1b5a9!important;}
+html[data-theme="dark"] .searchbar .btn{
+  background:linear-gradient(125deg,#69e7ad,#1fd894)!important;border:1px solid #6be4ad!important;
+  color:#082017!important;border-radius:9px!important;box-shadow:0 3px 12px #38d99b35!important;
+}
+html[data-theme="dark"] .searchbar .btn::after{content:" →";margin-inline-start:.35em;}
+html[data-theme="dark"] .visual-main-card-3d{
+  background:linear-gradient(145deg,#172921,#111b16)!important;border-color:#365446!important;
+  border-radius:15px!important;box-shadow:0 15px 40px #0006,0 -1px 14px #65e9a323!important;
+}
+html[data-theme="dark"] .vm-trust strong,html[data-theme="dark"] #top-operators .trust-score-main strong{color:#64dda4!important;}
+html[data-theme="dark"] #top-operators .eyebrow{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 8px;
+  border:1px solid #2b5441;border-radius:999px;background:#152b20;color:#87dfb1!important;
+}
+html[data-theme="dark"] #top-operators .eyebrow::before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#65dca1;
+}
+html[data-theme="dark"] #top-operators .top5-card{
+  background:linear-gradient(145deg,#14221b,#101914)!important;border-color:#2b4438!important;
+  border-radius:15px!important;
+}
+html[data-theme="dark"] #top-operators .top5-card.rank-1{
+  background:radial-gradient(ellipse at 12% 0%,#1d4533,transparent 72%),#14221b!important;
+  border-color:#418369!important;box-shadow:0 8px 26px #13b77023!important;
+}
+html[data-theme="dark"] #top-operators .top5-card .op-logo{
+  background:#111b17!important;border-color:#314a3e!important;
+}
+@media(min-width:921px){
+  html[data-theme="dark"] .hero .hero-grid{max-width:1188px!important;gap:clamp(25px,4vw,60px);}
+  html[data-theme="dark"] .hero h1{font-size:clamp(42px,4.2vw,58px)!important;letter-spacing:-.043em!important;line-height:1.04!important;}
+  html[data-theme="dark"] .hero h1 > span{display:block;}
+  html[data-theme="dark"] #top-operators > .wrap{max-width:1090px!important;}
+}
+</style>
 </head>
 <body>
 <script>
@@ -2143,7 +2199,7 @@ function handleLogoError(img){
           <path d="M12 3l7 3.5v5c0 5-3 8.5-7 9.5-4-1-7-4.5-7-9.5v-5L12 3z"/>
           <path d="m9 12 2 2 4-4"/>
         </svg>
-        CRYPTO SPORTSBOOK INTELLIGENCE
+        CRYPTOBETGRADE · INDEPENDENT RESEARCH
       </span>
 
       <div class="mobile-hero-row">
@@ -2162,7 +2218,7 @@ function handleLogoError(img){
 
       <div class="search-wrap">
         <div class="searchbar">
-          <input type="text" id="heroSearchInput" placeholder="Search a sportsbook" autocomplete="off" onkeydown="heroSearchKeydown(event)">
+          <input type="text" id="heroSearchInput" aria-label="Search a crypto sportsbook" placeholder="Search a crypto sportsbook…" autocomplete="off" onkeydown="heroSearchKeydown(event)">
           <button class="btn" onclick="heroSearchGo()">Search</button>
         </div>
         <div id="heroSearchResults" class="search-dropdown"></div>
