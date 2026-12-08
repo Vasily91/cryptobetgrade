@@ -1169,6 +1169,39 @@ html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="set
     min-height:44px;
   }
 }
+
+/* Approved 500Casino layout: the sidebar starts alongside the tabs on wide screens. */
+html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino){
+  max-width:1076px!important;
+  --overview-rim:#2b4438;
+  --overview-surface:#101b17;
+}
+html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .detail-head{
+  background:radial-gradient(ellipse at 56% 0%,rgba(59,172,123,.12),transparent 74%),#101a16!important;
+}
+html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .ov-main > .overview-text{max-inline-size:none;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .profile-visit-btn{
+  background:linear-gradient(130deg,#26ed9d,#0dd48a)!important;
+  box-shadow:0 3px 14px #14df9350!important;
+}
+html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .tab-bar{margin-top:24px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .tab-panel{padding-top:22px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .stat-tile{
+  box-shadow:inset 0 1px 0 #72e6ae60,0 -2px 9px -5px #21e2957a!important;
+}
+.detail-card > .tab-bar:has(> .profile-bonus-jump){flex-wrap:wrap;}
+#bonuses-500casino{scroll-margin-block-start:100px;}
+#bonuses-500casino:focus-visible{outline:2px solid var(--brand);outline-offset:4px;}
+@media (min-width:1000px){
+  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .detail-head{padding:24px 25px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .warning-row{padding:14px 25px 16px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .ov-grid{grid-template-columns:minmax(0,1fr) 318px!important;gap:18px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .ov-side{margin-top:-64px;}
+}
+@media (max-width:520px){
+  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .tab-bar{width:auto;justify-content:flex-start;gap:3px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .ov-main > .complaints-preview-box{order:0;}
+}
 </style>
 </head>
 <body>
@@ -3386,6 +3419,21 @@ function renderDetail(id){
     </div>
   `;
   if(!editing) initGeoStatus(id);
+  if(!editing && id === "500casino" && detailTab === "overview" && typeof view.querySelectorAll === "function"){
+    const tabs = view.querySelector(".tab-bar");
+    const target = Array.from(view.querySelectorAll(".ov-main > .section-title")).find(el => el.textContent.trim() === "Bonuses, withdrawals & KYC");
+    if(tabs && target){
+      target.id = "bonuses-500casino";
+      target.tabIndex = -1;
+      const jump = document.createElement("button");
+      jump.type = "button";
+      jump.className = "tab-btn profile-bonus-jump";
+      jump.textContent = "Bonuses";
+      jump.setAttribute("aria-controls", target.id);
+      jump.addEventListener("click", () => { target.scrollIntoView({block:"start"}); target.focus({preventScroll:true}); });
+      tabs.appendChild(jump);
+    }
+  }
   if(!editing && detailTab === "complaints" && activeCommunityComplaintId) cbgLoadCommunityDetail(id, activeCommunityComplaintId);
   else if(!editing && detailTab === "complaints") cbgLoadComplaints(id, op.name);
   if(!editing && detailTab === "reviews") cbgLoadReviews(id, op.name);
