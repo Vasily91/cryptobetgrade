@@ -109,12 +109,16 @@ export function matchSeoRoute(pathname) {
 
 // Hand-written <title> overrides for selected operator profiles.
 const OPERATOR_TITLE_OVERRIDES = {
+  "madmarket": "MadMarket Betting Broker Review: Crypto, KYC & Terms",
+  "sportmarket": "Sportmarket Betting Broker Review: Crypto, KYC & Licence",
   "vega-bet": "Vega.bet Sportsbook Review: Licence, KYC & Complaints",
   "trustdice": "Trust Dice Sportsbook Review: Licensing, Withdrawals & Complaints",
   "jb-com": "JB.COM Sportsbook Review: Licence, Verification & Complaints",
   "hexabet": "Hexabet Review: Withdrawal, KYC & Betting Complaints",
 };
 const OPERATOR_DESCRIPTION_OVERRIDES = {
+  "madmarket": "MadMarket (madmarket.io) betting broker profile: Edge, crypto payments, identity verification, Anjouan licensing and the irregular-play withdrawal clause.",
+  "sportmarket": "Sportmarket (sportmarket.com) betting broker profile: verified Isle of Man licence, BTC, USDT and USDC funding, client-fund exceptions and bookmaker rules.",
   "bookie-ag": "Two documented Bookie.ag sports betting disputes: an account closure after a country restriction and a FreePlay winnings dispute. Includes sources and payout status.",
   "hexabet": "Review documented Hexabet withdrawal, verification and sportsbook disputes with source links, operator responses and confirmed case outcomes.",
 };

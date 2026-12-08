@@ -1422,6 +1422,8 @@ const RELIABILITY_SCORE = {
 // KYC paragraph in each operator's profile, not as a separate badge state —
 // that's where the detail and the sourcing already live.
 const KYC_STANCE = {
+  "MadMarket": "required",
+  "Sportmarket": "required",
   "Kings Game": "conditional",
   "Jack": "conditional",
   "Vega.bet": "conditional",
@@ -2589,10 +2591,12 @@ function seedOperators(){
     ["JB.COM","jb.com", null, null, null, null],
     ["Hexabet","hexabet.io", null, null, null, null],
     ["Velwins","velwins.pro", null, null, null, null],
+    ["MadMarket","madmarket.io", null, null, null, null, "Betting broker"],
+    ["Sportmarket","sportmarket.com", null, null, null, null, "Betting broker"],
     ["Bookie.ag","bookie.ag", null, null, null, null],
     ["Bitz.io","bitz.io", null, null, null, null],
   ];
-  return seed.map(([name,domain,deposits24h,uaw24h,balance,rank]) => {
+  return seed.map(([name,domain,deposits24h,uaw24h,balance,rank,type="Crypto sportsbook"]) => {
     const av = ANNUAL_VOLUME[name];
     const info = COMPANY_INFO[name];
     const terms = TERMS_INFO[name];
@@ -2600,7 +2604,7 @@ function seedOperators(){
     const trust = computeTrustScore(name);
     return {
       id: OPERATOR_ID_OVERRIDES[name] || slug(name),
-      name, type:"Crypto sportsbook",
+      name, type,
       logoDomain: domain, logoData: LOGO_OVERRIDES[name] || null,
       officialUrl: "", affiliateUrl: AFFILIATE_URLS[name] || "",
       grade: null, score: trust.score,
@@ -2648,7 +2652,7 @@ let state = {
   operators: seedOperators(),
   listSort: { key: "trust", dir: "desc" },
   listPage: 1,
-  listFilters: { kyc: [], provider: [], onchain: [] },
+  listFilters: { kyc: [], provider: [], onchain: [], type: [] },
   filterPanelOpen: false
 };
 let isAdmin = false;
@@ -2671,6 +2675,7 @@ function trustRingColor(cls){
 // an operator with no score yet, falls back to the highest-scored other
 // operators rather than making a false "similar" claim.
 function similarOperatorsHtml(op){
+  if (op.type === "Betting broker") return "";
   const others = state.operators.filter(o => o.id !== op.id && o.scoreSource !== "editorial" && o.score !== null && o.score !== undefined);
   if(!others.length) return "";
   const hasScore = op.scoreSource !== "editorial" && op.score !== null && op.score !== undefined;
@@ -2945,7 +2950,7 @@ function toggleFilter(dim, val){
   renderList();
 }
 function clearFilters(){
-  state.listFilters = { kyc:[], provider:[], onchain:[] };
+  state.listFilters = { kyc:[], provider:[], onchain:[], type:[] };
   state.listPage = 1;
   renderList();
 }
@@ -2996,6 +3001,7 @@ function renderList(){
   let rows = state.operators.filter(o => o.name.toLowerCase().includes(q));
 
   const f = state.listFilters;
+  if(f.type?.length) rows = rows.filter(o => f.type.includes(o.type));
   if(f.kyc.length) rows = rows.filter(o => f.kyc.includes(kycStanceOf(o.name)));
   if(f.provider && f.provider.length) rows = rows.filter(o => f.provider.includes(sportsbookProviderOf(o.name)));
   if(f.onchain && f.onchain.length) rows = rows.filter(o => o.onchain && o.onchain.deposits24h !== null && o.onchain.deposits24h !== undefined);
@@ -3012,14 +3018,14 @@ function renderList(){
   if(state.listPage < 1) state.listPage = 1;
   const page = state.listPage;
   const pageRows = rows.slice((page-1)*pageSize, page*pageSize);
-  const activeFilterCount = f.kyc.length + (f.provider ? f.provider.length : 0) + (f.onchain ? f.onchain.length : 0);
+  const activeFilterCount = (f.type?.length || 0) + f.kyc.length + (f.provider ? f.provider.length : 0) + (f.onchain ? f.onchain.length : 0);
 
   const view = document.getElementById("view");
   view.innerHTML = `
     <div class="page-head">
-      <div><h1>Crypto sportsbooks</h1><p>Click any crypto sportsbook to see the full profile.</p></div>
+      <div><h1>Crypto sportsbooks &amp; betting brokers</h1><p>Compare sportsbooks and brokers that accept crypto.</p></div>
       <div class="list-controls">
-        <div class="search"><span>🔍</span>&nbsp;<input id="searchBox" placeholder="Search crypto sportsbooks…" value="${(rawQ||"").replace(/"/g,"&quot;")}" oninput="renderList()"></div>
+        <div class="search"><span>🔍</span>&nbsp;<input id="searchBox" placeholder="Search sportsbooks and brokers…" value="${(rawQ||"").replace(/"/g,"&quot;")}" oninput="renderList()"></div>
         <span class="result-count">${rows.length} of ${state.operators.length} shown</span>
         <div style="position:relative;">
           <button class="filter-btn ${activeFilterCount?"has-active":""}" onclick="toggleFilterPanel()">
@@ -3027,6 +3033,8 @@ function renderList(){
             Filters${activeFilterCount?` (${activeFilterCount})`:""}
           </button>
           <div class="filter-panel ${state.filterPanelOpen?"open":""}">
+            <div class="fp-title">Operator type</div>
+            ${["Crypto sportsbook", "Betting broker"].map(k => `<label><input type="checkbox" ${(f.type||[]).includes(k)?"checked":""} onchange="toggleFilter('type','${k}')"> ${k}</label>`).join("")}
             <div class="fp-title">KYC stance</div>
             ${Object.keys(KYC_STANCE_LABEL).filter(k => k !== "unclear").map(k => `<label><input type="checkbox" ${f.kyc.includes(k)?"checked":""} onchange="toggleFilter('kyc','${k}')"> ${KYC_STANCE_LABEL[k]}</label>`).join("")}
             <div class="fp-title">Sportsbook provider</div>
@@ -3039,7 +3047,7 @@ function renderList(){
       </div>
     </div>
     <div class="list-table-head">
-      <div>Sportsbook</div>
+      <div>Operator</div>
       <div class="th-sort ${sortKey==="trust"?"active":""}" onclick="setSort('trust')">Trust Score ${sortKey==="trust"?sortArrowSvg(sortDir):""}</div>
       <div class="th-sort ${sortKey==="deposits"?"active":""}" onclick="setSort('deposits')">24h Deposits ${sortKey==="deposits"?sortArrowSvg(sortDir):""}</div>
       <div class="th-sort ${sortKey==="reliability"?"active":""}" onclick="setSort('reliability')">Reliability ${sortKey==="reliability"?sortArrowSvg(sortDir):""}</div>
@@ -3094,10 +3102,10 @@ function renderList(){
           </div>
           <div class="op-col-actions">
             <a class="btn btn-outline btn-sm" href="/sportsbooks/${op.id}">View profile</a>
-            ${url ? `<a class="btn btn-sm" href="${url}" target="_blank" rel="${op.affiliateUrl ? "sponsored noopener nofollow" : "noopener noreferrer"}">Visit sportsbook</a>` : ""}
+            ${url ? `<a class="btn btn-sm" href="${url}" target="_blank" rel="${op.affiliateUrl ? "sponsored noopener nofollow" : "noopener noreferrer"}">${op.type === 'Betting broker' ? 'Visit broker' : 'Visit sportsbook'}</a>` : ""}
           </div>
         </div>`;
-      }).join("") || `<div class="empty-note">No crypto sportsbooks match "${q}".</div>`}
+      }).join("") || `<div class="empty-note">No operators match "${q}".</div>`}
     </div>
     ${renderPagination(page, totalPages)}
   `;
@@ -3172,7 +3180,7 @@ function renderDetail(id){
                  </div>`
             }
           </div>
-          ${!editing && visitUrl(op) ? `<div class="profile-visit-wrap"><a href="${visitUrl(op)}" target="_blank" rel="sponsored noopener nofollow" class="btn profile-visit-btn">Visit sportsbook ↗</a></div>` : ""}
+          ${!editing && visitUrl(op) ? `<div class="profile-visit-wrap"><a href="${visitUrl(op)}" target="_blank" rel="${op.type === 'Betting broker' && !op.affiliateUrl ? 'noopener noreferrer' : 'sponsored noopener nofollow'}" class="btn profile-visit-btn">${op.type === 'Betting broker' ? 'Visit broker' : 'Visit sportsbook'} ↗</a></div>` : ""}
         </div>
       </div>
 
