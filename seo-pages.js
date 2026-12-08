@@ -120,6 +120,86 @@ const OPERATOR_DESCRIPTION_OVERRIDES = {
 };
 
 const OPERATOR_REVIEW_NOTES = {
+  "solcasino-io": [
+    "SolCasino.io Review: Solana Casino & Withdrawal Disputes",
+    "Review SolCasino.io’s payment and sportsbook disputes. This is the Solana-based SolCasino.io brand, not the separate casino at sol.casino.",
+    "Is SolCasino.io the same as Sol Casino?",
+    "No. This profile covers SolCasino.io, the Solana-based brand. For reports about sol.casino, use the separate Sol Casino profile. The case records below belong to SolCasino.io only.",
+    [
+      [
+        "/sportsbooks/sol-casino",
+        "Sol Casino (sol.casino) review"
+      ],
+      [
+        "/complaints/solcasino-io-1500-usdt-bets-voided",
+        "1,500 USDT voided-bets case"
+      ]
+    ]
+  ],
+  "fairpari": [
+    "FairPari Sportsbook Review: Verification & Payout Disputes",
+    "Read FairPari’s sportsbook profile and compare public complaints about account restrictions and delayed withdrawals, with links to the original reports.",
+    "What do FairPari’s public cases cover?",
+    "The public complaint record includes both account restrictions and payment delays. These are reports about individual cases, not a measure of how often withdrawals are delayed.",
+    [
+      [
+        "/complaints/fairpari-15-eur-account-restriction-dispute",
+        "Account-restriction case"
+      ],
+      [
+        "/complaints/fairpari-1000-eur-withdrawal-delayed-speed-dispute",
+        "€1,000 delayed-withdrawal case"
+      ]
+    ]
+  ],
+  "rollbit": [
+    "Rollbit Casino & Sportsbook Review: Payout Disputes",
+    "Review Rollbit’s rules, verification and public payout disputes. See reported sportsbook and account-balance cases with links to the underlying records.",
+    "Which Rollbit complaints involved sports betting?",
+    "The complaint log covers different Rollbit products. The deposit-return dispute linked here was about sports betting. Its classification and outcome should not be inferred from unrelated casino or account complaints.",
+    [
+      [
+        "/complaints/rollbit-50-usd-deposit-only-returned",
+        "Sportsbook deposit-return dispute"
+      ],
+      [
+        "/research-betby-sportsbook-complaints",
+        "Research on sportsbook-provider disputes"
+      ]
+    ]
+  ],
+  "rakebit": [
+    "Rakebit Sportsbook Review: KYC & Account Closures",
+    "Read Rakebit’s sportsbook verification notes and documented withdrawal disputes. Compare public outcomes rather than assuming every closed case was paid.",
+    "What can you learn from Rakebit’s complaint history?",
+    "The source records include both a dispute marked resolved and a confiscation dispute a mediator rejected. The status shows how a case was closed; the underlying record is where to look for evidence that funds reached the player.",
+    [
+      [
+        "/complaints/rakebit-873-usd-winnings-confiscated",
+        "Resolved balance case"
+      ],
+      [
+        "/complaints/rakebit-2404-usd-winnings-confiscated",
+        "Rejected confiscation dispute"
+      ]
+    ]
+  ],
+  "winwinbet": [
+    "WinWinBet (winwin.bet) Review: Payouts & Verification",
+    "Read the WinWinBet review for winwin.bet, including sourced disputes about withdrawal delays, payment methods and identity verification.",
+    "What were the WinWinBet disputes about?",
+    "They include an individual withdrawal delay that was marked resolved after escalation, and a separate dispute over verification involving a reported €4,000. The outcome of one case does not establish how the other ended.",
+    [
+      [
+        "/complaints/winwinbet-withdrawal-delayed-speed-dispute",
+        "Withdrawal-delay case"
+      ],
+      [
+        "/complaints/winwinbet-4000-eur-account-verification-dispute",
+        "Verification dispute"
+      ]
+    ]
+  ],
   "bets-io": [
     "Bets.io Review: Withdrawals, KYC & Complaints",
     "A look at Bets.io withdrawal reviews, identity checks and public complaints, including a reported 4 BTC payout and disputed account closures.",
@@ -263,10 +343,28 @@ function operatorMeta(op) {
   };
 }
 
+function operatorRouteGuideHtml(match) {
+  let label, intro, href;
+  if (match.id === "bets-io" && match.kind === "operator-complaints") {
+    intro = "This is the Bets.io complaint log. For licensing, identity checks and withdrawal rules, see the";
+    label = "full Bets.io review";
+    href = "/sportsbooks/bets-io";
+  } else if (match.kind === "operator" && (match.id === "solcasino-io" || match.id === "sol-casino")) {
+    const isIo = match.id === "solcasino-io";
+    intro = isIo ? "This profile is for SolCasino.io. Looking for the separate site?" : "This profile is for sol.casino. Looking for the separate site?";
+    label = isIo ? "Read the sol.casino review" : "Read the SolCasino.io review";
+    href = isIo ? "/sportsbooks/sol-casino" : "/sportsbooks/solcasino-io";
+  } else {
+    return "";
+  }
+  return `<div class="wrap"><p class="cmeta" data-review-route-guide style="margin:12px 0 0;line-height:1.55;">${esc(intro)} <a href="${esc(href)}" style="text-decoration:underline;">${esc(label)}</a>.</p></div>`;
+}
+
 function operatorComplaintsMeta(op) {
+  const isBetsIo = op.id === "bets-io";
   return {
-    title: `${op.name} Complaints — ${op.complaints.length} Reported Cases | CryptoBetGrade`,
-    description: `${op.complaints.length} publicly-sourced complaints reported against ${op.name}, plus complaints filed directly with CryptoBetGrade by visitors — read outcomes and disputed amounts, or file your own complaint.`,
+    title: isBetsIo ? "Bets.io Complaints: Withdrawals & Account Closures | CryptoBetGrade" : `${op.name} Complaints — ${op.complaints.length} Reported Cases | CryptoBetGrade`,
+    description: isBetsIo ? "Read sourced Bets.io cases about delayed withdrawals and account closures. Compare the reported 4 BTC payout with a separate disputed balance." : `${op.complaints.length} publicly-sourced complaints reported against ${op.name}, plus complaints filed directly with CryptoBetGrade by visitors — read outcomes and disputed amounts, or file your own complaint.`,
     canonicalPath: `/sportsbooks/${op.id}/complaints`,
     viewHtml: op.complaintsHtml,
     jsonLd: [breadcrumb([
@@ -818,7 +916,7 @@ ${jsonLdBlocks}
   }
   html = html.replace(
     '<div class="wrap" id="view"></div>',
-    `<div class="wrap" id="view">${viewHtml}</div>${match.kind === "operator" ? operatorReviewNoteHtml(OPERATORS_BY_ID.get(match.id)) : ""}`
+    `${operatorRouteGuideHtml(match)}<div class="wrap" id="view">${viewHtml}</div>${match.kind === "operator" ? operatorReviewNoteHtml(OPERATORS_BY_ID.get(match.id)) : ""}`
   );
 
   // Splice in the live, visitor-submitted complaints list for the normal
