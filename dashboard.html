@@ -471,67 +471,6 @@
 
   .file-row{display:flex;align-items:center;gap:10px;}
   .file-row input[type=file]{font-size:12.5px;}
-/* Mockup implementation: the two pilot Overview views only. */
-.overview-exact,.overview-exact *{box-sizing:border-box}
-.overview-exact{--ex-bg:#101612;--ex-card:#161e18;--ex-line:#536357;--ex-text:#f2f5ef;--ex-sub:#d3dcd1;--ex-lime:#bfe96b;--ex-amber:#ffd17d;display:block;margin:10px auto 28px;padding:clamp(20px,4vw,48px);border:1px solid #49564b;border-radius:20px;max-width:1120px;background:var(--ex-bg);color:var(--ex-text);font-family:inherit}
-.overview-exact a{color:inherit}
-.overview-exact a:focus-visible,.overview-exact button:focus-visible,.overview-exact summary:focus-visible{outline:2px solid var(--ex-lime);outline-offset:3px}
-.exact-back{display:inline-block;margin:0 0 16px;font-size:12px;color:var(--ex-sub)!important;text-decoration:none}
-.exact-back:hover{text-decoration:underline}
-.exact-hero{display:flex;align-items:center;justify-content:space-between;gap:24px}
-.exact-identity{min-width:0;display:flex;align-items:center;gap:clamp(14px,2.4vw,26px)}
-.exact-logo{display:flex;align-items:center;justify-content:center;flex:none;width:110px;height:110px;border:1px solid #4d6452;border-radius:18px;background:#1a2a1e;color:var(--ex-text);font-size:38px;font-weight:800;overflow:hidden}
-.exact-logo img{display:block;width:70%;height:70%;object-fit:contain}
-.exact-identity h1{margin:0;color:var(--ex-text);font-size:clamp(32px,4.2vw,52px);line-height:1.04;font-weight:800;letter-spacing:-.04em;overflow-wrap:anywhere}
-.exact-type{display:block;margin:7px 0 0;color:var(--ex-sub);font-size:clamp(16px,2vw,24px);line-height:1.2}
-.exact-actions{display:flex;align-items:center;gap:clamp(14px,2.5vw,36px);padding-left:clamp(16px,2.8vw,40px);border-left:1px solid var(--ex-line);flex:none}
-.exact-score{white-space:nowrap;line-height:1}
-.exact-score strong{font-size:clamp(42px,5vw,66px);color:var(--ex-lime);font-weight:850;letter-spacing:-.055em}
-.exact-score span{font-size:clamp(16px,2.8vw,31px);color:var(--ex-sub)}
-.exact-score-label{margin-top:5px;font-size:clamp(14px,1.9vw,21px);line-height:1.2;color:var(--ex-sub)}
-.exact-visit{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 16px;border:2px solid var(--ex-lime);border-radius:11px;color:var(--ex-text);font-weight:750;font-size:clamp(14px,1.6vw,19px);text-align:center;text-decoration:none;white-space:nowrap}
-.exact-visit:hover{background:#263b21}
-.overview-pilot-dek{margin:25px 0 22px;color:var(--ex-text);font-size:clamp(16px,2.12vw,23px);line-height:1.45}
-.exact-tabs{display:grid;grid-template-columns:repeat(4,max-content);gap:clamp(14px,4vw,50px);border-bottom:1px solid var(--ex-line);margin-bottom:30px}
-.exact-tab{background:none;border:0;border-bottom:3px solid transparent;color:var(--ex-text);padding:11px 1px 12px;font:inherit;font-size:clamp(14px,1.8vw,19px);text-decoration:none;white-space:nowrap;cursor:pointer;line-height:1.2}
-.exact-tab[aria-current="page"]{color:var(--ex-lime);border-bottom-color:var(--ex-lime);font-weight:800}
-.exact-tab:hover{color:var(--ex-lime)}
-.overview-pilot-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 25px}
-.overview-pilot-fact{display:flex;align-items:center;gap:12px;min-width:0;min-height:99px;background:var(--ex-card);border:1px solid #758675;border-radius:12px;padding:13px 15px;color:var(--ex-text)}
-.overview-pilot-fact svg{width:37px;height:37px;flex:none;stroke:currentColor}
-.exact-fact-label{display:block;font-size:14px;line-height:1.3;color:var(--ex-sub);margin-bottom:3px}
-.overview-pilot-fact strong{display:block;font-size:clamp(14px,1.65vw,20px);line-height:1.25;overflow-wrap:anywhere}
-.overview-pilot-fact a{text-decoration:none}
-.overview-pilot-fact a:hover{text-decoration:underline}
-.overview-pilot-risk{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px;border:1.5px solid #eeb352;border-radius:12px;background:#302718;color:var(--ex-text);padding:16px 19px;margin:0 0 24px}
-.exact-risk-icon{display:flex;align-items:center;padding-right:17px;border-right:1px solid #c99d5a;color:var(--ex-amber)}
-.exact-risk-icon svg{width:45px;height:45px;stroke:currentColor}
-.overview-pilot-risk h2{color:var(--ex-text);font-size:clamp(17px,2vw,24px);line-height:1.2;margin:0 0 5px}
-.overview-pilot-risk p{color:var(--ex-text);font-size:clamp(13px,1.55vw,18px);line-height:1.44;margin:0}
-.overview-pilot-risk a{display:inline-block;color:var(--ex-amber);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:2px;margin-top:5px}
-.overview-pilot-details{background:var(--ex-card);border:1px solid #657660;border-radius:9px;margin:0 0 10px}
-.overview-pilot-details:last-child{margin-bottom:0}
-.overview-pilot-details summary{display:flex;justify-content:space-between;align-items:center;gap:10px;list-style:none;padding:13px 16px;color:var(--ex-text);font-weight:750;font-size:clamp(15px,1.7vw,19px);cursor:pointer}
-.overview-pilot-details summary::-webkit-details-marker{display:none}
-.overview-pilot-details summary:after{content:"";width:10px;height:10px;border:solid var(--ex-sub);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px 0;flex:none}
-.overview-pilot-details[open] summary:after{transform:rotate(225deg);margin:5px 3px 0 0}
-.overview-pilot-details summary:hover{background:#223026;border-radius:inherit}
-.overview-pilot-body{padding:1px 16px 16px;color:var(--ex-sub);font-size:14px;line-height:1.5}
-.overview-pilot-body dl{margin:10px 0 0;display:grid;grid-template-columns:minmax(90px,130px) minmax(0,1fr);gap:7px 12px}
-.overview-pilot-body dl dt{font-weight:700;color:var(--ex-text)}
-.overview-pilot-body dl dd{margin:0;overflow-wrap:anywhere}
-.overview-pilot-body a{color:var(--ex-lime);text-decoration:underline}
-.exact-subgroup{margin-top:12px}
-@media(max-width:840px){.exact-logo{width:86px;height:86px}.overview-pilot-fact{gap:8px;padding:11px}.overview-pilot-fact svg{width:29px;height:29px}}
-@media(max-width:620px){
-  .overview-exact{margin-top:6px;padding:15px 13px;border-radius:15px}.exact-back{margin-bottom:12px}
-  .exact-hero{flex-direction:column;align-items:stretch;gap:14px}.exact-logo{width:57px;height:57px;border-radius:12px;font-size:24px}.exact-identity h1{font-size:29px}.exact-type{font-size:14px;margin-top:5px}
-  .exact-actions{border:0;padding:0;justify-content:space-between}.exact-score strong{font-size:44px}.exact-score span{font-size:23px}.exact-score-label{font-size:14px;margin-top:4px}.exact-visit{min-height:44px;border-width:1.5px}
-  .overview-pilot-dek{margin:14px 0 15px;font-size:15px}.exact-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bottom:16px}.exact-tab{font-size:clamp(11px,3.2vw,14px);padding:10px 0 9px;text-align:center}
-  .overview-pilot-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}.overview-pilot-fact{min-height:67px;padding:8px;gap:8px}.overview-pilot-fact svg{width:24px;height:24px}.exact-fact-label{font-size:11px}.overview-pilot-fact strong{font-size:14px}
-  .overview-pilot-risk{gap:11px;padding:12px 10px;margin-bottom:15px}.exact-risk-icon{padding-right:10px}.exact-risk-icon svg{width:29px;height:29px}.overview-pilot-risk h2{font-size:16px}.overview-pilot-risk p{font-size:13px}
-  .overview-pilot-details summary{padding:11px 12px}.overview-pilot-body{padding:0 12px 12px}.overview-pilot-body dl{grid-template-columns:1fr;gap:3px}.overview-pilot-body dl dd{margin-bottom:6px}
-}
 </style>
 <style>
 /* === Match homepage header === */
@@ -3180,105 +3119,12 @@ function renderList(){
 }
 
 /* ================= DETAIL VIEW ================= */
-const OVERVIEW_PILOT = Object.freeze({
-  "madmarket": {
-    intro: "Crypto betting broker with access to multiple bookmakers and exchanges.",
-    licence: "Anjouan",
-    licenceUrl: "https://anjouangaming.com/license-register/?search=ALSI-032401019-FI3",
-    kyc: "Required",
-    riskTitle: "Withdrawal rules",
-    riskText: "Clause 9.11 allows withdrawals to be withheld for conduct MadMarket deems irregular and permits forfeiture of winnings and bonuses. It does not expressly say the original deposit can be forfeited.",
-    riskUrl: "https://madmarket.io/terms-conditions/",
-    riskLabel: "Read clause 9.11"
-  },
-  "bitz-io": {
-    intro: "Crypto sportsbook with documented disputes over withheld balances.",
-    licence: "Anjouan",
-    licenceUrl: "https://anjouangaming.com/license-register/?search=ALSI-202411066-FI2",
-    kyc: "May be required",
-    riskTitle: "Balance withheld in a reported case",
-    riskText: "A player reports that Bitz.io withheld 440 USDT and cited its arbitrage rule. The player disputes the allegation. The reported outcome is not proof of a general practice.",
-    riskUrl: "/complaints/bitz-io-440-usdt-balance-confiscated-after-alleged-sportsbook-rule-breach",
-    riskLabel: "Read the documented case"
-  }
-});
-function exactIcon(shape){
-  return `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${shape}</svg>`;
-}
-const EXACT_PILOT_ICONS = [
-  '<path d="M12 2.8 20 6v6.2c0 4.7-3.4 7.7-8 9.2-4.6-1.5-8-4.5-8-9.2V6l8-3.2Z"/>',
-  '<circle cx="12" cy="7" r="4"/><path d="M3 21v-2c0-4.2 4-6.2 9-6.2s9 2 9 6.2v2Z"/>',
-  '<path d="M12 3v12m-5-7 5-5 5 5M4 13H3v7h18v-7h-1"/>',
-  '<path d="M20 3H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3v4l5-4h8a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z"/>'
-];
-const EXACT_CAUTION_ICON = '<path d="M10.5 3.7 2 19a1.5 1.5 0 0 0 1.3 2.2h17.4A1.5 1.5 0 0 0 22 19L13.5 3.7a1.7 1.7 0 0 0-3 0ZM12 9v5m0 3h.01"/>';
-function exactOverviewEsc(v){
-  return String(v ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
-}
-function exactOverviewSection(name, body){
-  return `<details class="overview-pilot-details"><summary>${name}</summary><div class="overview-pilot-body">${body}</div></details>`;
-}
-function exactOverviewFacts(rows){
-  return `<dl>${rows.filter(([,v])=>v).map(([label,v])=>`<dt>${label}</dt><dd>${exactOverviewEsc(v)}</dd>`).join("")}</dl>`;
-}
-function renderExactOverview(op,id,pilot){
-  const n=op.complaints.length, sidebar=op.sidebar||{}, owner=op.ownership||{};
-  const e=exactOverviewEsc, visit=visitUrl(op);
-  const reviewFacts=[
-    ["Licence",pilot.licence,pilot.licenceUrl],
-    ["KYC",pilot.kyc],
-    ["Withdrawals","Not tested"],
-    ["Complaints",n ? `${n} sourced` : "None verified",`/sportsbooks/${id}/complaints`]
-  ];
-  const coverage=exactOverviewFacts([
-    ["Founded",sidebar.launched],["Supported crypto",sidebar.cryptocurrencies],["Min. deposit",sidebar.minDeposit],
-    ["Markets",op.stats?.markets],["Maximum win",op.stats?.maxWin],["Customer support",op.stats?.support],
-    ["Mobile access",op.stats?.mobileApp]
-  ]);
-  const terms=["withdrawal","kyc","bonus"].map((k,i)=>{
-    const t=op.terms?.[k];
-    if(!t?.text) return "";
-    const source=(typeof t.source==="string" && /^https:\/\//.test(t.source) && !/\s/.test(t.source)) ? ` <a href="${e(t.source)}">Source</a>` : "";
-    return `<p class="exact-subgroup"><strong>${["Withdrawals","Identity checks","Bonuses"][i]}:</strong> ${t.text}${source}</p>`;
-  }).join("");
-  const positives=WINNERS_WELCOME[op.name] ? `<p class="exact-subgroup"><strong>Winners welcome:</strong> ${e(WINNERS_WELCOME[op.name].text)}</p>` : "";
-  const buttons=[
-    [`/sportsbooks/${id}`,"Overview"],[`/sportsbooks/${id}/complaints`,"Complaints"],[`/sportsbooks/${id}/reviews`,"Reviews"]
-  ];
-  return `<section class="overview-exact" aria-label="${e(op.name)} overview">
-    <a class="exact-back" href="/dashboard">← Sportsbooks</a>
-    <div class="exact-hero">
-      <div class="exact-identity"><div class="exact-logo">${logoHtml(op)}</div><div><h1>${e(op.name)}</h1><p class="exact-type">${op.type==="Betting broker" ? "Sportsbook broker" : e(op.type)}</p></div></div>
-      <div class="exact-actions">
-        <div><div class="exact-score"><strong>${op.score===null?"—":op.score.toFixed(1)}</strong><span> / 10</span></div><div class="exact-score-label">Trust Score</div></div>
-        ${visit ? `<a class="exact-visit" href="${e(visit)}" target="_blank" rel="${op.affiliateUrl ? "sponsored noopener nofollow" : "noopener noreferrer"}">${op.type==="Betting broker"?"Visit broker":"Visit sportsbook"}</a>` : ""}
-      </div>
-    </div>
-    <p class="overview-pilot-dek">${pilot.intro}</p>
-    <nav class="exact-tabs" aria-label="Profile sections">
-      ${buttons.map(([url,label],i)=>`<a class="exact-tab" href="${url}"${i===0?' aria-current="page"':""}>${label}</a>`).join("")}
-      <button class="exact-tab" type="button" onclick="setDetailTab('${id}','analytics')">Analytics</button>
-    </nav>
-    <div class="overview-pilot-facts" aria-label="Profile at a glance">
-      ${reviewFacts.map(([label,value,url],i)=>`<div class="overview-pilot-fact">${exactIcon(EXACT_PILOT_ICONS[i])}<div><span class="exact-fact-label">${label}</span><strong>${url ? `<a href="${url}">${value}</a>` : value}</strong></div></div>`).join("")}
-    </div>
-    <aside class="overview-pilot-risk" aria-label="Important information">
-      <div class="exact-risk-icon">${exactIcon(EXACT_CAUTION_ICON)}</div>
-      <div><h2>${pilot.riskTitle}</h2><p>${pilot.riskText}</p><a href="${pilot.riskUrl}">${pilot.riskLabel} →</a></div>
-    </aside>
-    ${exactOverviewSection("Full rules and fees",`<p>${op.overview||""}</p>${terms}${positives}${coverage}<p class="exact-subgroup"><a href="/sportsbooks/${id}/reviews">Read detailed review and visitor ratings →</a></p>`)}
-    ${exactOverviewSection("Ownership",exactOverviewFacts([["Operator",owner.parent],["Licence",sidebar.license || owner.jurisdiction],["Related",owner.related]]))}
-    ${exactOverviewSection("Trust Score details",`<p>This score is assigned separately from the weighted category ratings. Payouts have not been independently tested.</p><a href="/methodology">Read the rating methodology →</a>`)}
-  </section>`;
-}
 function renderDetail(id){
   const op = findOp(id);
   const editing = editingId === id;
-  const pilot = !editing && !isAdmin && detailTab === "overview" && Object.hasOwn(OVERVIEW_PILOT,id) ? OVERVIEW_PILOT[id] : null;
   const g = gradeInfo(op.score);
   const st = complaintStats(op);
   const view = document.getElementById("view");
-  if(pilot){ view.innerHTML = renderExactOverview(op,id,pilot); return; }
 
   const breakdownLabels = {
     licence:"Licence & regulation", payout:"Payout reliability", complaintsRec:"Complaint record",
@@ -3314,10 +3160,10 @@ function renderDetail(id){
                 <span class="tag" style="font-weight:400;">Jurisdiction now edited below, in Ownership</span>
               ` : `
                 <span class="tag">${op.type||"Unclassified"}</span>
-                ${!pilot && op.ownership.jurisdiction ? `<span class="tag">${jurisdictionShort(op)}</span>` : ""}
+                ${op.ownership.jurisdiction ? `<span class="tag">${jurisdictionShort(op)}</span>` : ""}
                 <div id="geo-status-${id}" class="geo-status geo-neutral" tabindex="0"><span class="h">Checking your country…</span></div>
-                ${pilot ? "" : kycTagHtml(op)}
-                ${!pilot && op.complaints.length ? `<span class="tag warn-tag" onclick="setDetailTab('${id}','complaints')">⚠ ${op.complaints.length} complaint${op.complaints.length===1?"":"s"}</span>` : ""}
+                ${kycTagHtml(op)}
+                ${op.complaints.length ? `<span class="tag warn-tag" onclick="setDetailTab('${id}','complaints')">⚠ ${op.complaints.length} complaint${op.complaints.length===1?"":"s"}</span>` : ""}
               `}
             </div>
           </div>
@@ -3338,9 +3184,7 @@ function renderDetail(id){
         </div>
       </div>
 
-${pilot ? `      <p class="overview-pilot-dek">${pilot.intro}</p>
-
-` : ""}      ${editing ? `
+      ${editing ? `
         <div class="section-title" style="margin-top:0;">Country restrictions</div>
         <div class="field-row">
           <div class="field">
@@ -3369,7 +3213,7 @@ ${pilot ? `      <p class="overview-pilot-dek">${pilot.intro}</p>
         </div>
       ` : ""}
 
-      ${(!pilot && (hasRedRow || ARBITRAGE_VOID_ONLY[op.name] || hasGreenRow || keyPros.length)) ? `
+      ${(hasRedRow || ARBITRAGE_VOID_ONLY[op.name] || hasGreenRow || keyPros.length) ? `
         <div class="warning-row">
           ${ARBITRAGE_CLAUSE[op.name] ? `
             <div class="arb-warning" tabindex="0">
@@ -3453,7 +3297,7 @@ ${pilot ? `      <p class="overview-pilot-dek">${pilot.intro}</p>
         <button class="tab-btn ${detailTab==='analytics'?'active':''}" onclick="setDetailTab('${id}','analytics')">Analytics</button>
       </div>
       <div class="tab-panel">
-        ${detailTab==="overview" ? renderOverviewTab(op, id, editing, {keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon, pilot}) : ""}
+        ${detailTab==="overview" ? renderOverviewTab(op, id, editing, {keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon}) : ""}
         ${detailTab==="complaints" ? renderComplaintsTab(op, id) : ""}
         ${detailTab==="reviews" ? renderReviewsTab(op, id) : ""}
         ${detailTab==="analytics" ? renderAnalyticsTab(op, id, editing) : ""}
@@ -3475,7 +3319,7 @@ ${pilot ? `      <p class="overview-pilot-dek">${pilot.intro}</p>
    and complaints, which now lives under the Complaints tab with its own
    admin add/edit/delete). */
 function renderOverviewTab(op, id, editing, ctx){
-  const { keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon, pilot } = ctx;
+  const { keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon } = ctx;
   return `
       ${editing ? `
         <div class="section-title" style="margin-top:0;">Key pros &amp; cons (short pills)</div>
@@ -3595,8 +3439,8 @@ function renderOverviewTab(op, id, editing, ctx){
           <div class="ov-main">
             <div class="section-title" style="margin-top:0;">Overview</div>
             <div class="overview-text">${op.overview ? op.overview : '<span class="empty-note">No overview written yet.</span>'}</div>
-            ${pilot ? "" : overviewStatTilesHtml(op)}
-            ${pilot ? "" : overviewComplaintsPreviewHtml(op, id)}
+            ${overviewStatTilesHtml(op)}
+            ${overviewComplaintsPreviewHtml(op, id)}
 
             <div class="section-title">Bonuses, withdrawals &amp; KYC</div>
             ${checklist.length ? `
@@ -3640,7 +3484,7 @@ function renderOverviewTab(op, id, editing, ctx){
             ` : ""}
 
             <div class="section-title">Trust Score breakdown</div>
-            ${op.scoreSource==="editorial" ? (pilot ? '<p class="empty-note">This score is assigned separately from the weighted category ratings.</p>' : '<p class="empty-note">This editorial score is not calculated from the weighted category ratings. Payouts have not been independently tested.</p>') : Object.keys(breakdownLabels).map(k => `
+            ${op.scoreSource==="editorial" ? '<p class="empty-note">This editorial score is not calculated from the weighted category ratings. Payouts have not been independently tested.</p>' : Object.keys(breakdownLabels).map(k => `
               <div class="breakdown-row">
                 <span class="lbl">${breakdownLabels[k]}</span>
                 <div class="scorebar"><div class="scorebar-fill" style="width:${((op.breakdown[k]||0)/10)*100}%"></div></div>
