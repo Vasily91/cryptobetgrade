@@ -39,6 +39,13 @@ jobs:
                   with opener.open(request, timeout=12) as result:
                       response = json.load(result)
               except urllib.error.HTTPError as error:
+                  try:
+                      reason = str(json.load(error).get("description", "")).lower()
+                  except Exception:
+                      reason = ""
+                  for safe_reason in ("chat not found", "bot is not a member", "not enough rights", "user not found"):
+                      if safe_reason in reason:
+                          stop(f"Telegram {method} returned HTTP {error.code}: {safe_reason}.")
                   stop(f"Telegram {method} returned HTTP {error.code}.")
               except Exception:
                   stop(f"Telegram {method} could not be verified.")
