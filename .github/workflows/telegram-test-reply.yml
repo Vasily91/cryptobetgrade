@@ -72,8 +72,8 @@ jobs:
               chat, sender = m.get("chat") or {}, m.get("from") or {}
               cid = m.get("business_connection_id")
               if (not cid or chat.get("type") != "private" or chat.get("id") != sender.get("id")
-                  or sender.get("is_bot") or sender.get("first_name", "").strip().casefold() != "antanas"
-                  or m.get("text", "").strip().casefold() != "hi" or m.get("date", 0) < cutoff):
+                  or sender.get("is_bot")
+                  or m.get("text", "").strip().casefold() != "cbg test 604" or m.get("date", 0) < cutoff):
                   continue
               if cid not in owners:
                   owners[cid] = call("getBusinessConnection", business_connection_id=cid)
