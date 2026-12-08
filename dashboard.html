@@ -1090,8 +1090,8 @@ html[data-theme="dark"] #cbgPickOperatorSearch{background:#0C1210;color:#EDF3EF;
 }
 </style>
 <style>
-/* 500Casino dark Overview: visual accents only; reuse the standard profile markup. */
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino){
+/* Dark public Overview: shared profile styles; existing content and links stay intact. */
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1){
   --overview-rim:#2b4338;
   --overview-green:#5fe7ad;
   --overview-surface:#101b16;
@@ -1101,32 +1101,32 @@ html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="set
   box-shadow:none!important;
   overflow:visible!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .detail-head{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{
   border:1px solid var(--overview-rim)!important;
   border-radius:17px 17px 0 0!important;
   background:radial-gradient(ellipse at 61% 0%,rgba(58,177,129,.10),transparent 75%),#101a16!important;
   box-shadow:none!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .detail-head::after{display:none;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .warning-row{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .detail-head::after{display:none;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .warning-row{
   border:1px solid var(--overview-rim);
   border-top:0;
   border-radius:0 0 17px 17px;
   padding-bottom:14px!important;
   background:var(--overview-surface)!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .trust-box{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .trust-box{
   border-color:#335949!important;
   background:#152a21!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .trust-number{color:var(--overview-green)!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .profile-visit-btn{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .trust-number{color:var(--overview-green)!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .profile-visit-btn{
   border:1px solid #61e8ad!important;
   background:linear-gradient(130deg,#6cf1b5,#38d397)!important;
   color:#071a12!important;
   box-shadow:0 4px 14px #2ce3a32b!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .tab-bar{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{
   width:fit-content;
   max-width:100%;
   flex-wrap:wrap;
@@ -1137,73 +1137,73 @@ html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="set
   border:1px solid #263a30;
   border-radius:11px;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .tab-btn{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .tab-btn{
   padding:7px clamp(6px,1vw,12px)!important;
   min-height:36px;
   border:1px solid transparent!important;
   border-radius:7px;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .tab-btn.active{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .tab-btn.active{
   background:#1b3328!important;
   border-color:#355545!important;
   color:#ebfbf3!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .tab-panel{margin-inline:0!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) :is(.sidebar-box,.stat-tile){
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-panel{margin-inline:0!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) :is(.sidebar-box,.stat-tile){
   border-color:var(--overview-rim)!important;
   background:linear-gradient(145deg,#14221b,#101914)!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .sidebar-box{border-radius:15px!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .sidebar-box .section-title{font-size:14px!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .sidebar-row .si-label{color:var(--overview-muted)!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .stat-tile{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .sidebar-box{border-radius:15px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .sidebar-box .section-title{font-size:14px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .sidebar-row .si-label{color:var(--overview-muted)!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .stat-tile{
   box-shadow:inset 0 1px 0 #72e6ae45!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .complaints-preview-box{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .complaints-preview-box{
   border-color:#56342f!important;
   background:linear-gradient(135deg,#251916,#181412)!important;
 }
 @media (max-width:520px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .tab-btn{
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .tab-btn{
     font-size:11.5px!important;
     min-height:44px;
   }
 }
 
-/* Approved 500Casino layout: the sidebar starts alongside the tabs on wide screens. */
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino){
+/* Overview layout: the sidebar starts alongside the tabs on wide screens. */
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1){
   max-width:1076px!important;
   --overview-rim:#2b4438;
   --overview-surface:#101b17;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .detail-head{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{
   background:radial-gradient(ellipse at 56% 0%,rgba(59,172,123,.12),transparent 74%),#101a16!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .ov-main > .overview-text{max-inline-size:none;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .profile-visit-btn{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .ov-main > .overview-text{max-inline-size:none;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .profile-visit-btn{
   background:linear-gradient(130deg,#26ed9d,#0dd48a)!important;
   box-shadow:0 3px 14px #14df9350!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .tab-bar{margin-top:24px!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .tab-panel{padding-top:22px!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .stat-tile{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{margin-top:24px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-panel{padding-top:22px!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .stat-tile{
   box-shadow:inset 0 1px 0 #72e6ae60,0 -2px 9px -5px #21e2957a!important;
 }
 @media (min-width:1000px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .detail-head{padding:24px 25px!important;}
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .warning-row{padding:14px 25px 16px!important;}
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .ov-grid{grid-template-columns:minmax(0,1fr) 318px!important;gap:18px!important;}
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .ov-side{margin-top:-64px;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .detail-head{padding:24px 25px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .warning-row{padding:14px 25px 16px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .ov-grid{grid-template-columns:minmax(0,1fr) 318px!important;gap:18px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .ov-side{margin-top:-64px;}
 }
 @media (max-width:520px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) > .tab-bar{width:auto;justify-content:flex-start;gap:3px!important;}
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .ov-main > .complaints-preview-box{order:0;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) > .tab-bar{width:auto;justify-content:flex-start;gap:3px!important;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .ov-main > .complaints-preview-box{order:0;}
 }
 
 /* Identical decorative trend icon; not a plot of operator data. */
 @media (min-width:360px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .stat-tile{position:relative;}
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .stat-tile::after{
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .stat-tile{position:relative;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .stat-tile::after{
     content:"";
     pointer-events:none;
     position:absolute;
@@ -1216,34 +1216,37 @@ html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="set
   }
 }
 @media (min-width:1000px){
-  html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .stat-tile::after{inset-inline-end:10px;inset-block-start:10px;inline-size:46px;block-size:25px;}
+  html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .stat-tile::after{inset-inline-end:10px;inset-block-start:10px;inline-size:46px;block-size:25px;}
 }
 
 /* Small pills: neutral, confirmed and warning states stay distinguishable. */
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .detail-head .tags > :is(.tag:not(.warn-tag),.geo-good,.kyc-tag){
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > :is(.tag:not(.warn-tag),.geo-good,.kyc-tag.kyc-required){
   border:1px solid #2b4037!important;background:#132019!important;color:#cee1d6!important;
   border-radius:999px!important;font-weight:550!important;padding:4px 8px!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .detail-head .tags > .tag:first-child{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > .tag:first-child{
   color:#8ce7c0!important;background:#143126!important;border-color:#2d5a48!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .detail-head .tags > .warn-tag{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .detail-head .tags > .warn-tag{
   color:#f1ce86!important;background:#2c2718!important;border:1px solid #544330!important;
   font-weight:600!important;padding:4px 8px!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .warning-row > :is(.good-warning,.neutral-warning,.fact-pill){
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.neutral-warning,.fact-pill){
   border-radius:7px!important;padding:5px 9px!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .warning-row > :is(.good-warning,.fact-pill.good){
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.fact-pill.good){
   color:#8be2bd!important;background:#142b22!important;border-color:#2b4d40!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .warning-row > :is(.good-warning,.neutral-warning) .h,
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .warning-row > .fact-pill{font-weight:550!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .warning-row > .good-warning .h{color:#8be2bd!important;}
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .warning-row > .neutral-warning{
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > :is(.good-warning,.neutral-warning) .h,
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .fact-pill{font-weight:550!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .good-warning .h{color:#8be2bd!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .neutral-warning{
   background:#2b2618!important;border-color:#554433!important;
 }
-html[data-theme="dark"] .detail-card:has(> .tab-bar .tab-btn.active[onclick="setDetailTab('500casino','overview')"]):has(#geo-status-500casino) .warning-row > .neutral-warning .h{color:#f2ce86!important;}
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1) .warning-row > .neutral-warning .h{color:#f2ce86!important;}
+
+/* Profiles with no warning or status pills still have a complete header outline. */
+html[data-theme="dark"] .detail-card:has(> .tab-bar > .tab-btn.active[onclick$=",'overview')"]):has(> .detail-head .detail-logo-wrap h1):not(:has(> .warning-row)) > .detail-head{border-radius:17px!important;}
 </style>
 </head>
 <body>
