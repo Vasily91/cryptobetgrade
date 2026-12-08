@@ -56,11 +56,11 @@ jobs:
           bot = call("getMe")
           if bot.get("username", "").lower() != "cryptobetgrade_bot":
               stop("The credential does not belong to @cryptobetgrade_bot.")
-          channel = call("getChat", chat_id="@cryptobetgrade")
-          if channel.get("type") != "channel" or channel.get("username", "").lower() != "cryptobetgrade":
+          channel = call("getChat", chat_id="@cryptobetgradechannel")
+          if channel.get("type") != "channel" or channel.get("username", "").lower() != "cryptobetgradechannel":
               stop("The target is not the expected Telegram channel.")
-          membership = call("getChatMember", chat_id="@cryptobetgrade", user_id=bot["id"])
+          membership = call("getChatMember", chat_id="@cryptobetgradechannel", user_id=bot["id"])
           if membership.get("status") != "administrator" or membership.get("can_post_messages") is not True:
               stop("The bot lacks Post Messages permission.")
-          print("Verified: @cryptobetgrade_bot can post in @cryptobetgrade. Nothing was posted.")
+          print("Verified: @cryptobetgrade_bot can post in @cryptobetgradechannel. Nothing was posted.")
           PY
