@@ -2120,6 +2120,7 @@ const JURISDICTION_SHORT = {
   "Trust Dice": "Curaçao / Anjouan",
   "JB.COM": "Curaçao",
   "Hexabet": "Curaçao",
+  "Velwins": "Curaçao / Anjouan",
   "Stake": "Curaçao",
   "Roobet": "Curaçao",
   "Rainbet": "Anjouan",
@@ -2338,7 +2339,7 @@ const PAYOUT_TIME_SHORT = {
 };
 
 // Published separately from the weighted score when no category ratings are available.
-const EDITORIAL_SCORES = { "Hexabet": 5.8, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
+const EDITORIAL_SCORES = { "Hexabet": 6.4, "Velwins": 6.4, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
 
 function computeTrustScore(name){
   const b = TRUST_BREAKDOWN[name];
@@ -2363,6 +2364,8 @@ const LOGO_OVERRIDES = {
 // the plain domain when present. Only operators with a supplied link are set;
 // everyone else falls back to their bare domain (see visitUrl()).
 const AFFILIATE_URLS = {
+  "Hexabet": "https://record.hexaffiliates.io/_fH6h5934bHP3cGenN3ppG2Nd7ZgqdRLk/1/",
+  "Velwins": "https://record.hexaffiliates.io/_fH6h5934bHMMrOlOvFBQW2Nd7ZgqdRLk/1/",
   "BetBolt": "https://betbolt.com?r=Y380n6Si",
   // JB.COM affiliate link supplied by the site owner 2026-12-04 (exact value).
   "JB.COM": "https://jb.com/i-9a8vivypcz-n/",
@@ -2583,8 +2586,8 @@ function seedOperators(){
     ["Vega.bet","vega.bet", null, null, null, null],
     ["Trust Dice","trustdice.win", null, null, null, null],
     ["JB.COM","jb.com", null, null, null, null],
-    // Hexabet has an editorial score and no affiliate link.
     ["Hexabet","hexabet.io", null, null, null, null],
+    ["Velwins","velwins.pro", null, null, null, null],
     ["Bookie.ag","bookie.ag", null, null, null, null],
     ["Bitz.io","bitz.io", null, null, null, null],
   ];
@@ -2713,7 +2716,7 @@ function logoHtml(op, size){
   return `<img src="${primary}" data-fallback="${fallback}" data-initials="${initials(op.name)}" alt="${op.name} logo" loading="lazy" onerror="handleLogoError(this)">`;
 }
 function findOp(id){ return state.operators.find(o=>o.id===id); }
-function visitUrl(op){ if(op.id === "hexabet") return ""; return op.affiliateUrl || (op.logoDomain ? `https://${op.logoDomain}` : ""); }
+function visitUrl(op){ if(op.id === "hexabet") return op.affiliateUrl || ""; return op.affiliateUrl || (op.logoDomain ? `https://${op.logoDomain}` : ""); }
 function complaintStats(op){
   const total = op.complaints.length;
   const ongoing = op.complaints.filter(c => complaintCaseState(c.status) === "open").length;
