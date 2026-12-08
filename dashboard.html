@@ -471,6 +471,26 @@
 
   .file-row{display:flex;align-items:center;gap:10px;}
   .file-row input[type=file]{font-size:12.5px;}
+/* Scoped two-profile Overview pilot. Other profile and admin views stay unchanged. */
+.overview-pilot-dek{margin:0;padding:0 var(--profile-gutter,24px) 18px;font-size:15px;line-height:1.55;color:var(--ink-muted)}
+.overview-pilot-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.overview-pilot-fact{display:flex;flex-direction:column;justify-content:center;min-height:80px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;color:var(--ink);overflow-wrap:anywhere}
+.overview-pilot-fact span{font-size:12px;color:var(--ink-muted);margin-bottom:4px}
+.overview-pilot-fact strong{font-size:16px;line-height:1.25}
+.overview-pilot-fact a,.overview-pilot-risk a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.overview-pilot-risk{border:1px solid #a87b37;border-radius:11px;background:var(--warning-bg,#fff6e3);color:var(--warning-ink,#624418);padding:13px 15px;margin-bottom:14px;line-height:1.55}
+.overview-pilot-risk h2{font-size:15px;line-height:1.3;margin:0 0 3px;color:inherit}
+.overview-pilot-risk p{margin:0 0 4px;line-height:1.55}
+.overview-pilot-risk a{font-size:12px;font-weight:650}
+.overview-pilot-details{border:1px solid var(--line);border-radius:10px;margin:0 0 8px;overflow:hidden}
+.overview-pilot-details summary{cursor:pointer;padding:12px 14px;font-weight:700;color:var(--ink);line-height:1.4}
+.overview-pilot-details summary:hover{background:var(--brand-bg,#eaf5ee)}
+.overview-pilot-details summary:focus-visible,.overview-pilot-fact a:focus-visible,.overview-pilot-risk a:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.overview-pilot-body{padding:0 14px 14px}
+.overview-pilot-body .ov-grid{margin:0}
+.overview-pilot-body .bottom-stats-bar{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.overview-pilot-winners{margin:0 0 12px;color:var(--ink-muted);font-size:12px}
+@media(max-width:620px){.overview-pilot-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-pilot-fact{min-height:70px;padding:10px}.overview-pilot-fact strong{font-size:14px}.overview-pilot-dek{padding-bottom:12px;font-size:13px}}
 </style>
 <style>
 /* === Match homepage header === */
@@ -3119,9 +3139,55 @@ function renderList(){
 }
 
 /* ================= DETAIL VIEW ================= */
+const OVERVIEW_PILOT = Object.freeze({
+  "madmarket": {
+    intro: "Crypto betting broker with access to multiple bookmakers and exchanges.",
+    licence: "Anjouan",
+    licenceUrl: "https://anjouangaming.com/license-register/?search=ALSI-032401019-FI3",
+    kyc: "Required",
+    riskTitle: "Withdrawal rules",
+    riskText: "Clause 9.11 allows withdrawals to be withheld for conduct MadMarket deems irregular and permits forfeiture of winnings and bonuses. It does not expressly say the original deposit can be forfeited.",
+    riskUrl: "https://madmarket.io/terms-conditions/",
+    riskLabel: "Read clause 9.11"
+  },
+  "bitz-io": {
+    intro: "Crypto sportsbook with documented disputes over withheld balances.",
+    licence: "Anjouan",
+    licenceUrl: "https://anjouangaming.com/license-register/?search=ALSI-202411066-FI2",
+    kyc: "May be required",
+    riskTitle: "Balance withheld in a reported case",
+    riskText: "A player reports that Bitz.io withheld 440 USDT and cited its arbitrage rule. The player disputes the allegation. The reported outcome is not proof of a general practice.",
+    riskUrl: "/complaints/bitz-io-440-usdt-balance-confiscated-after-alleged-sportsbook-rule-breach",
+    riskLabel: "Read the documented case"
+  }
+});
+function overviewPilotLead(op, id, pilot){
+  const n = op.complaints.length;
+  const facts = [
+    ["Licence", pilot.licence, pilot.licenceUrl],
+    ["KYC", pilot.kyc],
+    ["Withdrawals", "Not tested"],
+    ["Complaints", n ? `${n} sourced` : "None logged", `/sportsbooks/${id}/complaints`]
+  ];
+  return `
+    <div class="overview-pilot-facts" aria-label="Profile at a glance">
+      ${facts.map(([label,value,url]) => `<div class="overview-pilot-fact"><span>${label}</span><strong>${url ? `<a href="${url}">${value}</a>` : value}</strong></div>`).join("")}
+    </div>
+    <aside class="overview-pilot-risk" aria-label="Important information">
+      <h2>${pilot.riskTitle}</h2><p>${pilot.riskText}</p><a href="${pilot.riskUrl}">${pilot.riskLabel} →</a>
+    </aside>
+    ${WINNERS_WELCOME[op.name] ? `<p class="overview-pilot-winners"><span class="mini-tag good">Winners welcome</span> Broker-stated policy; partner rules and withdrawal terms still apply.</p>` : ""}
+  `;
+}
+function overviewPilotOpen(label){
+  return `<details class="overview-pilot-details"><summary>${label}</summary><div class="overview-pilot-body">`;
+}
+const OVERVIEW_PILOT_CLOSE = "</div></details>";
+
 function renderDetail(id){
   const op = findOp(id);
   const editing = editingId === id;
+  const pilot = !editing && detailTab === "overview" && Object.hasOwn(OVERVIEW_PILOT,id) ? OVERVIEW_PILOT[id] : null;
   const g = gradeInfo(op.score);
   const st = complaintStats(op);
   const view = document.getElementById("view");
@@ -3160,10 +3226,10 @@ function renderDetail(id){
                 <span class="tag" style="font-weight:400;">Jurisdiction now edited below, in Ownership</span>
               ` : `
                 <span class="tag">${op.type||"Unclassified"}</span>
-                ${op.ownership.jurisdiction ? `<span class="tag">${jurisdictionShort(op)}</span>` : ""}
+                ${!pilot && op.ownership.jurisdiction ? `<span class="tag">${jurisdictionShort(op)}</span>` : ""}
                 <div id="geo-status-${id}" class="geo-status geo-neutral" tabindex="0"><span class="h">Checking your country…</span></div>
-                ${kycTagHtml(op)}
-                ${op.complaints.length ? `<span class="tag warn-tag" onclick="setDetailTab('${id}','complaints')">⚠ ${op.complaints.length} complaint${op.complaints.length===1?"":"s"}</span>` : ""}
+                ${pilot ? "" : kycTagHtml(op)}
+                ${!pilot && op.complaints.length ? `<span class="tag warn-tag" onclick="setDetailTab('${id}','complaints')">⚠ ${op.complaints.length} complaint${op.complaints.length===1?"":"s"}</span>` : ""}
               `}
             </div>
           </div>
@@ -3184,7 +3250,9 @@ function renderDetail(id){
         </div>
       </div>
 
-      ${editing ? `
+${pilot ? `      <p class="overview-pilot-dek">${pilot.intro}</p>
+
+` : ""}      ${editing ? `
         <div class="section-title" style="margin-top:0;">Country restrictions</div>
         <div class="field-row">
           <div class="field">
@@ -3213,7 +3281,7 @@ function renderDetail(id){
         </div>
       ` : ""}
 
-      ${(hasRedRow || ARBITRAGE_VOID_ONLY[op.name] || hasGreenRow || keyPros.length) ? `
+      ${(!pilot && (hasRedRow || ARBITRAGE_VOID_ONLY[op.name] || hasGreenRow || keyPros.length)) ? `
         <div class="warning-row">
           ${ARBITRAGE_CLAUSE[op.name] ? `
             <div class="arb-warning" tabindex="0">
@@ -3297,7 +3365,7 @@ function renderDetail(id){
         <button class="tab-btn ${detailTab==='analytics'?'active':''}" onclick="setDetailTab('${id}','analytics')">Analytics</button>
       </div>
       <div class="tab-panel">
-        ${detailTab==="overview" ? renderOverviewTab(op, id, editing, {keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon}) : ""}
+        ${detailTab==="overview" ? renderOverviewTab(op, id, editing, {keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon, pilot}) : ""}
         ${detailTab==="complaints" ? renderComplaintsTab(op, id) : ""}
         ${detailTab==="reviews" ? renderReviewsTab(op, id) : ""}
         ${detailTab==="analytics" ? renderAnalyticsTab(op, id, editing) : ""}
@@ -3319,7 +3387,7 @@ function renderDetail(id){
    and complaints, which now lives under the Complaints tab with its own
    admin add/edit/delete). */
 function renderOverviewTab(op, id, editing, ctx){
-  const { keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon } = ctx;
+  const { keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon, pilot } = ctx;
   return `
       ${editing ? `
         <div class="section-title" style="margin-top:0;">Key pros &amp; cons (short pills)</div>
@@ -3435,12 +3503,12 @@ function renderOverviewTab(op, id, editing, ctx){
           <textarea style="min-height:70px;" placeholder="Full licence/jurisdiction detail…" oninput="op_('${id}').ownership.jurisdiction=this.value">${op.ownership.jurisdiction||""}</textarea>
         </div>
       ` : `
-        <div class="ov-grid">
-          <div class="ov-main">
-            <div class="section-title" style="margin-top:0;">Overview</div>
+        ${pilot ? overviewPilotLead(op, id, pilot) : `<div class="ov-grid">
+          <div class="ov-main">`}
+${pilot ? overviewPilotOpen("Full rules and fees") : ""}            <div class="section-title" style="margin-top:0;">Overview</div>
             <div class="overview-text">${op.overview ? op.overview : '<span class="empty-note">No overview written yet.</span>'}</div>
-            ${overviewStatTilesHtml(op)}
-            ${overviewComplaintsPreviewHtml(op, id)}
+            ${pilot ? "" : overviewStatTilesHtml(op)}
+            ${pilot ? "" : overviewComplaintsPreviewHtml(op, id)}
 
             <div class="section-title">Bonuses, withdrawals &amp; KYC</div>
             ${checklist.length ? `
@@ -3483,8 +3551,8 @@ function renderOverviewTab(op, id, editing, ctx){
               </div>
             ` : ""}
 
-            <div class="section-title">Trust Score breakdown</div>
-            ${op.scoreSource==="editorial" ? '<p class="empty-note">This editorial score is not calculated from the weighted category ratings. Payouts have not been independently tested.</p>' : Object.keys(breakdownLabels).map(k => `
+${pilot ? OVERVIEW_PILOT_CLOSE + overviewPilotOpen("Trust Score details") : ""}            <div class="section-title">Trust Score breakdown</div>
+            ${op.scoreSource==="editorial" ? (pilot ? '<p class="empty-note">This score is assigned separately from the weighted category ratings.</p>' : '<p class="empty-note">This editorial score is not calculated from the weighted category ratings. Payouts have not been independently tested.</p>') : Object.keys(breakdownLabels).map(k => `
               <div class="breakdown-row">
                 <span class="lbl">${breakdownLabels[k]}</span>
                 <div class="scorebar"><div class="scorebar-fill" style="width:${((op.breakdown[k]||0)/10)*100}%"></div></div>
@@ -3492,7 +3560,7 @@ function renderOverviewTab(op, id, editing, ctx){
               </div>
             `).join("")}
 
-            <div class="section-title">Ownership</div>
+${pilot ? OVERVIEW_PILOT_CLOSE + overviewPilotOpen("Ownership") : ""}            <div class="section-title">Ownership</div>
             <div class="field-row">
               <div class="field"><label>Parent company</label>
                 <div>${op.ownership.parent || '<span class="empty-note">Not set</span>'}</div>
@@ -3505,7 +3573,7 @@ function renderOverviewTab(op, id, editing, ctx){
               <label>Licence &amp; jurisdiction</label>
               <div class="overview-text">${op.ownership.jurisdiction || '<span class="empty-note">Not set</span>'}</div>
             </div>
-          </div>
+          ${pilot ? OVERVIEW_PILOT_CLOSE + overviewPilotOpen("More profile details") : "</div>"}
           <div class="ov-side">
             <div class="sidebar-box">
               <div class="section-title" style="margin-top:0;">Key information</div>
@@ -3552,7 +3620,7 @@ function renderOverviewTab(op, id, editing, ctx){
             </div>
             ${similarOperatorsHtml(op)}
           </div>
-        </div>
+        ${pilot ? OVERVIEW_PILOT_CLOSE : "</div>"}
       `}
   `;
 }
