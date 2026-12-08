@@ -242,7 +242,52 @@ function cbgMountSocialFooter(){
   footer.appendChild(links);
 }
 
+
+function cbgMountSharedNav(){
+  const nav = document.querySelector("nav > .wrap .logo")?.closest("nav");
+  if(!nav || nav.classList.contains("cbg-site-nav")) return;
+  nav.classList.add("cbg-site-nav");
+  nav.setAttribute("aria-label","Main navigation");
+  const section = pathname => {
+    const p = pathname.replace(/\.html$/,"").replace(/\/$/,"") || "/";
+    if(p === "/" || p === "/index") return "home";
+    if(p === "/dashboard" || /^\/sportsbooks(?:\/|$)/.test(p) || p === "/write-a-review") return "sportsbooks";
+    if(/^\/research(?:[-\/]|$)/.test(p)) return "research";
+    if(/^\/analytics(?:\/|$)/.test(p)) return "analytics";
+    if(/^\/complaints(?:\/|$)/.test(p) || p === "/file-a-complaint") return "complaints";
+    return "";
+  };
+  const path = location.pathname;
+  const current = section(path);
+  if(current){
+    for(const a of nav.querySelectorAll(".navlinks a,.mobile-nav-panel a")){
+      if(!a.hasAttribute("href") || a.id === "mobileNavFileComplaint") continue;
+      const active = section(a.pathname) === current;
+      a.classList.toggle("active",active);
+      if(active) a.setAttribute("aria-current", "location");
+      else a.removeAttribute("aria-current");
+    }
+  }
+  const styles = document.createElement("style");
+  styles.id = "cbg-shared-header";
+  styles.textContent = "\n.cbg-nav-search{display:none;}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav{\n  --cbg-nav-stroke:#2d4438;\n  --cbg-nav-text:#b6c7bd;\n  background:transparent!important;\n  border-bottom:0!important;\n  box-shadow:none!important;\n  backdrop-filter:none!important;\n  -webkit-backdrop-filter:none!important;\n  padding:0;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav > .wrap{\n  box-sizing:border-box;\n  width:calc(100% - clamp(24px,4vw,86px));\n  max-width:1920px!important;\n  margin:12px auto;\n  padding:9px clamp(12px,1.5vw,25px)!important;\n  gap:clamp(8px,1vw,17px)!important;\n  background:radial-gradient(ellipse at 10% 0%,rgba(54,143,97,.10),transparent 60%),#101914!important;\n  border:1px solid var(--cbg-nav-stroke)!important;\n  border-radius:15px;\n  box-shadow:0 10px 24px #0005,inset 0 1px 0 #eaffee0a;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .logo{flex:none;white-space:nowrap;}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .logo .mark svg{filter:drop-shadow(0 0 7px #48d99455);}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .logo .wordmark-bold{color:#5be3a7!important;}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .navlinks{\n  gap:clamp(4px,.65vw,12px)!important;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .navlinks a{\n  border:1px solid transparent!important; border-radius:8px;\n  padding:7px 9px!important; min-height:34px;\n  display:inline-flex; align-items:center;gap:6px; white-space:nowrap;\n  color:var(--cbg-nav-text)!important;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .navlinks a::after{display:none;}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .navlinks a:hover,\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .navlinks a.active{\n  background:#163025!important;border-color:#315645!important;color:#ecf8f1!important;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .navlinks a.active{\n  box-shadow:inset 0 -2px 0 #42cb8c;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .navlinks a.active svg{color:#7be4b4!important;}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .theme-toggle,\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .nav-hamburger,\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .nav-user-trigger{\n  border-color:#354d40!important;background:#17241e!important;color:#dcece3!important;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .nav-actions .btn{\n  background:linear-gradient(125deg,#75e4b0,#55d49b)!important;border-color:#5bd49f!important;\n  color:#092017!important;border-radius:8px!important;box-shadow:0 3px 12px #2ce3a325!important;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .nav-actions a.link-muted{color:#bfcec6!important;}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .nav-user-menu-panel,\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .mobile-nav-panel{\n  background:#111c16!important;border-color:#354b3f!important;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav .mobile-nav-panel a.active{\n  background:#183328!important;color:#d4f7e3!important;\n}\nhtml[data-theme=\"dark\"] nav.cbg-site-nav :is(a,button,input):focus-visible{\n  outline:2px solid #80e6b3;outline-offset:3px;\n}\n@media(min-width:1450px){\n  html[data-theme=\"dark\"] nav.cbg-site-nav .cbg-nav-search{\n    display:flex;align-items:center;flex:0 1 184px;min-width:132px;\n    background:#15231d;border:1px solid #344d41;border-radius:8px;\n  }\n  nav.cbg-site-nav .cbg-nav-search button{\n    display:grid;place-items:center;flex:none;width:32px;height:34px;padding:0;\n    background:none;border:0;color:#a6c1b2;cursor:pointer;\n  }\n  nav.cbg-site-nav .cbg-nav-search button svg{width:15px;height:15px;}\n  nav.cbg-site-nav .cbg-nav-search input{\n    min-width:0;width:100%;margin:0;padding:7px 7px 7px 0;\n    color:#e4f2e9;background:none;border:0;font:inherit;font-size:12px;\n  }\n  nav.cbg-site-nav .cbg-nav-search input::placeholder{color:#a6c1b2}\n  html[data-theme=\"dark\"] body:has(#view > .op-list) nav.cbg-site-nav .cbg-nav-search{display:none;}\n}\n@media(max-width:900px){\n  html[data-theme=\"dark\"] nav.cbg-site-nav > .wrap{\n    width:calc(100% - 14px);margin:7px auto;\n    border-radius:12px;padding:7px 9px!important;gap:7px!important;\n  }\n}\n";
+  document.head.appendChild(styles);
+
+  const searchAnchor = nav.querySelector(".theme-toggle");
+  if(searchAnchor && current !== "home"){
+    const form = document.createElement("form");
+    form.className = "cbg-nav-search";
+    form.method = "get";
+    form.action = "/dashboard";
+    form.setAttribute("role","search");
+    form.setAttribute("aria-label","Sportsbook search");
+    form.innerHTML = '<button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg></button><input type="search" name="q" aria-label="Search sportsbooks" placeholder="Search sportsbooks…" maxlength="150">';
+    searchAnchor.before(form);
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  cbgMountSharedNav();
   cbgMountSocialFooter();
   cbgInjectAuthModal();
   // Stashed on window so a page can `await window.cbgSessionReady` to know
