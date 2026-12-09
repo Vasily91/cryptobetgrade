@@ -44,7 +44,6 @@ html[data-theme="dark"] nav.cbg-site-nav .navlinks a.active{
   box-shadow:inset 0 -2px 0 #42cb8c;
 }
 html[data-theme="dark"] nav.cbg-site-nav .navlinks a.active svg{color:#7be4b4!important;}
-html[data-theme="dark"] nav.cbg-site-nav .theme-toggle,
 html[data-theme="dark"] nav.cbg-site-nav .nav-hamburger,
 html[data-theme="dark"] nav.cbg-site-nav .nav-user-trigger{
   border-color:#354d40!important;background:#17241e!important;color:#dcece3!important;
@@ -86,4 +85,13 @@ html[data-theme="dark"] nav.cbg-site-nav :is(a,button,input):focus-visible{
     width:calc(100% - 14px);margin:7px auto;
     border-radius:12px;padding:7px 9px!important;gap:7px!important;
   }
+}
+
+/* Keep the same compact header on all public page templates. */
+@media(max-width:900px){
+  html[data-theme="dark"] nav.cbg-site-nav > .wrap{display:flex!important;align-items:center;justify-content:space-between}
+  html[data-theme="dark"] nav.cbg-site-nav > .wrap > .navlinks{display:none!important}
+  html[data-theme="dark"] nav.cbg-site-nav > .wrap > .nav-hamburger{display:inline-flex!important;flex:none}
+  html[data-theme="dark"] nav.cbg-site-nav > .wrap > .nav-actions{margin-left:auto;min-width:0}
+  html[data-theme="dark"] nav.cbg-site-nav .nav-user-email{max-width:min(28vw,130px)}
 }
