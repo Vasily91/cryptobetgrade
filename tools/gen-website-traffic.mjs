@@ -64,8 +64,8 @@ const rendered = rows.map(o=>{
 const block = `    <!-- website-traffic:start -->
     <section id="website-traffic" class="wt-section wt-board" aria-labelledby="website-traffic-title" data-period="${periodId}">
       <div class="wt-header">
-        <div><div class="wt-title-line"><h2 id="website-traffic-title">Website traffic</h2><span class="wt-board-kicker">Analytics · Traffic data</span></div><p>Estimated monthly visits to each operator’s website.</p></div>
-        <div class="wt-board-meta"><div class="wt-badges"><time class="wt-period" datetime="${periodId}">${calendar}${esc(period)}</time><span class="wt-coverage">${covered} of ${rows.length} with data</span></div><span class="wt-result" aria-live="polite">${rows.length} of ${rows.length} operators shown</span></div>
+        <div><div class="wt-title-line"><h2 id="website-traffic-title">Website traffic</h2><span class="wt-board-kicker">Analytics · Traffic data</span></div><p>Estimated visits to each entire website, not unique visitors or sportsbook-only activity.</p></div>
+        <div class="wt-board-meta"><div class="wt-badges"><time class="wt-period" datetime="${periodId}">${calendar}${esc(period)}</time><span class="wt-coverage">${covered} of ${rows.length} with data</span></div><span class="wt-result" aria-live="polite">${rows.length} of ${rows.length} operators match</span></div>
       </div>
       <div class="wt-controls" hidden>
         <label>Find an operator <input type="search" placeholder="Name or domain…"></label>
@@ -79,7 +79,7 @@ const block = `    <!-- website-traffic:start -->
       </div>
       <div class="wt-overview">
         <article class="wt-stat-card wt-stat-main"><div class="wt-stat-title">${globe} Total estimated visits</div><strong>${formatNumber.format(total)}</strong><small>${esc(period)} · Worldwide · covered domains</small></article>
-        <article class="wt-stat-card"><div class="wt-stat-title">${trendIcon} Top operator</div><strong>${covered ? `${esc(top.name)} <span>(${esc(top.value)})</span>` : "—"}</strong><small>${formatShare.format(topShare)}% of covered visits</small></article>
+        <article class="wt-stat-card"><div class="wt-stat-title">${trendIcon} Most estimated visits</div><strong>${covered ? `${esc(top.name)} <span>(${esc(top.value)})</span>` : "—"}</strong><small>${formatShare.format(topShare)}% of covered visits</small></article>
         <article class="wt-stat-card wt-stat-coverage"><div class="wt-stat-title">${database} Data coverage</div><strong>${covered} of ${rows.length} operators</strong><div class="wt-share-track" aria-hidden="true"><i style="width:${coverage.toFixed(2)}%"></i></div><small>Source: <a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a></small></article>
       </div>
       <div class="wt-scroll" tabindex="0" role="region" aria-label="Website traffic table">
@@ -92,7 +92,7 @@ ${rendered}
       </div>
       <p class="wt-empty" hidden>No matching operators.</p>
       <div class="wt-board-footer">
-        <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a> · ${esc(period)}<br>Share is of the visits to the domains with estimates. Lines compare two months. Missing data does not mean zero.</p>
+        <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a> · ${esc(period)}<br>Share is of the visits to the domains with estimates. Missing data does not mean zero.</p>
         <div class="wt-pager" aria-label="Website traffic pages" hidden>
           <button type="button" data-page="prev">Prev</button><span class="wt-page-status" aria-live="polite"></span><button type="button" data-page="next">Next</button>
         </div>

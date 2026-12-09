@@ -2093,6 +2093,13 @@ html[data-theme="dark"] #top-operators .top5-card .op-logo{
 }
 </style>
 <link rel="stylesheet" href="/site-header.css?v=1">
+<style>
+/* Fit the whole desktop card inside the hero, including its bottom edge. */
+@media(min-width:901px){
+  html[data-theme="dark"] .hero .hero-visual{height:clamp(390px,28vw,440px)!important}
+}
+
+</style>
 </head>
 <body>
 <script>
@@ -2206,7 +2213,7 @@ function handleLogoError(img){
 
       <div class="search-wrap">
         <div class="searchbar">
-          <input type="text" id="heroSearchInput" aria-label="Search a crypto sportsbook" placeholder="Search a crypto sportsbook…" autocomplete="off" onkeydown="heroSearchKeydown(event)">
+          <input type="text" id="heroSearchInput" aria-label="Search a crypto sportsbook" placeholder="Search sportsbooks…" autocomplete="off" onkeydown="heroSearchKeydown(event)">
           <button class="btn" onclick="heroSearchGo()">Search</button>
         </div>
         <div id="heroSearchResults" class="search-dropdown"></div>
@@ -2442,7 +2449,7 @@ function handleLogoError(img){
 </footer>
 
 <div id="cookieNotice" class="hidden">
-  <p>This site doesn't set tracking or advertising cookies. Loading our web font and each sportsbook's logo makes a couple of requests to Google/DuckDuckGo — see <a href="cookies.html" style="color:var(--brand-dark);font-weight:600;">Cookies</a> for details.</p>
+  <p>No tracking or advertising cookies. <a href="/cookies" style="color:var(--brand-dark);font-weight:600;">See cookie and browser-storage details</a>.</p>
   <div class="actions">
     <button class="btn btn-sm" onclick="dismissCookieNotice()">Got it</button>
   </div>

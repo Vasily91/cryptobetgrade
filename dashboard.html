@@ -1361,6 +1361,18 @@ html[data-theme="dark"] #view:has(> .op-list) .op-col-actions a:focus-visible,ht
 <link rel="stylesheet" href="/site-header.css?v=1">
 <link rel="stylesheet" href="/website-traffic.css">
 <script type="module" src="/website-traffic-profile.mjs"></script>
+<style>
+
+/* Match the back link to the same centered width as a profile. */
+html[data-theme="dark"] #view:has(> .detail-card > .detail-head .detail-logo-wrap h1) > .back-link{
+  margin-inline-start:max(0px,calc((100% - 1076px)/2));
+}
+@media(max-width:370px){
+  html[data-theme="dark"] .detail-card:has(> .detail-head .detail-logo-wrap h1) > .tab-bar{flex-wrap:nowrap!important;overflow-x:auto;gap:2px!important}
+  html[data-theme="dark"] .detail-card:has(> .detail-head .detail-logo-wrap h1) > .tab-bar > .tab-btn{flex:1 0 auto;min-height:44px;padding-inline:3px!important;white-space:nowrap;font-size:10px!important}
+}
+
+</style>
 </head>
 <body>
 
@@ -1615,7 +1627,7 @@ html[data-theme="dark"] #view:has(> .op-list) .op-col-actions a:focus-visible,ht
 <input type="file" id="importFileInput" accept="application/json" style="display:none" onchange="onImportFile(event)">
 
 <div id="cookieNotice" class="hidden">
-  <p>This site doesn't set tracking or advertising cookies. Loading our web font, each sportsbook's logo, and (on profile pages) a country-acceptance check makes a couple of requests to Google/DuckDuckGo/ipwho.is/flagcdn.com — see <a href="cookies.html" style="color:var(--brand-dark);font-weight:600;">Cookies</a> for details.</p>
+  <p>No tracking or advertising cookies. <a href="/cookies" style="color:var(--brand-dark);font-weight:600;">See cookie and browser-storage details</a>.</p>
   <div class="actions">
     <button class="btn btn-sm" onclick="dismissCookieNotice()">Got it</button>
   </div>
@@ -2360,6 +2372,8 @@ function matchRealPath(pathname){
   }
   m = path.match(/^\/sportsbooks\/([a-z0-9-]+)\/complaints$/);
   if(m) return { opId: m[1], tab: "complaints", complaintId: null };
+  m = path.match(/^\/sportsbooks\/([a-z0-9-]+)\/reviews$/);
+  if(m) return { opId: m[1], tab: "reviews", complaintId: null };
   m = path.match(/^\/sportsbooks\/([a-z0-9-]+)$/);
   if(m) return { opId: m[1], tab: "overview", complaintId: null };
   m = path.match(/^\/complaints\/([a-z0-9-]+)$/);
