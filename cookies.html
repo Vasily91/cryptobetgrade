@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<script>(function(){try{var t=localStorage.getItem('cbg_theme');if(!t){t='dark';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
 <title>Cookies — CryptoBetGrade</title>
@@ -316,14 +315,6 @@ html[data-theme="dark"] #cookieNotice{
   }
 }
 </style>
-<script>
-function cbgToggleTheme(){
-  var html=document.documentElement;
-  var next=html.getAttribute('data-theme')==='dark'?'light':'dark';
-  if(next==='dark'){html.setAttribute('data-theme','dark');}else{html.removeAttribute('data-theme');}
-  try{localStorage.setItem('cbg_theme',next);}catch(e){}
-}
-</script>
 <style id="cbg-mobile-nav">
 .nav-hamburger{
   display:none;
@@ -395,10 +386,6 @@ function cbgToggleTheme(){
       <a href="analytics.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg> Analytics</a>
       <a href="complaints.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Complaints</a>
     </div>
-    <button type="button" class="theme-toggle" onclick="cbgToggleTheme()" aria-label="Toggle dark mode" title="Dark / light mode">
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/></svg>
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
-    </button>
     <div class="nav-actions" id="navAuthSlot"></div>
     <button type="button" class="nav-hamburger" id="navHamburger" aria-expanded="false" aria-controls="mobileNavPanel" aria-label="Menu">
       <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
@@ -419,15 +406,15 @@ function cbgToggleTheme(){
   <div class="wrap">
     <span class="kicker">LEGAL</span>
     <h1>Cookies</h1>
-    <p>A short, honest page: one strictly-necessary cookie, two local preferences, and nothing else. Here's exactly what happens when you load a page.</p>
-    <p class="meta">Last updated: 2026-08-28</p>
+    <p>A short, honest page: one strictly-necessary cookie, one local preference, and nothing else. Here's exactly what happens when you load a page.</p>
+    <p class="meta">Last updated: 2026-12-09</p>
   </div>
 </header>
 
 <section>
   <div class="wrap">
     <div class="status-box">
-      <b>Current status: one strictly-necessary cookie, two local preferences — no analytics, no advertising.</b> Logging in sets a single cookie that keeps you signed in. Dismissing the notice at the bottom of the page, and choosing dark or light mode, each save that choice in your browser's <code>localStorage</code>, on your device only. None of this is used for tracking, analytics, or advertising, and no third-party ad or analytics cookie is set by cryptobetgrade.com.
+      <b>Current status: one strictly-necessary cookie, one local preference — no analytics, no advertising.</b> Logging in sets a single cookie that keeps you signed in. Dismissing the notice at the bottom of the page saves that choice in your browser's <code>localStorage</code>, on your device only. None of this is used for tracking, analytics, or advertising, and no third-party ad or analytics cookie is set by cryptobetgrade.com.
     </div>
 
     <div class="legal">
@@ -445,7 +432,6 @@ function cbgToggleTheme(){
       <table class="cookie-table">
         <tr><th>Name</th><th>Purpose</th><th>Duration</th></tr>
         <tr><td><code>cbg_cookie_notice_dismissed</code><br><span style="font-size:12px;color:var(--ink-muted);">(localStorage, not a cookie)</span></td><td>Remembers that you dismissed the notice at the bottom of the page, so it doesn't reappear on every visit. Stored only in your browser — never sent to us.</td><td>Until you clear your browser's site data</td></tr>
-        <tr><td><code>cbg_theme</code><br><span style="font-size:12px;color:var(--ink-muted);">(localStorage, not a cookie)</span></td><td>Remembers whether you picked dark or light mode using the toggle in the top navigation. Stored only in your browser — never sent to us.</td><td>Until you clear your browser's site data</td></tr>
       </table>
 
       <h2>3. Requests to third parties (not cookies, but related)</h2>

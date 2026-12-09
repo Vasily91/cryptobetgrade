@@ -269,7 +269,7 @@ function cbgMountSharedNav(){
       else a.removeAttribute("aria-current");
     }
   }
-  const searchAnchor = nav.querySelector(".theme-toggle");
+  const searchAnchor = nav.querySelector("#navAuthSlot");
   if(searchAnchor && current !== "home"){
     const form = document.createElement("form");
     form.className = "cbg-nav-search";
