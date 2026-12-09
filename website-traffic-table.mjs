@@ -32,3 +32,23 @@ if (section){
   button.disabled = false;
   refresh();
 }
+
+// Capture image errors, which do not bubble. The initials behind the icon
+// remain readable if both favicon sources are unavailable.
+if (section){
+  const fallbackLogo = (img) => {
+    if (img.dataset.fallback){
+      const fallback = img.dataset.fallback;
+      delete img.dataset.fallback;
+      img.src = fallback;
+    } else {
+      img.hidden = true;
+    }
+  };
+  section.addEventListener("error", event => {
+    if (event.target.matches?.(".wt-logo img")) fallbackLogo(event.target);
+  }, true);
+  section.querySelectorAll(".wt-logo img").forEach(img=>{
+    if (img.complete && !img.naturalWidth) fallbackLogo(img);
+  });
+}

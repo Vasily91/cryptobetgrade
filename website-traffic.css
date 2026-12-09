@@ -25,3 +25,43 @@
 .wt-profile footer{margin-top:11px;padding-top:9px;border-top:1px solid var(--wt-border)}
 @media(max-width:480px){.wt-section{scroll-margin-top:105px}.wt-table{font-size:.82rem}.wt-table th,.wt-table td{padding:8px}.wt-period{font-size:.72rem}.wt-header p{font-size:.875rem}}
 .wt-controls[hidden],.wt-empty[hidden],.wt-table tr[hidden]{display:none}
+
+/* Shared profile and directory treatment. Decorative glows are not charts. */
+.wt-badges,.wt-profile-head,.wt-profile-meta,.wt-profile-meta span{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wt-coverage{color:var(--wt-muted);font-size:.77rem;line-height:1.35}
+.wt-section{border:1px solid var(--wt-border);border-radius:20px;padding:clamp(12px,2.4vw,25px);background:var(--wt-bg)}
+html[data-theme="dark"] .wt-section{background:radial-gradient(ellipse at 75% -30%,#1b3729 0,transparent 58%),#111915}
+.wt-table th{letter-spacing:.045em;font-size:.73rem;text-transform:uppercase}
+.wt-table tbody tr:hover{background:color-mix(in srgb,var(--wt-accent) 7%,transparent)}
+.wt-table td:nth-child(2){font-size:clamp(.88rem,1.8vw,1.08rem)}
+.wt-operator{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--wt-text)!important}
+.wt-operator:hover b{text-decoration:underline;text-underline-offset:3px}
+.wt-operator-title{min-width:0;overflow-wrap:anywhere}
+.wt-logo{position:relative;display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--wt-border);border-radius:10px;background:var(--wt-bg);overflow:hidden;color:var(--wt-accent);font-size:.75rem;font-weight:750}
+.wt-logo img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:contain;border-radius:7px;background:var(--wt-bg)}
+.wt-logo img[hidden]{display:none}
+.wt-table td:last-child a{display:inline-block;padding:5px 8px;border:1px solid var(--wt-border);border-radius:8px;text-decoration:none;font-size:.78rem}
+.wt-table td:last-child a:hover{border-color:var(--wt-accent);text-decoration:underline}
+.wt-profile{padding:clamp(13px,1.7vw,20px);border-radius:17px}
+.wt-profile-head{justify-content:space-between;margin-bottom:12px;gap:7px}
+.wt-profile .wt-eyebrow{display:flex;align-items:center;gap:8px;letter-spacing:.065em;font-size:.74rem;line-height:1.2}
+.wt-globe{display:grid;place-items:center;width:34px;height:34px;flex:none;border:1px solid var(--wt-border);border-radius:10px;background:color-mix(in srgb,var(--wt-accent) 9%,transparent)}
+.wt-globe svg{width:20px;height:20px}
+.wt-change{display:grid;justify-items:center;gap:1px;border-radius:12px;border:1px solid var(--wt-border);color:var(--wt-muted);padding:4px 7px;line-height:1.12;text-align:center;max-width:100%}
+.wt-change b{font-size:.74rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wt-change small{font-size:.58rem}
+.wt-change.is-up{color:#137743;border-color:#94c8ab;background:#e3f7ea}
+.wt-change.is-down{color:#963d42;border-color:#e0aaa9;background:#fff0ef}
+.wt-profile .wt-value{font-size:clamp(2.55rem,4vw,3.8rem);line-height:1.04;font-weight:800;letter-spacing:-.055em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wt-profile p.wt-estimate{margin:8px 0 7px}
+.wt-profile-meta{gap:4px 12px}
+.wt-profile-meta span{gap:4px;flex-wrap:nowrap}
+.wt-profile-meta svg{width:14px;height:14px;flex:none}
+.wt-credit{margin-top:14px;padding-top:10px;border-top:1px solid var(--wt-border);font-size:.81rem}
+.wt-credit a{color:var(--wt-muted);text-decoration:underline}
+.wt-credit b{color:var(--wt-accent)}
+html[data-theme="dark"] .wt-profile{--wt-accent:#58e9a1;--wt-border:#2a5945;background:radial-gradient(ellipse at 42% -20%,#193a2b 0,transparent 67%),linear-gradient(150deg,#111e18,#0e1513);box-shadow:inset 0 1px 0 #34725866,0 12px 25px #0002}
+html[data-theme="dark"] .wt-profile .wt-value{color:#f3f9f6;text-shadow:0 6px 21px #96ffc119}
+html[data-theme="dark"] .wt-change.is-up{color:#6eecab;border-color:#2e6d50;background:#153b2a}
+html[data-theme="dark"] .wt-change.is-down{color:#ffaaa4;border-color:#70413e;background:#342221}
+@media(max-width:480px){.wt-operator{gap:7px}.wt-logo{width:29px;height:29px;border-radius:8px}.wt-logo img{border-radius:5px}.wt-table td:last-child a{font-size:.69rem;padding:3px 4px}.wt-coverage{font-size:.72rem}.wt-profile .wt-value{font-size:2.65rem}}
