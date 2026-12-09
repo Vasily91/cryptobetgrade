@@ -110,3 +110,24 @@ html[data-theme="dark"] .wt-feature{--wt-accent:#21e99a;--wt-border:#2a5948;back
 .wt-feature .wt-credit{display:flex;justify-content:space-between;align-items:center;gap:7px;flex-wrap:wrap;margin-top:clamp(12px,2.55vw,24px);padding-top:clamp(9px,1.7vw,15px);font-size:clamp(.74rem,1.3vw,.9rem);color:var(--wt-muted)}
 @media(max-width:450px){.wt-feature .wt-profile-head{margin-bottom:16px}.wt-feature-body{gap:8px;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.wt-feature .wt-change small{font-size:.54rem}.wt-feature .wt-profile-meta{row-gap:2px}}
 @media(max-width:370px){.wt-feature .wt-value{font-size:clamp(1.95rem,10vw,2.4rem)}.wt-feature .wt-eyebrow{letter-spacing:.075em}.wt-feature .wt-change{padding:5px 7px}}
+
+/* Compact right-rail version of the traffic feature. */
+.ov-side .wt-feature{max-width:330px;margin:0;padding:14px;border-radius:16px;box-shadow:inset 0 1px 0 #34725855,0 8px 18px #060e0b22}
+.ov-side .wt-feature .wt-profile-head{margin-bottom:12px;gap:6px;flex-wrap:nowrap}
+.ov-side .wt-feature .wt-eyebrow{font-size:.72rem;letter-spacing:.065em;gap:7px;min-width:0}
+.ov-side .wt-feature .wt-globe{width:29px;height:29px;border-radius:8px}
+.ov-side .wt-feature .wt-change{padding:4px 6px;flex:none}
+.ov-side .wt-feature .wt-change b{font-size:.69rem}
+.ov-side .wt-feature .wt-change small{font-size:.53rem}
+.ov-side .wt-feature-body{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:8px}
+.ov-side .wt-feature .wt-value{font-size:clamp(1.95rem,3vw,2.52rem);letter-spacing:-.043em}
+.ov-side .wt-feature p.wt-estimate{font-size:.77rem;line-height:1.32;margin:6px 0 5px}
+.ov-side .wt-feature .wt-profile-meta{font-size:.68rem;gap:2px 6px}
+.ov-side .wt-feature .wt-profile-meta svg{width:11px;height:11px}
+.ov-side .wt-feature .wt-chart{margin-top:0}
+.ov-side .wt-feature .wt-chart svg{max-height:58px}
+.ov-side .wt-feature .wt-chart-label{font-size:.6rem}
+.ov-side .wt-feature .wt-mix{margin-top:10px}
+.ov-side .wt-feature .wt-mix-track{height:7px}
+.ov-side .wt-feature .wt-mix-labels{font-size:.72rem;gap:10px;margin-top:6px}
+.ov-side .wt-feature .wt-credit{font-size:.69rem;margin-top:10px;padding-top:8px}
