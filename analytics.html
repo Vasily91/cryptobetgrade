@@ -1679,6 +1679,8 @@ html[data-theme="dark"] .reset-btn{
 <link rel="stylesheet" href="/site-header.css?v=1">
 <link rel="stylesheet" href="/website-traffic.css?v=2">
 <script type="module" src="/website-traffic-table.mjs?v=2"></script>
+<link rel="stylesheet" href="/analytics-desk.css">
+<script type="module" src="/analytics-desk.mjs"></script>
 </head>
 <body>
 
@@ -1716,64 +1718,54 @@ html[data-theme="dark"] .reset-btn{
 </nav>
 
 
-<header class="analytics-hero">
-  <div class="wrap analytics-hero-grid">
-    <div class="analytics-hero-copy">
-      <span class="analytics-kicker">MARKET ANALYTICS</span>
-      <h1>Follow the money, not the marketing.</h1>
-      <p>On-chain activity gives a different view of crypto gambling: who is actually receiving deposits, where market share is moving, and how concentrated the market really is.</p>
+<div id="on-chain" class="desk-top">
+  <div class="wrap desk-top-inner">
+    <div class="desk-identity"><i aria-hidden="true"></i><div><strong>CBG Market Desk</strong><small>Crypto sportsbook analytics</small></div></div>
+    <div class="desk-modes" role="group" aria-label="Analytics views">
+      <a href="#on-chain" data-desk-mode="chain"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 3v18h18M6 15l4-4 3 2 6-7"/></svg>On-chain</a>
+      <a href="#website-traffic" data-desk-mode="traffic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>Website traffic</a>
     </div>
-
-    <div class="market-visual" aria-hidden="true">
-      <div class="market-card">
-        <div class="market-card-head">
-          <div>
-            <span>TRACKED DEPOSIT VOLUME</span>
-            <strong>$49.6B</strong>
-          </div>
-          <span class="period-pill">365D</span>
-        </div>
-        <svg class="market-line" viewBox="0 0 430 150" preserveAspectRatio="none">
-          <defs>
-            <linearGradient id="marketArea" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#62ad85" stop-opacity=".30"/>
-              <stop offset="100%" stop-color="#62ad85" stop-opacity="0"/>
-            </linearGradient>
-          </defs>
-          <path d="M0 118 C38 111 62 117 91 98 S142 88 165 92 S210 62 243 72 S284 56 312 63 S350 27 379 40 S407 27 430 15 L430 150 L0 150Z" fill="url(#marketArea)"/>
-          <path d="M0 118 C38 111 62 117 91 98 S142 88 165 92 S210 62 243 72 S284 56 312 63 S350 27 379 40 S407 27 430 15" fill="none" stroke="#4fa176" stroke-width="3" stroke-linecap="round"/>
-        </svg>
-        <div class="market-card-foot">
-          <div><span>Top 3 share</span><b>65.9%</b></div>
-          <div><span>Tracked operators</span><b>77</b></div>
-          <div><span>Hot wallet balance</span><b>$455M</b></div>
-        </div>
-      </div>
-      <div class="market-float float-up"><span>↗</span><div><b>BC.Game</b><small>+50.0% · 30D</small></div></div>
-      <div class="market-float float-down"><span>↘</span><div><b>Cloudbet</b><small>−42.8% · 30D</small></div></div>
-    </div>
+    <div class="desk-date" data-desk-panel="chain"><span>On-chain data checked</span><time datetime="2026-12-08">Dec 8, 2026</time></div>
   </div>
-</header>
-
-<div class="analytics-rail">
-  <div class="wrap rail-inner">
-    <div class="rail-brand"><span class="rail-dot"></span><b>CBG MARKET DESK</b><small>On-chain sportsbook intelligence</small></div>
-    <nav class="rail-links" aria-label="Analytics sections">
-      <a href="#market-explorer">Explorer</a>
-      <a href="#website-traffic">Website traffic</a>
-      <a href="#concentration">Concentration</a>
-      <a href="#signals">Signals</a>
-      <a href="#movers">Flows</a>
-      <a href="#wallets">Wallets</a>
-      <a href="#chains">Chains</a>
-    </nav>
-    <div class="rail-status"><span>DATA</span><b>5 SEP 2026</b></div>
+  <div class="desk-section-rail" data-desk-panel="chain">
+    <div class="wrap desk-section-links" role="navigation" aria-label="On-chain sections">
+      <a href="#market-explorer">Explorer</a><a href="#concentration">Concentration</a><a href="#signals">Signals</a><a href="#movers">Flows</a><a href="#wallets">Wallets</a><a href="#chains">Chains</a>
+    </div>
   </div>
 </div>
+
+<header class="desk-hero" data-desk-panel="chain">
+  <div class="wrap desk-hero-grid">
+    <div class="desk-copy">
+      <span class="desk-pill"><i aria-hidden="true"></i> Market analytics <span aria-hidden="true">·</span> On-chain research</span>
+      <h1>Follow the money,<br><em>not the marketing.</em></h1>
+      <p>See who receives crypto deposits, how market share shifts, and how much of the tracked volume goes to the biggest operators.</p>
+      <div class="desk-facts">
+        <span><b>77</b> tracked operators</span><span><b>8.9M</b> deposit wallets</span><span><b>365 days</b> of volume</span>
+      </div>
+    </div>
+    <aside class="desk-snapshot" aria-label="On-chain market snapshot">
+      <div class="desk-snapshot-top">
+        <div><span>Tracked deposit volume</span><strong>$49.6B</strong></div>
+        <span class="desk-period">365D</span>
+      </div>
+      <div class="desk-distribution" aria-label="Share of 30-day tracked deposit volume">
+        <div class="desk-distribution-title">30-day market concentration</div>
+        <div class="desk-distribution-bar" aria-hidden="true"><span></span><span></span></div>
+        <div class="desk-distribution-labels"><span><i></i>Top 3 <b>65.9%</b></span><span><i></i>Rest <b>34.1%</b></span></div>
+      </div>
+      <div class="desk-snapshot-foot">
+        <div><span>Tracked operators</span><b>77</b></div>
+        <div><span>Tracked hot-wallet balance</span><b>$454.8M</b></div>
+      </div>
+    </aside>
+  </div>
+</header>
 
 <main class="analytics-main">
   <div class="wrap analytics-shell">
 
+    <div data-desk-panel="traffic">
     <!-- website-traffic:start -->
     <section id="website-traffic" class="wt-section" aria-labelledby="website-traffic-title">
       <div class="wt-header">
@@ -2212,6 +2204,9 @@ html[data-theme="dark"] .reset-btn{
       <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a><br>Estimated global website visits, not unique visitors or sportsbook-only activity. Missing figures do not mean zero visits.</p>
     </section>
     <!-- website-traffic:end -->
+    </div>
+
+    <div data-desk-panel="chain">
 
     <section class="kpi-section">
       <div class="kpi-grid">
@@ -2219,9 +2214,6 @@ html[data-theme="dark"] .reset-btn{
           <span class="kpi-label">365D deposit volume</span>
           <strong>$49.6B</strong>
           <small>Across the tracked market</small>
-          <div class="kpi-spark">
-            <i style="height:35%"></i><i style="height:44%"></i><i style="height:39%"></i><i style="height:58%"></i><i style="height:54%"></i><i style="height:70%"></i><i style="height:84%"></i>
-          </div>
         </article>
         <article class="kpi-card">
           <span class="kpi-label">Deposit wallets · 365D</span>
@@ -2256,7 +2248,7 @@ html[data-theme="dark"] .reset-btn{
         <div class="explorer-toolbar">
           <div class="explorer-search">
             <span>⌕</span>
-            <input id="operatorSearch" type="search" placeholder="Search operator">
+            <input id="operatorSearch" type="search" aria-label="Search on-chain operators" placeholder="Search operator or domain…">
           </div>
 
           <div class="explorer-control cs-control" id="metricControl">
@@ -2536,7 +2528,7 @@ html[data-theme="dark"] .reset-btn{
         <div>
           <span class="eyebrow">About this data</span>
           <h2>Use it as market intelligence, not an accounting statement.</h2>
-          <p>All figures on this page except the deposit-chain mix are a market-data snapshot, checked 8 Dec 2026 (volume, deposits and 30-day change; hot-wallet balances were last checked 8 Nov 2026). The underlying tracker covers a wider set of gambling operators than CryptoBetGrade reviews, so some names shown here do not have profiles on this site.</p>
+          <p>On-chain figures except the deposit-chain mix are a market-data snapshot, checked 8 Dec 2026 (volume, deposits and 30-day change; hot-wallet balances were last checked 8 Nov 2026). The underlying tracker covers a wider set of gambling operators than CryptoBetGrade reviews, so some names shown here do not have profiles on this site.</p>
           <p>On-chain visibility depends on which wallets and flows have been identified. A tracked hot-wallet balance is not a complete measure of an operator's assets, liabilities or solvency.</p>
         </div>
       </div>
@@ -2551,6 +2543,7 @@ html[data-theme="dark"] .reset-btn{
       </div>
     </section>
 
+    </div>
   </div>
 </main>
 
@@ -2699,7 +2692,7 @@ function explorerFiltered(){
   const q = document.getElementById("operatorSearch").value.trim().toLowerCase();
   const metric = currentMetric;
   const dir = currentDirection;
-  let rows = explorerData.filter(x => !q || x.name.toLowerCase().includes(q));
+  let rows = explorerData.filter(x => !q || x.name.toLowerCase().includes(q) || (x.domain || "").toLowerCase().includes(q));
   rows.sort((a,b)=>{
     const av = a[metric], bv = b[metric];
     if(av==null && bv==null) return 0;
