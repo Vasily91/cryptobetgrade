@@ -206,3 +206,18 @@ html[data-theme="dark"] .wt-board .wt-row-delta.is-down{color:#ffaaa4}
 .wt-board .wt-table th.wt-visits .wt-sort{text-align:left}
 .wt-board .wt-board-footer .wt-source{text-align:left}
 @media(max-width:545px){.wt-board .wt-controls{gap:8px}.wt-board .wt-controls>label{width:100%}.wt-board .wt-controls input{width:min(100%,290px);flex:1}.wt-board .wt-table :is(th,td).wt-visits{width:auto}.wt-board .wt-table :is(th,td).wt-report{width:auto}.wt-board .wt-board-meta{gap:4px 8px}}
+
+/* Profile-only BC.GAME domain estimates. */
+.wt-domain-breakdown{margin-top:13px;border-top:1px solid var(--wt-border);padding-top:10px}
+.wt-domain-breakdown summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap;cursor:pointer;color:var(--wt-text);font-size:.83rem;font-weight:750;list-style:none;padding:4px 0}
+.wt-domain-breakdown summary::-webkit-details-marker{display:none}
+.wt-domain-breakdown summary::before{content:"";width:.4em;height:.4em;border:solid var(--wt-accent);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 4px 1px 2px}
+.wt-domain-breakdown[open] summary::before{transform:rotate(45deg);margin-bottom:3px}
+.wt-domain-breakdown summary small{color:var(--wt-muted);margin-left:auto;font-size:.72rem;font-weight:550}
+.wt-domain-breakdown table{width:100%;border-collapse:collapse;font-size:.76rem;line-height:1.4;margin:8px 0 11px;text-align:left}
+.wt-domain-breakdown td,.wt-domain-breakdown th{padding:5px 0;border-bottom:1px solid var(--wt-border)}
+.wt-domain-breakdown th[scope="row"]{overflow-wrap:anywhere;font-weight:600}
+.wt-domain-breakdown tr>:last-child{text-align:right;padding-left:8px}
+.wt-domain-breakdown thead,.wt-domain-breakdown td span{color:var(--wt-muted)}
+.wt-domain-breakdown td{font-variant-numeric:tabular-nums}
+.wt-profile .wt-domain-breakdown p{font-size:.74rem;line-height:1.45;margin:7px 0}
