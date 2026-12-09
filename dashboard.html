@@ -1368,6 +1368,8 @@ html[data-theme="dark"] #view:has(> .op-list) .op-col-actions a:focus-visible,ht
 }
 </style>
 <link rel="stylesheet" href="/site-header.css?v=1">
+<link rel="stylesheet" href="/website-traffic.css">
+<script type="module" src="/website-traffic-profile.mjs"></script>
 </head>
 <body>
 
@@ -3793,7 +3795,7 @@ function renderOverviewTab(op, id, editing, ctx){
               <div class="overview-text">${op.ownership.jurisdiction || '<span class="empty-note">Not set</span>'}</div>
             </div>
           </div>
-          <div class="ov-side">
+          <div class="ov-side" data-traffic-domain="${escAttr(op.logoDomain || "")}">
             <div class="sidebar-box">
               <div class="section-title" style="margin-top:0;">Key information</div>
               ${[
