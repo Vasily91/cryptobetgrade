@@ -36,6 +36,7 @@
 // (and the homepage hero card) will show stale content.
 
 import DATA from "./data.json";
+import { renderTrafficProfile } from "./website-traffic.mjs";
 
 const SITE_URL = "https://cryptobetgrade.com";
 
@@ -342,7 +343,8 @@ function operatorMeta(op) {
       ? `${op.name}: not yet scored by CryptoBetGrade. Licensing and verification notes, ${op.complaintStats.total} reported complaint${op.complaintStats.total === 1 ? "" : "s"} and sources. Payouts were not tested. Read visitor complaints and reviews, or submit your own.`
       : `${op.name} reviewed: Trust Score ${op.score}/10, ${op.complaintStats.total} reported complaints, licensing, KYC stance, and payout reliability — independently assessed by CryptoBetGrade. Read visitor complaints and reviews, or submit your own.`),
     canonicalPath: `/sportsbooks/${op.id}`,
-    viewHtml: op.overviewHtml,
+    viewHtml: op.overviewHtml.replace(/(<div class="ov-side"(?:\s[^>]*)?>)/, (_, rail) =>
+      rail + renderTrafficProfile(op.logoDomain)),
     jsonLd,
   };
 }
