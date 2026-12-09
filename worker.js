@@ -53,6 +53,14 @@ export default {
       "/complaints/degen-casino-352-usd-bets-voided-2": "/complaints/degen-casino-352-usd-bets-voided",
       "/complaints/degen-casino-514-usd-winnings-confiscated": "/complaints/degen-casino-513-usdt-winnings-confiscated",
     };
+    // The operator is temporarily unlisted; a short-lived redirect avoids
+    // permanently dropping the profile URL if it is restored later.
+    if (/^\/sportsbooks\/madmarket(?:\/|$)/i.test(url.pathname)) {
+      return new Response(null, {
+        status: 302,
+        headers: { Location: url.origin + "/dashboard", "Cache-Control": "no-store" },
+      });
+    }
     const redirectTo = REDIRECTS[url.pathname];
     if (redirectTo) return Response.redirect(url.origin + redirectTo, 301);
 
