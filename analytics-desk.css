@@ -1,9 +1,9 @@
 /* Market Desk. Separate hash-linked views preserve bookmarks and static content. */
-@supports selector(html:has(#website-traffic:target)){
-  html:has(#website-traffic:target) [data-desk-panel="chain"]{display:none!important}
-  html:not(:has(#website-traffic:target)) [data-desk-panel="traffic"]{display:none!important}
-  html:has(#website-traffic:target) [data-desk-mode="traffic"],
-  html:not(:has(#website-traffic:target)) [data-desk-mode="chain"]{
+@supports selector(html:has(:is(#website-traffic,#traffic-explorer):target)){
+  html:has(:is(#website-traffic,#traffic-explorer):target) [data-desk-panel="chain"]{display:none!important}
+  html:not(:has(:is(#website-traffic,#traffic-explorer):target)) [data-desk-panel="traffic"]{display:none!important}
+  html:has(:is(#website-traffic,#traffic-explorer):target) [data-desk-mode="traffic"],
+  html:not(:has(:is(#website-traffic,#traffic-explorer):target)) [data-desk-mode="chain"]{
     color:var(--desk-green);background:var(--desk-tint);border-color:var(--desk-border);
     box-shadow:inset 0 1px 0 color-mix(in srgb,var(--desk-green) 12%,transparent)
   }
@@ -66,8 +66,27 @@ html[data-theme="dark"] .desk-snapshot{background:radial-gradient(ellipse at 100
 .desk-modes a{justify-content:center;min-height:44px;padding:8px 10px;border-color:var(--desk-border);border-radius:8px;text-decoration:none!important;font-size:clamp(.82rem,1.3vw,.98rem);font-weight:750}
 .desk-modes a svg{width:18px;height:18px}
 html[data-theme="dark"] .desk-modes a{background:#121f19;color:#c7d7ce}
-html[data-theme="dark"]:has(#website-traffic:target) [data-desk-mode="traffic"],
-html[data-theme="dark"]:not(:has(#website-traffic:target)) [data-desk-mode="chain"]{background:#214432;color:#a1f2c5;border-color:#397256;box-shadow:inset 0 1px 0 #6bbe8733}
+html[data-theme="dark"]:has(:is(#website-traffic,#traffic-explorer):target) [data-desk-mode="traffic"],
+html[data-theme="dark"]:not(:has(:is(#website-traffic,#traffic-explorer):target)) [data-desk-mode="chain"]{background:#214432;color:#a1f2c5;border-color:#397256;box-shadow:inset 0 1px 0 #6bbe8733}
 .desk-modes a:focus-visible{outline:2px solid var(--desk-green);outline-offset:2px}
 @media(max-width:850px){.desk-top-inner{grid-template-columns:1fr;gap:8px}.desk-modes{max-width:none}.desk-modes a{min-height:43px}}
 @media(max-width:390px){.desk-modes a{gap:4px;padding-inline:4px}.desk-modes a svg{width:15px;height:15px}}
+
+/* Both analytics views share the same top-level visual hierarchy. */
+.desk-traffic-hero{scroll-margin-top:160px}
+.desk-traffic-hero .desk-source{color:var(--desk-green);text-decoration:underline;text-underline-offset:2px;font-size:.81rem}
+.desk-traffic-hero .desk-jump{
+  display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:8px 12px;
+  border:1px solid var(--desk-border);border-radius:8px;background:var(--desk-tint);
+  color:var(--desk-green);font-size:.83rem;font-weight:720;text-decoration:none
+}
+.desk-traffic-hero .desk-jump:hover{text-decoration:underline}
+.analytics-shell [data-desk-panel="traffic"] #traffic-explorer.wt-board{padding:clamp(14px,2vw,27px)!important}
+.analytics-shell [data-desk-panel="traffic"] #traffic-explorer .wt-header{margin-bottom:14px}
+.analytics-shell [data-desk-panel="traffic"] #traffic-explorer .wt-board-meta{gap:7px 12px}
+@media(max-width:650px){
+  .desk-traffic-hero{scroll-margin-top:155px}
+  .desk-traffic-hero .desk-jump{margin-top:12px}
+  .desk-traffic-hero .desk-facts{margin-top:12px}
+  .analytics-shell [data-desk-panel="traffic"]{padding-top:16px}
+}
