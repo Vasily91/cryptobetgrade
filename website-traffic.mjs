@@ -213,6 +213,56 @@ function comparisonBar(c, value){
   </div>`;
 }
 
+// Related domains are profile-only, never part of the directory/Analytics totals.
+const bcMirrorPeriod = "November 2026";
+const bcMirrors = Object.freeze({
+  "hash.game": "338.5K",
+  "bc.fun": "116.1K",
+  "bcgame.top": "85.4K",
+  "bcgame.st": "61.5K",
+  "bcgame.sk": "49.5K",
+  "bcgame.lu": "47K",
+  "bc.co": "44.1K",
+  "bcgame.nz": "30.3K",
+  "bc.casino": "22.3K",
+  "bcgame.ai": "2K",
+  "bc.app": "1.5K",
+  "bcgame.ph": null,
+  "bcigra.com": null,
+  "bcgame.im": null,
+  "bckm.top": null,
+  "blaze.game": null
+});
+const bcLocalSites = Object.freeze({ "bcgame.mx": "22.7M", "bcbet.ng": null });
+
+function bcTrafficRows(entries){
+  return entries.map(([domain,value]) => `<tr data-traffic-domain-row="${escapeTrafficText(domain)}">
+    <th scope="row">${value ? `<a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for ${escapeTrafficText(domain)}">${escapeTrafficText(domain)} ↗</a>` : escapeTrafficText(domain)}</th>
+    <td>${value ? `<strong>${escapeTrafficText(value)}</strong>` : '<span>No verified estimate</span>'}</td>
+  </tr>`).join("");
+}
+
+function renderBcDomainTraffic(){
+  const mirrors = Object.entries(bcMirrors).sort(([a,x],[b,y]) => (visitsNumber(y) ?? -1) - (visitsNumber(x) ?? -1) || a.localeCompare(b));
+  const measured = mirrors.filter(([,x]) => x);
+  const summedVisits = measured.reduce((sum,[,x]) => sum + visitsNumber(x), 0);
+  const rounded = new Intl.NumberFormat("en-US",{notation:"compact",maximumSignificantDigits:3}).format(summedVisits);
+  return `<details class="wt-domain-breakdown" id="traffic-by-domain">
+    <summary><span>Traffic by domain</span><small>${measured.length}/${mirrors.length} mirrors with data</small></summary>
+    <p>Worldwide · ${bcMirrorPeriod}. About <strong>${rounded}</strong> visits summed across the ${measured.length} measured mirrors, excluding the main domain and local operations.</p>
+    <table aria-label="BC.GAME mirror traffic estimates">
+      <thead><tr><th scope="col">Mirror</th><th scope="col">Monthly visits</th></tr></thead>
+      <tbody>${bcTrafficRows(mirrors)}</tbody>
+    </table>
+    <table aria-label="Separately operated BC.GAME sites">
+      <thead><tr><th scope="col">Local operation</th><th scope="col">Monthly visits</th></tr></thead>
+      <tbody>${bcTrafficRows(Object.entries(bcLocalSites))}</tbody>
+    </table>
+    <p>Source: Similarweb (linked reports). Estimates count whole-domain visits, not individual users or sportsbook visits. The same visitor or redirect can appear on multiple domains.</p>
+    <p>Domain references: <a href="https://help.bc.support/en/articles/10751982-official-mirrors" target="_blank" rel="noopener noreferrer">BC.GAME Help Center</a>, <a href="https://anjouangaming.com/license-register/?search=bc.game" target="_blank" rel="noopener noreferrer">Anjouan register</a> and <a href="https://bc.game/licenses" target="_blank" rel="noopener noreferrer">operator disclosures</a>.</p>
+  </details>`;
+}
+
 export function renderTrafficProfile(domain){
   if (!Object.hasOwn(estimates,domain)) return "";
   const comparison=monthComparison(domain);
@@ -230,6 +280,7 @@ export function renderTrafficProfile(domain){
       ${comparisonChart(comparison)}
     </div>
     ${comparisonBar(comparison,estimates[domain])}
+    ${domain === "bc.game" ? renderBcDomainTraffic() : ""}
     <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${periodId==="2026-11" ? '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
   </aside>`;
 }
