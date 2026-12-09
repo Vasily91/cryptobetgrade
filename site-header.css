@@ -134,3 +134,8 @@ html[data-theme="dark"] nav.cbg-site-nav :is(a,button,input):focus-visible {
   html[data-theme="dark"] nav.cbg-site-nav .nav-actions { flex:none!important;gap:4px!important; }
   html[data-theme="dark"] nav.cbg-site-nav .nav-actions :is(.btn,.link-muted){padding:6px 6px!important;font-size:10px!important;}
 }
+/* A subtle account mark on the same surface as the e-mail and chevron. */
+html[data-theme="dark"] nav.cbg-site-nav .nav-user-trigger::before {
+  content:"";width:15px;height:15px;flex:none;opacity:.93;
+  background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2379bd9a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='6.3' r='3'/%3E%3Cpath d='M4.6 16v-1a3.7 3.7 0 0 1 3.7-3.7h3.4a3.7 3.7 0 0 1 3.7 3.7v1'/%3E%3C/svg%3E");
+}
