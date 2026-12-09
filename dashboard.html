@@ -1363,6 +1363,13 @@ html[data-theme="dark"] #view:has(> .op-list) .op-col-actions a:focus-visible,ht
 <script type="module" src="/website-traffic-profile.mjs"></script>
 <link rel="stylesheet" href="/sportsbooks-directory.css?v=1">
 <style>
+.directory-visit-filter{margin:2px 0 7px}
+.directory-visit-filter label[for="directoryVisitsFilter"]{display:block;color:#e1ede6;padding-bottom:5px;font-weight:650}
+.directory-visit-filter label small{color:#a7baaf;font-weight:400;font-size:10px}
+.directory-visit-filter select{width:100%;min-height:37px;padding:5px 8px;border:1px solid #3c574a;border-radius:8px;background:#172820;color:#e3f2ea;font:inherit;color-scheme:dark}
+.directory-visit-filter select:focus-visible{outline:2px solid #8ce4bb;outline-offset:2px}
+</style>
+<style>
 
 /* Match the back link to the same centered width as a profile. */
 html[data-theme="dark"] #view:has(> .detail-card > .detail-head .detail-logo-wrap h1) > .back-link{
@@ -3248,6 +3255,21 @@ function clearFilters(){
   state.listPage = 1;
   renderList();
 }
+const DIRECTORY_VISITS_FILTERS = [
+  ["","Any traffic level",()=>true],
+  ["available","Has website traffic estimates",amount=>amount>=0],
+  ["small","Under 100K visits",amount=>amount>=0&&amount<100000],
+  ["mid","100K to under 1M visits",amount=>amount>=100000&&amount<1000000],
+  ["large","1M+ visits",amount=>amount>=1000000],
+  ["missing","No traffic estimate",amount=>amount<0]
+];
+function setDirectoryVisitsFilter(value){
+  if(!DIRECTORY_VISITS_FILTERS.some(([key])=>key===value)) return;
+  state.listFilters.traffic = value ? [value] : [];
+  state.listPage = 1;
+  renderList();
+  document.getElementById("directoryVisitsFilter")?.focus();
+}
 function setDirectorySort(value){
   const [key,dir] = value.split(":");
   if(!["trust","traffic","reliability"].includes(key) || !["asc","desc"].includes(dir)) return;
@@ -3319,7 +3341,8 @@ function renderList(){
   if(f.provider && f.provider.length) rows = rows.filter(o => f.provider.includes(sportsbookProviderOf(o.name)));
   if(f.onchain && f.onchain.length) rows = rows.filter(o => o.onchain && o.onchain.deposits24h !== null && o.onchain.deposits24h !== undefined);
 
-  if(f.traffic.length) rows = rows.filter(o => sortValue(o,"traffic") >= 0);
+  const trafficFilter = DIRECTORY_VISITS_FILTERS.find(([key])=>key===(f.traffic[0]||""));
+  if(trafficFilter?.[0]) rows = rows.filter(o=>trafficFilter[2](sortValue(o,"traffic")));
   const sortKey = state.listSort.key, sortDir = state.listSort.dir;
   rows = rows.slice().sort((a,b) => {
     const va = sortValue(a,sortKey), vb = sortValue(b,sortKey);
@@ -3356,7 +3379,12 @@ function renderList(){
             <div class="fp-title">Sportsbook provider</div>
             ${Object.keys(SPORTSBOOK_PROVIDER_LABEL).map(k => `<label><input type="checkbox" ${(f.provider||[]).includes(k)?"checked":""} onchange="toggleFilter('provider','${k}')"> ${SPORTSBOOK_PROVIDER_LABEL[k]}</label>`).join("")}
             <div class="fp-title">Data coverage</div>
-            ${directoryData ? `<label><input type="checkbox" ${f.traffic.includes("yes")?"checked":""} onchange="toggleFilter('traffic','yes')"> Has website traffic estimates</label>` : ""}
+            ${directoryData ? `<div class="directory-visit-filter">
+              <label for="directoryVisitsFilter">Monthly visits <small>(Similarweb)</small></label>
+              <select id="directoryVisitsFilter" onchange="setDirectoryVisitsFilter(this.value)">
+                ${DIRECTORY_VISITS_FILTERS.map(([key,label])=>`<option value="${key}" ${key===trafficFilter?.[0]?"selected":""}>${label}</option>`).join("")}
+              </select>
+            </div>` : ""}
             <label><input type="checkbox" ${(f.onchain||[]).includes("yes")?"checked":""} onchange="toggleFilter('onchain','yes')"> Has real-time on-chain data</label>
             ${activeFilterCount ? `<div style="margin-top:10px;"><a href="javascript:void(0)" onclick="clearFilters()" style="font-size:12px;font-weight:700;color:var(--brand-dark);">Clear filters</a></div>` : ""}
           </div>
