@@ -1677,8 +1677,8 @@ html[data-theme="dark"] .reset-btn{
 </style>
 <style>nav{zoom:1.1;}</style>
 <link rel="stylesheet" href="/site-header.css?v=1">
-<link rel="stylesheet" href="/website-traffic.css?v=2">
-<script type="module" src="/website-traffic-table.mjs?v=2"></script>
+<link rel="stylesheet" href="/website-traffic.css?v=3">
+<script type="module" src="/website-traffic-table.mjs?v=3"></script>
 <link rel="stylesheet" href="/analytics-desk.css">
 <script type="module" src="/analytics-desk.mjs"></script>
 </head>
@@ -1767,441 +1767,628 @@ html[data-theme="dark"] .reset-btn{
 
     <div data-desk-panel="traffic">
     <!-- website-traffic:start -->
-    <section id="website-traffic" class="wt-section" aria-labelledby="website-traffic-title">
+    <section id="website-traffic" class="wt-section wt-board" aria-labelledby="website-traffic-title" data-period="2026-11">
       <div class="wt-header">
-        <div><h2 id="website-traffic-title">Website traffic</h2><p>Estimated monthly visits to each operator’s website.</p></div>
-        <div class="wt-badges"><time class="wt-period" datetime="2026-11">November 2026</time><span class="wt-coverage">63 of 84 with data</span></div>
+        <div><div class="wt-title-line"><h2 id="website-traffic-title">Website traffic</h2><span class="wt-board-kicker">Analytics · Traffic data</span></div><p>Estimated monthly visits to each operator’s website.</p></div>
+        <div class="wt-board-meta"><div class="wt-badges"><time class="wt-period" datetime="2026-11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v5m8-5v5M4 10h16"/></svg>November 2026</time><span class="wt-coverage">63 of 84 with data</span></div><span class="wt-result" aria-live="polite">84 of 84 operators shown</span></div>
       </div>
-      <div class="wt-controls" hidden><label>Find an operator <input type="search" placeholder="Name or domain"></label><span class="wt-result" aria-live="polite"></span></div>
+      <div class="wt-controls" hidden>
+        <label>Find an operator <input type="search" placeholder="Name or domain…"></label>
+        <div class="wt-board-actions">
+          <details class="wt-filter">
+            <summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg> Filters</summary>
+            <label>Data coverage <select aria-label="Data coverage"><option value="all">All operators</option><option value="covered">With traffic data</option><option value="missing">Without traffic data</option></select></label>
+          </details>
+          <button type="button" class="wt-export" title="Download operator names, domains and source links (no traffic figures)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> Export sources CSV</button>
+        </div>
+      </div>
+      <div class="wt-overview">
+        <article class="wt-stat-card wt-stat-main"><div class="wt-stat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> Total estimated visits</div><strong>154.1M</strong><small>November 2026 · Worldwide · covered domains</small></article>
+        <article class="wt-stat-card"><div class="wt-stat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8m-5 0h5v5"/></svg> Top operator</div><strong>Stake <span>(55.5M)</span></strong><small>36% of covered visits</small></article>
+        <article class="wt-stat-card wt-stat-coverage"><div class="wt-stat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg> Data coverage</div><strong>63 of 84 operators</strong><div class="wt-share-track" aria-hidden="true"><i style="width:75.00%"></i></div><small>Source: <a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a></small></article>
+      </div>
       <div class="wt-scroll" tabindex="0" role="region" aria-label="Website traffic table">
         <table class="wt-table">
-          <thead><tr><th scope="col">Operator</th><th scope="col" aria-sort="descending"><button type="button" class="wt-sort" disabled>Monthly visits <span aria-hidden="true">↓</span></button></th><th scope="col">Report</th></tr></thead>
+          <thead><tr><th scope="col" class="wt-rank">Rank</th><th scope="col">Operator</th><th scope="col" class="wt-visits" aria-sort="descending"><button type="button" class="wt-sort" disabled>Monthly visits <span aria-hidden="true">↓</span></button></th><th scope="col" class="wt-share-cell">Traffic share &amp; trend</th><th scope="col" class="wt-report">Report</th></tr></thead>
           <tbody>
           <tr data-name="stake" data-domain="stake.com" data-visits="55500000">
+            <td class="wt-rank">01</td>
             <td><a class="wt-operator" href="/sportsbooks/stake"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=stake.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/stake.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Stake</b><small>stake.com</small></span></a></td>
-            <td>55.5M</td>
-            <td><a href="https://www.similarweb.com/website/stake.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Stake">View report ↗</a></td>
+            <td class="wt-visits"><strong>55.5M</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−7.67% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 8.23 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 8.23"/><circle cx="63" cy="8.23" r="2"/></svg><div><b>36%</b><div class="wt-share-track" aria-hidden="true"><i style="width:36.007%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/stake.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Stake">View report ↗</a></td>
           </tr>
           <tr data-name="stakeus" data-domain="stake.us" data-visits="38800000">
+            <td class="wt-rank">02</td>
             <td><a class="wt-operator" href="/sportsbooks/stakeus"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=stake.us&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/stake.us.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>StakeUS</b><small>stake.us</small></span></a></td>
-            <td>38.8M</td>
-            <td><a href="https://www.similarweb.com/website/stake.us/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for StakeUS">View report ↗</a></td>
+            <td class="wt-visits"><strong>38.8M</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−19.78% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 10.16 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 10.16"/><circle cx="63" cy="10.16" r="2"/></svg><div><b>25.2%</b><div class="wt-share-track" aria-hidden="true"><i style="width:25.173%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/stake.us/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for StakeUS">View report ↗</a></td>
           </tr>
           <tr data-name="rainbet" data-domain="rainbet.com" data-visits="20600000">
+            <td class="wt-rank">03</td>
             <td><a class="wt-operator" href="/sportsbooks/rainbet"><span class="wt-logo" aria-hidden="true"><span>R</span><img src="https://www.google.com/s2/favicons?domain=rainbet.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/rainbet.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Rainbet</b><small>rainbet.com</small></span></a></td>
-            <td>20.6M</td>
-            <td><a href="https://www.similarweb.com/website/rainbet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Rainbet">View report ↗</a></td>
+            <td class="wt-visits"><strong>20.6M</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+1.39% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7.22 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7.22L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>13.4%</b><div class="wt-share-track" aria-hidden="true"><i style="width:13.365%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/rainbet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Rainbet">View report ↗</a></td>
           </tr>
           <tr data-name="1win" data-domain="1win.com" data-visits="8800000">
+            <td class="wt-rank">04</td>
             <td><a class="wt-operator" href="/sportsbooks/1win"><span class="wt-logo" aria-hidden="true"><span>1</span><img src="https://www.google.com/s2/favicons?domain=1win.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/1win.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>1win</b><small>1win.com</small></span></a></td>
-            <td>8.8M</td>
-            <td><a href="https://www.similarweb.com/website/1win.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for 1win">View report ↗</a></td>
+            <td class="wt-visits"><strong>8.8M</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+10% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 8.45 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 8.45L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>5.7%</b><div class="wt-share-track" aria-hidden="true"><i style="width:5.709%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/1win.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for 1win">View report ↗</a></td>
           </tr>
           <tr data-name="shuffle" data-domain="shuffle.com" data-visits="3900000">
+            <td class="wt-rank">05</td>
             <td><a class="wt-operator" href="/sportsbooks/shuffle"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=shuffle.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/shuffle.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Shuffle</b><small>shuffle.com</small></span></a></td>
-            <td>3.9M</td>
-            <td><a href="https://www.similarweb.com/website/shuffle.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Shuffle">View report ↗</a></td>
+            <td class="wt-visits"><strong>3.9M</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−35.45% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 12.67 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 12.67"/><circle cx="63" cy="12.67" r="2"/></svg><div><b>2.5%</b><div class="wt-share-track" aria-hidden="true"><i style="width:2.530%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/shuffle.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Shuffle">View report ↗</a></td>
           </tr>
           <tr data-name="bc.game" data-domain="bc.game" data-visits="3300000">
+            <td class="wt-rank">06</td>
             <td><a class="wt-operator" href="/sportsbooks/bc-game"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=bc.game&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/bc.game.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>BC.Game</b><small>bc.game</small></span></a></td>
-            <td>3.3M</td>
-            <td><a href="https://www.similarweb.com/website/bc.game/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for BC.Game">View report ↗</a></td>
+            <td class="wt-visits"><strong>3.3M</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−3.45% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 7.55 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 7.55"/><circle cx="63" cy="7.55" r="2"/></svg><div><b>2.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:2.141%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/bc.game/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for BC.Game">View report ↗</a></td>
           </tr>
           <tr data-name="roobet" data-domain="roobet.com" data-visits="2600000">
+            <td class="wt-rank">07</td>
             <td><a class="wt-operator" href="/sportsbooks/roobet"><span class="wt-logo" aria-hidden="true"><span>R</span><img src="https://www.google.com/s2/favicons?domain=roobet.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/roobet.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Roobet</b><small>roobet.com</small></span></a></td>
-            <td>2.6M</td>
-            <td><a href="https://www.similarweb.com/website/roobet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Roobet">View report ↗</a></td>
+            <td class="wt-visits"><strong>2.6M</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−17.86% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 9.86 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 9.86"/><circle cx="63" cy="9.86" r="2"/></svg><div><b>1.7%</b><div class="wt-share-track" aria-hidden="true"><i style="width:1.687%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/roobet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Roobet">View report ↗</a></td>
           </tr>
           <tr data-name="trust dice" data-domain="trustdice.win" data-visits="2100000">
+            <td class="wt-rank">08</td>
             <td><a class="wt-operator" href="/sportsbooks/trustdice"><span class="wt-logo" aria-hidden="true"><span>TD</span><img src="https://www.google.com/s2/favicons?domain=trustdice.win&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/trustdice.win.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Trust Dice</b><small>trustdice.win</small></span></a></td>
-            <td>2.1M</td>
-            <td><a href="https://www.similarweb.com/website/trustdice.win/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Trust Dice">View report ↗</a></td>
+            <td class="wt-visits"><strong>2.1M</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+58.48% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 12.9 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 12.9L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>1.4%</b><div class="wt-share-track" aria-hidden="true"><i style="width:1.362%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/trustdice.win/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Trust Dice">View report ↗</a></td>
           </tr>
           <tr data-name="duel" data-domain="duel.com" data-visits="1700000">
+            <td class="wt-rank">09</td>
             <td><a class="wt-operator" href="/sportsbooks/duel"><span class="wt-logo" aria-hidden="true"><span>D</span><img src="https://www.google.com/s2/favicons?domain=duel.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/duel.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Duel</b><small>duel.com</small></span></a></td>
-            <td>1.7M</td>
-            <td><a href="https://www.similarweb.com/website/duel.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Duel">View report ↗</a></td>
+            <td class="wt-visits"><strong>1.7M</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−3.49% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 7.56 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 7.56"/><circle cx="63" cy="7.56" r="2"/></svg><div><b>1.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:1.103%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/duel.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Duel">View report ↗</a></td>
           </tr>
           <tr data-name="gamdom" data-domain="gamdom.com" data-visits="1700000">
+            <td class="wt-rank">10</td>
             <td><a class="wt-operator" href="/sportsbooks/gamdom"><span class="wt-logo" aria-hidden="true"><span>G</span><img src="https://www.google.com/s2/favicons?domain=gamdom.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/gamdom.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Gamdom</b><small>gamdom.com</small></span></a></td>
-            <td>1.7M</td>
-            <td><a href="https://www.similarweb.com/website/gamdom.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Gamdom">View report ↗</a></td>
+            <td class="wt-visits"><strong>1.7M</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−28.21% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 11.51 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 11.51"/><circle cx="63" cy="11.51" r="2"/></svg><div><b>1.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:1.103%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/gamdom.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Gamdom">View report ↗</a></td>
           </tr>
           <tr data-name="thrill" data-domain="thrill.com" data-visits="1700000">
+            <td class="wt-rank">11</td>
             <td><a class="wt-operator" href="/sportsbooks/thrill"><span class="wt-logo" aria-hidden="true"><span>T</span><img src="https://www.google.com/s2/favicons?domain=thrill.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/thrill.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Thrill</b><small>thrill.com</small></span></a></td>
-            <td>1.7M</td>
-            <td><a href="https://www.similarweb.com/website/thrill.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Thrill">View report ↗</a></td>
+            <td class="wt-visits"><strong>1.7M</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+110.2% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 15.39 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 15.39L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>1.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:1.103%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/thrill.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Thrill">View report ↗</a></td>
           </tr>
           <tr data-name="bookmaker.eu" data-domain="bookmaker.eu" data-visits="1100000">
+            <td class="wt-rank">12</td>
             <td><a class="wt-operator" href="/sportsbooks/bookmaker-eu"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=bookmaker.eu&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/bookmaker.eu.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>BookMaker.eu</b><small>bookmaker.eu</small></span></a></td>
-            <td>1.1M</td>
-            <td><a href="https://www.similarweb.com/website/bookmaker.eu/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for BookMaker.eu">View report ↗</a></td>
+            <td class="wt-visits"><strong>1.1M</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+2.38% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7.37 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7.37L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.7%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.714%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/bookmaker.eu/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for BookMaker.eu">View report ↗</a></td>
           </tr>
           <tr data-name="winna" data-domain="winna.com" data-visits="999300">
+            <td class="wt-rank">13</td>
             <td><a class="wt-operator" href="/sportsbooks/winna"><span class="wt-logo" aria-hidden="true"><span>W</span><img src="https://www.google.com/s2/favicons?domain=winna.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/winna.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Winna</b><small>winna.com</small></span></a></td>
-            <td>999.3K</td>
-            <td><a href="https://www.similarweb.com/website/winna.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Winna">View report ↗</a></td>
+            <td class="wt-visits"><strong>999.3K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−21.48% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 10.44 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 10.44"/><circle cx="63" cy="10.44" r="2"/></svg><div><b>0.6%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.648%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/winna.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Winna">View report ↗</a></td>
           </tr>
           <tr data-name="nv casino" data-domain="nv.casino" data-visits="822300">
+            <td class="wt-rank">14</td>
             <td><a class="wt-operator" href="/sportsbooks/nv-casino"><span class="wt-logo" aria-hidden="true"><span>NC</span><img src="https://www.google.com/s2/favicons?domain=nv.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/nv.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>NV Casino</b><small>nv.casino</small></span></a></td>
-            <td>822.3K</td>
-            <td><a href="https://www.similarweb.com/website/nv.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for NV Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>822.3K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+118.9% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 15.69 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 15.69L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.5%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.533%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/nv.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for NV Casino">View report ↗</a></td>
           </tr>
           <tr data-name="thunderpick.io" data-domain="thunderpick.io" data-visits="745000">
+            <td class="wt-rank">15</td>
             <td><a class="wt-operator" href="/sportsbooks/thunderpick-io"><span class="wt-logo" aria-hidden="true"><span>T</span><img src="https://www.google.com/s2/favicons?domain=thunderpick.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/thunderpick.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Thunderpick.io</b><small>thunderpick.io</small></span></a></td>
-            <td>745K</td>
-            <td><a href="https://www.similarweb.com/website/thunderpick.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Thunderpick.io">View report ↗</a></td>
+            <td class="wt-visits"><strong>745K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+13.52% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 8.91 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 8.91L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.5%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.483%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/thunderpick.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Thunderpick.io">View report ↗</a></td>
           </tr>
           <tr data-name="rollbit" data-domain="rollbit.com" data-visits="673000">
+            <td class="wt-rank">16</td>
             <td><a class="wt-operator" href="/sportsbooks/rollbit"><span class="wt-logo" aria-hidden="true"><span>R</span><img src="https://www.google.com/s2/favicons?domain=rollbit.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/rollbit.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Rollbit</b><small>rollbit.com</small></span></a></td>
-            <td>673K</td>
-            <td><a href="https://www.similarweb.com/website/rollbit.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Rollbit">View report ↗</a></td>
+            <td class="wt-visits"><strong>673K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−7.17% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 8.15 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 8.15"/><circle cx="63" cy="8.15" r="2"/></svg><div><b>0.4%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.437%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/rollbit.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Rollbit">View report ↗</a></td>
           </tr>
           <tr data-name="jack" data-domain="jack.com" data-visits="626800">
+            <td class="wt-rank">17</td>
             <td><a class="wt-operator" href="/sportsbooks/jack"><span class="wt-logo" aria-hidden="true"><span>J</span><img src="https://www.google.com/s2/favicons?domain=jack.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/jack.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Jack</b><small>jack.com</small></span></a></td>
-            <td>626.8K</td>
-            <td><a href="https://www.similarweb.com/website/jack.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Jack">View report ↗</a></td>
+            <td class="wt-visits"><strong>626.8K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−10.42% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 8.67 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 8.67"/><circle cx="63" cy="8.67" r="2"/></svg><div><b>0.4%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.407%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/jack.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Jack">View report ↗</a></td>
           </tr>
           <tr data-name="qzino" data-domain="qzino.com" data-visits="585800">
+            <td class="wt-rank">18</td>
             <td><a class="wt-operator" href="/sportsbooks/qzino"><span class="wt-logo" aria-hidden="true"><span>Q</span><img src="https://www.google.com/s2/favicons?domain=qzino.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/qzino.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Qzino</b><small>qzino.com</small></span></a></td>
-            <td>585.8K</td>
-            <td><a href="https://www.similarweb.com/website/qzino.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Qzino">View report ↗</a></td>
+            <td class="wt-visits"><strong>585.8K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+25.32% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 10.23 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 10.23L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.4%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.380%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/qzino.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Qzino">View report ↗</a></td>
           </tr>
           <tr data-name="sportmarket" data-domain="sportmarket.com" data-visits="556500">
+            <td class="wt-rank">19</td>
             <td><a class="wt-operator" href="/sportsbooks/sportmarket"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=sportmarket.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/sportmarket.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Sportmarket</b><small>sportmarket.com</small></span></a></td>
-            <td>556.5K</td>
-            <td><a href="https://www.similarweb.com/website/sportmarket.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Sportmarket">View report ↗</a></td>
+            <td class="wt-visits"><strong>556.5K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−40.87% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 13.54 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 13.54"/><circle cx="63" cy="13.54" r="2"/></svg><div><b>0.4%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.361%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/sportmarket.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Sportmarket">View report ↗</a></td>
           </tr>
           <tr data-name="metawin" data-domain="metawin.com" data-visits="431500">
+            <td class="wt-rank">20</td>
             <td><a class="wt-operator" href="/sportsbooks/metawin"><span class="wt-logo" aria-hidden="true"><span>M</span><img src="https://www.google.com/s2/favicons?domain=metawin.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/metawin.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>MetaWin</b><small>metawin.com</small></span></a></td>
-            <td>431.5K</td>
-            <td><a href="https://www.similarweb.com/website/metawin.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for MetaWin">View report ↗</a></td>
+            <td class="wt-visits"><strong>431.5K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−12.05% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 8.93 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 8.93"/><circle cx="63" cy="8.93" r="2"/></svg><div><b>0.3%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.280%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/metawin.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for MetaWin">View report ↗</a></td>
           </tr>
           <tr data-name="megapari" data-domain="megapari.com" data-visits="430100">
+            <td class="wt-rank">21</td>
             <td><a class="wt-operator" href="/sportsbooks/megapari"><span class="wt-logo" aria-hidden="true"><span>M</span><img src="https://www.google.com/s2/favicons?domain=megapari.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/megapari.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Megapari</b><small>megapari.com</small></span></a></td>
-            <td>430.1K</td>
-            <td><a href="https://www.similarweb.com/website/megapari.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Megapari">View report ↗</a></td>
+            <td class="wt-visits"><strong>430.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−12.35% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 8.98 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 8.98"/><circle cx="63" cy="8.98" r="2"/></svg><div><b>0.3%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.279%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/megapari.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Megapari">View report ↗</a></td>
           </tr>
           <tr data-name="sportsbet.io" data-domain="sportsbet.io" data-visits="428300">
+            <td class="wt-rank">22</td>
             <td><a class="wt-operator" href="/sportsbooks/sportsbet-io"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=sportsbet.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/sportsbet.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Sportsbet.io</b><small>sportsbet.io</small></span></a></td>
-            <td>428.3K</td>
-            <td><a href="https://www.similarweb.com/website/sportsbet.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Sportsbet.io">View report ↗</a></td>
+            <td class="wt-visits"><strong>428.3K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−66.62% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 17.66 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 17.66"/><circle cx="63" cy="17.66" r="2"/></svg><div><b>0.3%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.278%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/sportsbet.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Sportsbet.io">View report ↗</a></td>
           </tr>
           <tr data-name="duelbits" data-domain="duelbits.com" data-visits="404800">
+            <td class="wt-rank">23</td>
             <td><a class="wt-operator" href="/sportsbooks/duelbits"><span class="wt-logo" aria-hidden="true"><span>D</span><img src="https://www.google.com/s2/favicons?domain=duelbits.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/duelbits.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Duelbits</b><small>duelbits.com</small></span></a></td>
-            <td>404.8K</td>
-            <td><a href="https://www.similarweb.com/website/duelbits.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Duelbits">View report ↗</a></td>
+            <td class="wt-visits"><strong>404.8K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+72.12% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 13.7 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 13.7L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.3%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.263%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/duelbits.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Duelbits">View report ↗</a></td>
           </tr>
           <tr data-name="ggbet" data-domain="gg.bet" data-visits="399200">
+            <td class="wt-rank">24</td>
             <td><a class="wt-operator" href="/sportsbooks/ggbet"><span class="wt-logo" aria-hidden="true"><span>G</span><img src="https://www.google.com/s2/favicons?domain=gg.bet&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/gg.bet.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>GGbet</b><small>gg.bet</small></span></a></td>
-            <td>399.2K</td>
-            <td><a href="https://www.similarweb.com/website/gg.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for GGbet">View report ↗</a></td>
+            <td class="wt-visits"><strong>399.2K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−21.06% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 10.37 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 10.37"/><circle cx="63" cy="10.37" r="2"/></svg><div><b>0.3%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.259%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/gg.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for GGbet">View report ↗</a></td>
           </tr>
           <tr data-name="cloudbet" data-domain="cloudbet.com" data-visits="387400">
+            <td class="wt-rank">25</td>
             <td><a class="wt-operator" href="/sportsbooks/cloudbet"><span class="wt-logo" aria-hidden="true"><span>C</span><img src="https://www.google.com/s2/favicons?domain=cloudbet.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/cloudbet.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Cloudbet</b><small>cloudbet.com</small></span></a></td>
-            <td>387.4K</td>
-            <td><a href="https://www.similarweb.com/website/cloudbet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Cloudbet">View report ↗</a></td>
+            <td class="wt-visits"><strong>387.4K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−15.26% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 9.44 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 9.44"/><circle cx="63" cy="9.44" r="2"/></svg><div><b>0.3%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.251%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/cloudbet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Cloudbet">View report ↗</a></td>
           </tr>
           <tr data-name="duckdice" data-domain="duckdice.io" data-visits="332700">
+            <td class="wt-rank">26</td>
             <td><a class="wt-operator" href="/sportsbooks/duckdice"><span class="wt-logo" aria-hidden="true"><span>D</span><img src="https://www.google.com/s2/favicons?domain=duckdice.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/duckdice.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>DuckDice</b><small>duckdice.io</small></span></a></td>
-            <td>332.7K</td>
-            <td><a href="https://www.similarweb.com/website/duckdice.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for DuckDice">View report ↗</a></td>
+            <td class="wt-visits"><strong>332.7K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−0.85% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 7.14 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 7.14"/><circle cx="63" cy="7.14" r="2"/></svg><div><b>0.2%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.216%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/duckdice.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for DuckDice">View report ↗</a></td>
           </tr>
           <tr data-name="betfury" data-domain="betfury.io" data-visits="331200">
+            <td class="wt-rank">27</td>
             <td><a class="wt-operator" href="/sportsbooks/betfury"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=betfury.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/betfury.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>BetFury</b><small>betfury.io</small></span></a></td>
-            <td>331.2K</td>
-            <td><a href="https://www.similarweb.com/website/betfury.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for BetFury">View report ↗</a></td>
+            <td class="wt-visits"><strong>331.2K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−7.55% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 8.21 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 8.21"/><circle cx="63" cy="8.21" r="2"/></svg><div><b>0.2%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.215%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/betfury.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for BetFury">View report ↗</a></td>
           </tr>
           <tr data-name="kings game" data-domain="kings.game" data-visits="317100">
+            <td class="wt-rank">28</td>
             <td><a class="wt-operator" href="/sportsbooks/kings-game"><span class="wt-logo" aria-hidden="true"><span>KG</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNTYiIGhlaWdodD0iMjU2IiB2aWV3Qm94PSIwIDAgMTIyOCAxMjI4IiBmaWxsPSJub25lIiB4bWxuczpjMnBhPSJodHRwOi8vYzJwYS5vcmcvbWFuaWZlc3QiPjxtZXRhZGF0YT48YzJwYTptYW5pZmVzdD5BQUFXZ21wMWJXSUFBQUFlYW5WdFpHTXljR0VBRVFBUWdBQUFxZ0E0bTNFRFl6SndZUUFBQUJaY2FuVnRZZ0FBQUVkcWRXMWtZekp0WVFBUkFCQ0FBQUNxQURpYmNRTjFjbTQ2WXpKd1lUcG1ORFpsWlRJek1pMWlOR1EzTFRReU9XTXRPR1UzWlMwNE5UTmlPV1U1TUdSaE5EVUFBQUFEbDJwMWJXSUFBQUFwYW5WdFpHTXlZWE1BRVFBUWdBQUFxZ0E0bTNFRFl6SndZUzVoYzNObGNuUnBiMjV6QUFBQUFMeHFkVzFpQUFBQVJHcDFiV1JqWW05eUFCRUFFSUFBQUtvQU9KdHhFMk15Y0dFdWFXNW5jbVZrYVdWdWRDNTJNd0FBQUFBWVl6SnphS3Jqd2FGcXdwb3BVUTlTZGF3ck9wZ0FBQUJ3WTJKdmNxTnBaR002Wm05eWJXRjBiV2x0WVdkbEwzTjJaeXQ0Yld4cWFXNXpkR0Z1WTJWSlJIZ3NlRzF3T21scFpEcGhPRFU1WkdNeE1TMW1aVGswTFRRM1pHVXRZamcwWlMwMVlXVXhOVFF4WkRkall6QnNjbVZzWVhScGIyNXphR2x3YUhCaGNtVnVkRTltQUFBQjRtcDFiV0lBQUFCQmFuVnRaR05pYjNJQUVRQVFnQUFBcWdBNG0zRVRZekp3WVM1aFkzUnBiMjV6TG5ZeUFBQUFBQmhqTW5ObzlTSDRQMEJLOG9EcDU5SmJiV0wrVUFBQUFabGpZbTl5b21kaFkzUnBiMjV6Z3FKbVlXTjBhVzl1YTJNeWNHRXViM0JsYm1Wa2FuQmhjbUZ0WlhSbGNuT2hhMmx1WjNKbFpHbGxiblJ6Z2FKamRYSnNlQzF6Wld4bUkycDFiV0ptUFdNeWNHRXVZWE56WlhKMGFXOXVjeTlqTW5CaExtbHVaM0psWkdsbGJuUXVkak5rYUdGemFGZ2dNeU5iM0dMMTlESS85V2E2dTJIYi9ndFA4UllXNkNPc25xMW9NZ3Z3d2o2a1ptRmpkR2x2Ym5nZFkyOXRMbUZ1ZEdoeWIzQnBZeTVqYkdGMVpHVXVjSEp2ZG1sa1pXUnFjR0Z5WVcxbGRHVnljNkY0SDJOdmJTNWhiblJvY205d2FXTXViM0pwWjJsdUxXTnZibVpwWkdWdVkyVm5kVzVyYm05M2JtdGtaWE5qY21sd2RHbHZibmhtUTJ4aGRXUmxJSEJ5YjNacFpHVmtJSFJvYVhNZ1ptbHNaU0JoZENCMGFHVWdjbVZ4ZFdWemRDQnZaaUJoSUhWelpYSWdZVzVrSUcxaGVTQm9ZWFpsSUdOeVpXRjBaV1FnYjNJZ2JXOWthV1pwWldRZ2RHaGxJR1pwYkdVZ1kyOXVkR1Z1ZEhNdWJYTnZablIzWVhKbFFXZGxiblNoWkc1aGJXVm1RMnhoZFdSbGNtRnNiRUZqZEdsdmJuTkpibU5zZFdSbFpQVUFBQURJYW5WdFlnQUFBRUJxZFcxa1kySnZjZ0FSQUJDQUFBQ3FBRGliY1JOak1uQmhMbWhoYzJndVpHRjBZUUFBQUFBWVl6SnphSGlqVldYYlFEMTBsQTc1UmZDZWVaSUFBQUNBWTJKdmNxVmpZV3huWm5Ob1lUSTFObU53WVdSTkFBQUFBQUFBQUFBQUFBQUFBR1JvWVhOb1dDQ2VFV2w2N2toK0lmZjNEZkcxWFFISHZEeldGMmRSUk9Kd1h5bTZCY1RXTzJSdVlXMWxibXAxYldKbUlHMWhibWxtWlhOMGFtVjRZMngxYzJsdmJuT0JvbVZ6ZEdGeWRCaWtabXhsYm1kMGFCa2VCQUFBQWo1cWRXMWlBQUFBSjJwMWJXUmpNbU5zQUJFQUVJQUFBS29BT0p0eEEyTXljR0V1WTJ4aGFXMHVkaklBQUFBQ0QyTmliM0tsWTJGc1oyWnphR0V5TlRacGMybG5ibUYwZFhKbGVFMXpaV3htSTJwMWJXSm1QUzlqTW5CaEwzVnlianBqTW5CaE9tWTBObVZsTWpNeUxXSTBaRGN0TkRJNVl5MDRaVGRsTFRnMU0ySTVaVGt3WkdFME5TOWpNbkJoTG5OcFoyNWhkSFZ5WldwcGJuTjBZVzVqWlVsRWVDeDRiWEE2YVdsa09qVmhPRFZpTldVeExXWXhZak10TkRSaFppMWhNbVl6TFRNMFlqTmlOR0ZsTW1ObU4zSmpjbVZoZEdWa1gyRnpjMlZ5ZEdsdmJuT0RvbU4xY214NExYTmxiR1lqYW5WdFltWTlZekp3WVM1aGMzTmxjblJwYjI1ekwyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk0yUm9ZWE5vV0NBekkxdmNZdlgwTWovMVpycTdZZHYrQzAveEZoYm9JNnllcldneUMvRENQcUpqZFhKc2VDcHpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1GamRHbHZibk11ZGpKa2FHRnphRmdnMnQ4SmVEUkNMWWdiSnIxNnJzWWRuQUdHY0MwU1VVNytJdCtLRzVZZm1CMmlZM1Z5YkhncGMyVnNaaU5xZFcxaVpqMWpNbkJoTG1GemMyVnlkR2x2Ym5Ndll6SndZUzVvWVhOb0xtUmhkR0ZrYUdGemFGZ2diaTI3eEdrdkgwZmFObmJlNWdlcmpmYjd4OHBVUzh3QkFrd2RhMjJZL3lGMFkyeGhhVzFmWjJWdVpYSmhkRzl5WDJsdVptK2paRzVoYldWdlFXNTBhSEp2Y0dsaklFWnBiR1Z6WjNabGNuTnBiMjVsTVM0d0xqQnJjM0JsWTFabGNuTnBiMjVsTWk0MExqQUFBQkE0YW5WdFlnQUFBQ2hxZFcxa1l6Smpjd0FSQUJDQUFBQ3FBRGliY1FOak1uQmhMbk5wWjI1aGRIVnlaUUFBQUJBSVkySnZjdEtFV1FJU29nRW1HQ0ZaQWdvd2dnSUdNSUlCamFBREFnRUNBaFJBNWFBSzdzSTUwTDY0Zy9vR1FnVTlaMVVUQURBS0JnZ3Foa2pPUFFRREF6QkpNUmN3RlFZRFZRUUtFdzVCYm5Sb2NtOXdhV01zSUZCQ1F6RXVNQ3dHQTFVRUF4TWxRVzUwYUhKdmNHbGpJRU52Ym5SbGJuUWdRM0psWkdWdWRHbGhiSE1nVW05dmRDQkRRVEFlRncweU5qQTRNRGN4T0RRek5UWmFGdzB5T0RBNE1EWXhPVFF6TlRaYU1FUXhGekFWQmdOVkJBb1REa0Z1ZEdoeWIzQnBZeXdnVUVKRE1Ta3dKd1lEVlFRREV5QkJiblJvY205d2FXTWdRMnhoZFdSbElFTnZiblJsYm5RZ1UybG5ibWx1WnpCWk1CTUdCeXFHU000OUFnRUdDQ3FHU000OUF3RUhBMElBQkpoNkNtdkxVQmdGRk5VMHZVS2xPVnRFNmRqZDE3TDVTdXdYMExlbUZpc0JNM2RrZC8zY3lqeEZBM1FvNVM0NmZYMC9paFkwVlo3bWZiOUtGNzAzdDVPaldEQldNQTRHQTFVZER3RUIvd1FFQXdJSGdEQVZCZ05WSFNVRURqQU1CZ29yQmdFRUFZUG9YZ0lCTUF3R0ExVWRFd0VCL3dRQ01BQXdId1lEVlIwakJCZ3dGb0FVemxIaUJJRk9aRnNqK09QRXo1bytuTUhYWE1Jd0NnWUlLb1pJemowRUF3TURad0F3WkFJd01YTWRGSjRCZXRMTFZZN09SdUU5bm9xYmJBWk9abi9hQXJYeVR3RkFaZktyUHp4RjJ2UG9KTmYxK1VDZGcxWEdBakJ3WDF6ZDlXR3FZa3FtTDVTRnF3MVF5U2pyMXpKZnBKTTkrMXJkRHdTUExNT1BPakt1aVhqb1UvcFVVZUc5UndtaFkzQmhaRmtObmdBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFQWllRTHAza0JNV3pWUnUwY2hIWWxKTVlXUWZRZkhiRlNVbzU3OHdwM1BxZFpwVVFpUUdVV2tHaG05VmVpM2FyYnNERlhsV3BkeEJQNHVwWTVraXE3cmZxWk09PC9jMnBhOm1hbmlmZXN0PjwvbWV0YWRhdGE+PHJlY3Qgd2lkdGg9IjEyMjgiIGhlaWdodD0iMTIyOCIgcng9IjIyMCIgZmlsbD0iIzBCMTEwRSIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDUwIDM0MSkiPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTM2Ni42MzIgMTAxLjAwNkM0MTIuNzE1IDEzMi45MjMgMzc1LjUxIDE5NS43MTQgMzQzLjMzMyAyMjAuOTk4QzMyMy4xNjUgMjM2Ljg0NyAzMDEuMDg5IDI1MC4zODYgMjc5LjE5NSAyNjMuNzA3TDI4NC42OTIgMjY2Ljg3NEMyODcuNzE1IDI2OC42MTUgMjkwLjkzMSAyNzAuODI0IDI5MS44MzggMjcxLjc4M0MyOTIuNzQ0IDI3Mi43NDIgMjk2LjE5OCAyNzkuNjg4IDI5OS41MTMgMjg3LjIyQzMxMS4wOCAzMTMuNDk4IDMyMS42OTYgMzMyLjY3OCAzMzIuOTk2IDM0Ny43MThDMzQwLjQyIDM1Ny41OTcgMzU2Ljg2NSAzNzMuMjcyIDM2Ni4wODUgMzc5LjI1OEM0MDYuMzM0IDQwNS4zODUgNDYwLjM3IDQwNy44NzIgNTA0LjY0NSAzOTEuMDQ0QzUwOC4zMjMgMzg5LjY0NiA1MTEuNTQ2IDM4OC43MjEgNTExLjgwOCAzODguOTlDNTEyLjEzNiAzODkuMzI2IDUwOS4yMzEgMzkyLjM0NyA1MDUuMTgzIDM5Ni4xMzhDNDg1Ljk3MiA0MTQuMTI3IDQ2Mi44NDIgNDI3LjIyOCA0MzcuNzExIDQzNS4yOTdDNDIwLjY0NyA0NDAuNzc2IDQwNy41NiA0NDIuNzEzIDM5MS4zNjUgNDQyLjE1N0MzNzcuNDEgNDQxLjY3OCAzNzAuMTE5IDQ0MC40NDEgMzU4LjE1NCA0MzYuNTIzQzMyNy42MjkgNDI2LjUyNiAyOTkuMDA4IDQwMy4xNzEgMjc2LjM2NyAzNjkuNzg0QzI2Mi41NyAzNDkuNDM3IDI0Ni43MjIgMzE3LjkyMSAyMzUuOTI2IDI4OS4zNjFDMjMzLjIwNCAyODIuMTU4IDIzMi41NTkgMjgxLjQxIDIyOS4wNyAyODEuNDFDMjI3LjA2NCAyODEuNDEgMjI1Ljg4MSAyODEuOTU2IDIyNC45OTQgMjgzLjI4OEMyMjQuMzA3IDI4NC4zMiAyMjEuNjQ0IDI5My45MDUgMjE5LjA3NSAzMDQuNTg1QzIxMy4xODcgMzI5LjA3IDIwOC4xMzkgMzU4LjgyNiAxOTEuMjM0IDM3OC42MDhMMTU3LjYyMiAzODIuNzM0QzEzOS4xMzUgMzg1LjAwNCAxMjMuODI3IDM4Ni42ODIgMTIzLjYwMyAzODYuNDYyQzEyMy4zOCAzODYuMjQxIDEyNC4zMTkgMzg0LjY0MyAxMjUuNjg5IDM4Mi45MUMxMzAuNzI0IDM3Ni41NDUgMTM1LjM3MSAzNjkuMTcgMTM5LjQ5NiAzNjAuOTk3QzE0OS4xOTUgMzQxLjc4IDE2Ny4wOTYgMjkzLjYyNCAxNzYuOTM0IDI2MC4yODJDMTg4Ljk4IDIxOS40NTUgMjA0LjY2NSAxODAuMTQ5IDIyNC4zODkgMTQyLjUwM0MyMzAuMDk4IDEzMS42MDkgMjM0LjQ1NCAxMjIuMzk1IDIzNC4wNjggMTIyLjAzQzIzMy42ODIgMTIxLjY2NSAyMzAuMTIzIDEyMS44ODQgMjI2LjE1OSAxMjIuNTE2QzIwMC4yNzYgMTI2LjY0OCAxNjEuMjI4IDE0MC4xMDYgMTQxLjY4NCAxNTEuNjNDMTMyLjEyIDE1Ny4yNzEgMTE3Ljc1OSAxNjguNDE5IDExMS40NzEgMTc1LjA4NkM5MS41NjgyIDE5Ni4xODYgODIuOTczNCAyNDEuMzc2IDExNC4xNTUgMjU2LjkzOUMxMjQuNDk4IDI2Mi4xIDEzNi40NiAyNjIuNjYxIDE0Ny4yMDUgMjU4LjU1N0MxNDkuMjQ3IDI1Ny43NzggMTQ5LjA3MyAyNTkuMzc0IDE0Ni43ODQgMjYyLjQyOUMxNDIuNjk1IDI2Ny44ODMgMTI5LjY2OSAyNzYuMDExIDExOS41MTYgMjc5LjQ0MUM3NC40MDU5IDI5NC42ODIgMjcuNTIwOSAyNTguMjAzIDQxLjUxODQgMjA5LjcwN0M1OS41MzUzIDE0Ny4yODUgMTQxLjc1NSAxMTkuNDUxIDE5OS40NDQgMTA1Ljg5QzIyMS4xNjYgMTAwLjc4NCAyNDYuMzU1IDk3LjgxNzkgMjY5LjE4IDk3LjY3NzdDMjg5LjQwOCA5Ny41NTMyIDI5Mi43NzQgOTguNTU5OSAyOTIuNzc0IDEwNC43MzRDMjkyLjc3NCAxMDUuNzY0IDI4OC4yMTcgMTE2LjA2NCAyODIuNjQ3IDEyNy42MjJDMjcwLjM2NyAxNTMuMTA0IDI2MS4zMDkgMTc0LjQ1IDI1NS4yNDcgMTkyLjE5MUMyNDkuNDE0IDIwOS4yNTkgMjM2LjE5NiAyNTQuODE5IDIzNi43OTcgMjU1Ljc3OEMyMzcuNzY0IDI1Ny4zMTggMjQxLjA3NSAyNTYuMzczIDI0OC42MSAyNTIuNDA4QzI4MC41NjEgMjM1LjU5MyAzMTIuMTYgMjA5LjY5NSAzMzQuNjQ1IDE4MS44OTVDMzUxLjEyNCAxNjEuNTIxIDM1OS4yMTYgMTQ1Ljk0MyAzNjMuMTQgMTI3LjA0QzM2NC45NzkgMTE4LjE3OSAzNjQuNDEyIDEwOS45ODggMzYxLjQ2MiAxMDIuODRDMzU4LjIzNyA5NS4wMjAyIDM1OC4wNzIgOTUuMDc4MSAzNjYuNjMyIDEwMS4wMDZaTTQ0My4yODEgMTI4Ljk2OEM0NjEuNzI0IDEzOC4yNDkgNDYwLjcwNSAxNjQuNTgxIDQ0MS41ODYgMTcyLjc3MUM0MzUuODI1IDE3NS4yMzkgNDI2LjA2NCAxNzUuODIgNDE5LjkyMSAxNzQuMDYxQzQwNC40MzggMTY5LjYyOCAzOTkuMTI0IDE1MS42MzggNDA5LjA4NiAxMzcuMzc4QzQxNi4xNjIgMTI3LjI0OCA0MzIuMDgzIDEyMy4zMzIgNDQzLjI4MSAxMjguOTY4Wk03NTcuODUxIDE3Ni4yQzc2Ni42NjYgMTY5LjMyMiA3NzcuMzMgMTYzLjkxMSA3ODguODkzIDE2Ni4wMTdDNzk0LjE5NyAxNjYuOTgyIDc5Ny4xNTggMTY4LjU4MiA3OTcuOSAxNzAuODgzQzc5OC4xNzcgMTcxLjc0MiA3OTcuMDkxIDE3Ni4zMjcgNzk1LjQ4NiAxODEuMDczQzc5MC4zODQgMTk2LjE2OSA3ODYuMzU2IDIyMC40MjUgNzgzLjIzNSAyNTQuODUyQzc3OC44NDcgMzAzLjI1OCA3NzYuNzYzIDMxNy43NjUgNzcwLjgwNiAzNDYuNTg5Qzc2OC4yMTggMzU5LjEwOSA3NjguMjM0IDM1OS4xNiA3NzQuNjY0IDM1OS4xODJDODExLjEzOSAzNTkuMzA5IDg2MC4xNTcgMzY2LjUyNCA5MDcuMzE2IDM2Mi44NjFDOTMxLjMyOCAzNjAuOTk3IDk1NS41NzkgMzU2LjkxNSA5NzYuNTg2IDM0NC42NjFDOTc5LjEzNCAzNDMuMTc0IDk4Mi44NjMgMzQwLjUyNiA5ODUuMjkzIDMzOC44MjRDOTg2LjgzMiAzMzcuNzQ4IDk4OC42MzYgMzM2LjMxNCA5ODYuNzIyIDMzOC44MjRDOTg2LjQxIDMzOS4yMzQgOTg2LjAzNCAzMzkuNzAzIDk4NS42MDYgMzQwLjIxMUM5NzYuNTgyIDM1MC45MjIgOTYzLjM3OSAzNTcuNzY2IDk1MC41ODUgMzYyLjg2MUM4OTUuOTA1IDM4NC42MzkgODE0LjU4NCAzNzQuMjI0IDc2NC4yNTUgMzc2LjA3M0M3NTIuOTQgNDA4LjQ3MSA3MzcuNjg3IDQzOC40NDQgNzEyLjkwMyA0NjIuODFDNjk3LjA2NyA0NzguMzc3IDY3NC4yMSA0OTIuOTE2IDY1Ni4zOCA0OTguNzYxQzYxNi43NTkgNTExLjc1MiA1NzYuMSA1MDUuMDQ1IDU1Ny43NDEgNDgyLjQ5MUM1NDQuMjExIDQ2NS44NyA1NDMuMDI4IDQ0Mi40ODggNTU0LjA4MyA0MjQuMzFDNTY4Ljc4NyA0MDAuMTMyIDU5OS4yNjUgMzgwLjYgNjQwLjUwOSAzNjguOTIzQzY2Ny40NTcgMzYxLjI5NCA2ODcuNTggMzU4LjA0NiA3MTIuOTc4IDM1Ny4yMjZMNzI5Ljk3MSAzNTYuNjc3TDczMi41NCAzNDcuODg1QzczOC4yMTQgMzI4LjQ3IDc0My45NzEgMzAyLjE0MyA3NDMuMTIgMjk5LjUwNEM3NDIuODM0IDI5OC42MTUgNzQxLjgyNCAyOTguMDEgNzQwLjYyOSAyOTguMDFDNzM5LjA2NSAyOTguMDEgNzM3Ljc2NyAyOTkuMzA5IDczNC43NjcgMzAzLjg3NkM3MjMuMDI0IDMyMS43NTYgNzA1LjU3NiAzMzEuOTY5IDY4Ni42ODIgMzMyLjAyM0M2NzMuMjg5IDMzMi4wNjEgNjU4LjA3OSAzMjQuMzc4IDY1MS4xMjQgMzE0LjA2Mkw2NDguMTAyIDMwOS41NzhMNjQ1Ljg0NCAzMTMuNjQ2QzYzNC43NTIgMzMzLjYyMiA2MTUuNzM1IDM0My43NiA1OTEuNDk1IDM0Mi42MTlDNTcyLjk4NyAzNDEuNzQ4IDU2NC43NzEgMzM0LjcyMiA1NjIuMzUzIDMxNy42OTNDNTYwLjg5MiAzMDcuNDAzIDU2Mi4zMDkgMjk1LjY2MiA1NjguMzM2IDI2OC4xMzFDNTcwLjUwNiAyNTguMjE5IDU4Mi4yNTEgMjI2LjY5MiA1NzIuMzA1IDIxNi45QzU2NS41NzcgMjEwLjI3OCA1NDkuMjkgMjE4LjQ0MyA1MzkgMjMzLjU5N0M1MzAuMjAzIDI0Ni41NTEgNTE3LjcyMiAyODYuOTc3IDUxNS4yNzggMzEwLjQzMUM1MTMuNjY2IDMyNS45MDkgNTE0LjM3NyAzMzcuMjI0IDUxNy4zMzEgMzQzLjA1NUM1MTguMDE3IDM0NC40MSA1MTguMzg4IDM0NS44MjIgNTE4LjE1NSAzNDYuMTk0QzUxNy40ODcgMzQ3LjI1NyA1MDguODExIDM1MC4yNzggNTAwLjE3IDM1Mi40NTVDNDg1LjQwMSAzNTYuMTc3IDQ3Ni4zMzQgMzU0LjcyMSA0NzEuNjUgMzQ3Ljg3NkM0NjcuMDkyIDM0MS4yMTIgNDY3LjA0OCAzMzIuMDI1IDQ2NS45MTUgMzI0LjIyTDQ2MC42NjcgMzMwLjU0NkM0NDkuNDYxIDM0NC4wNTQgNDM1Ljg5IDM1My44MDYgNDIyLjk2NCAzNTcuNjQxQzQxMy41MDUgMzYwLjQ0OCAzOTcuNTA2IDM2MS4xMDYgMzkxLjM5MSAzNTguOTRDMzg1LjI4OSAzNTYuNzc4IDM4MS43MjcgMzUzLjUyNCAzNzguNTg3IDM0Ny4yNDFDMzc2LjAzOCAzNDIuMTQxIDM3NS44MTkgMzQxLjAzNiAzNzUuNSAzMzEuNTg1QzM3NC44ODcgMzEzLjQyOCAzNzguMzU2IDI5Mi41NDggMzg1LjkwNCAyNjguOTYxQzM5OC42ODEgMjI5LjAzOSA0MDAuOTc5IDIxOC4zNTQgMzk4LjY4IDIwOS41N0MzOTcuOTcgMjA2Ljg1OSAzOTcuMTU2IDIwNC4wNTIgMzk2Ljg3MSAyMDMuMzMyQzM5NS42NDggMjAwLjI0NiA0MjQuMDYgMTk1Ljk1NSA0MzQuMTk5IDE5Ny42OTRDNDM4LjQzNSAxOTguNDIxIDQ0MC4zMyAxOTkuMjUgNDQyLjgyNCAyMDEuNDdDNDQ3LjAzMSAyMDUuMjE0IDQ0OC4wMTkgMjA5LjU1MiA0NDYuODU0IDIxOS4xNjRDNDQzLjA3MSAyNTAuMzk0IDQyNi43NjkgMjc5Ljc5NSA0MjYuNzU5IDMxMS41MjlDNDI2Ljc1NyAzMTguNzI1IDQyNy4wNzQgMzIxLjA5OCA0MjguMzc0IDMyMy42MDhDNDM1LjQ1MSAzMzcuMjcyIDQ1MS40NzEgMzIwLjY5NSA0NTYuMjQ0IDMxMy43NzlDNDc0LjA5OCAyODcuOTA5IDQ5NC44MzkgMjMyLjMwMyA0ODEuMjAxIDIwMC42NDVDNDc5LjgxNCAxOTcuNDI0IDQ3OS4wODkgMTk0LjcwMyA0NzkuNTE2IDE5NC4zMTdDNDgxLjA5NiAxOTIuODkgNDkwLjM0MSAxOTAuMDU4IDQ5Ny4zNjcgMTg4Ljg0OUM1MTAuNTY2IDE4Ni41OCA1MTkuOTggMTg4Ljg0NCA1MjQuMzQ5IDE5NS4zMzlDNTI5LjY0IDIwMy4yMDMgNTI3LjE3MSAyMTcuMTcgNTI3LjQ1NCAyMjYuNDcyTDUzMi44NTUgMjE5LjQyNkM1NTMuMzI3IDE5Mi43MjEgNTczLjE5MiAxODAuOTM1IDU5NS44NzcgMTgyLjAzNUM2MzkuMDUgMTg0LjEzIDYxOS43NzggMjQ2Ljg3NiA2MTQuMTQ1IDI3MS44MzZDNjA5LjMzNSAyOTMuMTUzIDYwOS44ODcgMzA0LjQ1MyA2MTYuMDEyIDMxMC4wNDVDNjIxLjYzOCAzMTUuMTc5IDYzMi41MzcgMzEwLjk2MyA2MzkuNTQ0IDMwMC45NDNMNjQyLjY1MiAyOTYuNDk5TDY0MC43NTUgMjg4Ljc0N0M2MzEuMDYzIDI0OS4xMzIgNjU0LjA0NCAyMDAuODIzIDY4Ni4zNTUgMTc4LjI3N0M3MDguNzk0IDE2Mi42MTkgNzM1LjI1OSAxNjAuODU1IDc1Ny44NTEgMTc2LjJaTTcyNS4zNTUgMTg4LjM4QzY5OS44MTUgMjAwLjI4IDY2OS4wMjcgMjc1LjU5OSA2OTYuNjA0IDI5NS43NjlDNzA4Ljc2NCAzMDQuNjYgNzIzLjk3NCAyOTcuNzY5IDczMy44NzkgMjc4Ljg4MkM3NDMuMjM2IDI2MS4wMzggNzQ4LjA3MyAyNDAuOTcxIDc0OS4xNzEgMjE1LjQyOUM3NDkuNzIxIDIwMi42NjggNzQ4LjMzMSAxOTIuOTc4IDc0NS41MTMgMTg5LjkxQzc0MS4xOTcgMTg1LjIxNCA3MzMuNDE3IDE4NC42MjQgNzI1LjM1NSAxODguMzhaTTcwOC4yMDMgMzc1LjIzNkM2ODcuMzQ0IDM3Ny43NDggNjc3LjgxMSAzNzkuNjUgNjYyLjY5MSAzODQuMzE2QzYzNC41OTggMzkyLjk4NSA1OTguMDc4IDQxNC4xNTIgNjAxLjU0NiA0NDguNzYzQzYwMy43ODYgNDcxLjEwOSA2MjAuNDM2IDQ4NC40NyA2NDAuNzkxIDQ4MC4yNTNDNjY3LjAxMSA0NzQuODIxIDY5My4yNzYgNDQ4LjA1MSA3MTEuNzAyIDQwNy45NzhDNzE1Ljc3NiAzOTkuMTE3IDcyMi44OTIgMzc3LjMyNiA3MjIuMjUgMzc1LjY3OEM3MjEuNjggMzc0LjIxNSA3MTcuNzE0IDM3NC4wODkgNzA4LjIwMyAzNzUuMjM2WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTkzMS45NTcgMjA2LjA5NUM5NDUuNDYzIDE5NC4zNyA5NDEuODYyIDE3NC44NjcgOTI0LjU2OSAxNjYuMDg1Qzg5NS40MTYgMTUxLjI3OCA4NTAuOTA5IDE1Ny4zNSA4MjcuNDI1IDE3OC45OTNDODExLjcwOCAxOTMuNDc2IDgwNy45NTEgMjA4LjQ1MSA4MTUuODg0IDIyNUM4MjQuMzIzIDI0Mi42MDkgODQ0Ljk5OCAyNTMuNDc4IDg2MC44NDYgMjYzLjQxMUM4ODQuNjg0IDI3OC4zNTIgODg4LjkxMyAyODMuMjE3IDg4OC41NTQgMjk1LjI4M0M4ODguMzUxIDMwMi4xMSA4ODUuNjk2IDMwOC45NyA4ODAuMDkxIDMxMy40MThDODY5LjU1NCAzMjEuNzgyIDg1MC44MjMgMzIxLjk5NiA4NDIuODI3IDMxMy44NDVDODM2LjY3NCAzMDcuNTczIDgzNS44NDEgMjk0LjQ3MSA4NDAuODI5IDI4Mi40MzZDODQyLjEyNiAyNzkuMzA1IDg0My4xOTkgMjc2LjM2MiA4NDMuMjEzIDI3NS44OTRDODQzLjI5OCAyNzMuMDUgODI3LjAxNiAyNzEuNTUgODE4LjczNyAyNzMuNjM5QzgwNC42NjggMjc3LjE4OSA3OTMuNjEyIDI5MS4wNjQgNzk0LjU3NSAzMDUuMzgzQzc5Ni45NjUgMzQwLjkwNSA4NTAuMzk2IDM0Mi43MTIgODc2Ljc4NiAzMzYuODM0Qzg5NC45ODQgMzMyLjc4MSA5MTMuOTY4IDMyNS4zODUgOTI1LjkgMzEwLjY5OEM5MzUuMTUyIDI5OS4zMDkgOTM3LjA3MSAyODEuOTc0IDkzMC42MzYgMjY3LjkxMkM5MjUuNzAzIDI1Ny4xMzIgOTE2LjMyOCAyNDkuMDk1IDg4Ny45NyAyMzEuMzM2Qzg2Mi4zMDUgMjE1LjI2NCA4NTYuMTMzIDIwOC4wMTggODU3LjY1IDE5NS43NDNDODU5LjM1IDE4MS45ODcgODc0LjM1NiAxNzYuMzA4IDg4Ni44NjcgMTc2LjY4QzkwMi4zNTMgMTc3LjE0MSA5MDkuOTI4IDE4My42MzQgOTA5LjU5OCAxOTYuMTYyQzkwOS4zODggMjA0LjEyNSA5MDUuNjY0IDIxMC4xNDUgOTAwLjUyNCAyMTUuOTNDOTExLjYxNSAyMTYuMjYgOTIzLjQ3IDIxMy40NjIgOTMxLjk1NyAyMDYuMDk1WiIgZmlsbD0id2hpdGUiLz4KPHBhdGggZD0iTTk5My4xNzEgMjUxLjE3MkM5OTUuMTU2IDI1MS4yNzMgMTAwMS43OSAyNTQuMjUzIDEwMDguOTUgMjU4LjE3MUMxMDMwLjY0IDI3MC4wMzggMTA0Mi4yNCAyNzkuNzAxIDEwNTUuOCAyOTMuMTgzQzEwOTAuMDYgMzI3LjI0NyAxMTAzLjk5IDM4MS40NjEgMTA3OS45NiA0MjUuNDYxQzEwNjAuMTggNDYxLjY4NCAxMDE0LjQzIDQ4OC4xMjEgOTUwLjc4NyA1MDAuMTAzQzg4My43NjcgNTEyLjcxOSA4MTAuODU1IDUxNi44ODEgNzQyLjcxNSA1MTAuMDkxQzcyMi41NTggNTA4LjA4MiA3MTUuMjQyIDUwNC45OTQgNzE0LjA2IDUwNC4zNzdDNzEzLjgzMyA1MDQuMjU5IDcxMy45MjIgNTA0LjE3MSA3MTQuMDYgNTA0LjAzNkM3NDUuNzM4IDQ3My4xOTMgNzY4LjQxOSA0NDEuMzA5IDc4My4zNDEgMzk5LjYzNUw4MDIuODExIDQwMC4zMDdDODY3LjQzNyA0MDIuNTM1IDk2Mi4xNjcgNDA4LjYzNSAxMDEzLjIgMzU5LjA2NkMxMDQ5Ljc2IDMyMy41NjUgMTAyMy4zMiAyODEuMSA5OTMuNTY1IDI1My43MDNDOTkxLjgxOSAyNTIuMDk2IDk5MS42NTcgMjUxLjA5NSA5OTMuMTcxIDI1MS4xNzJaTTgzMy4wMTkgNDI0LjE2OUM4MzAuNjA5IDQyNC4wODEgODI4LjEzMSA0MjQuMTM5IDgyNS41ODkgNDI0LjMzOUM4MTguNyA0MjQuODgxIDgxMi43NTQgNDI2LjQ1NiA4MDcuNzUzIDQyOS4wNjhDODAyLjc4MiA0MzEuNjc3IDc5OC44MTYgNDM1LjMzMiA3OTUuODU4IDQ0MC4wMzJDNzkyLjg5NyA0NDQuNzAyIDc5MC45NzcgNDUwLjQ0OCA3OTAuMDk1IDQ1Ny4yNjVDNzg5LjQ0OSA0NjIuMzY5IDc4OS42NDMgNDY3LjE5MSA3OTAuNjc3IDQ3MS43MzFDNzkxLjc0MyA0NzYuMjY5IDc5My42ODYgNDgwLjIzIDc5Ni41MDkgNDgzLjYxNEM3OTkuMzYxIDQ4Ni45NjQgODAzLjEwNyA0ODkuNTA1IDgwNy43NDIgNDkxLjIzNkM4MTIuNDA3IDQ5Mi45NjQgODE3Ljk4NyA0OTMuNTczIDgyNC40NzggNDkzLjA2M0M4MjYuMzc2IDQ5Mi45MTMgODI4LjI4MyA0OTIuNjcgODMwLjE5NyA0OTIuMzM0QzgzMi4xNDUgNDkyLjAyNyA4MzQuMDI2IDQ5MS42NDcgODM1LjgzOSA0OTEuMTk3QzgzNy42NTIgNDkwLjc0NiA4MzkuMzI0IDQ5MC4yNjEgODQwLjg1NCA0ODkuNzRDODQyLjAwMSA0ODkuMzUgODQzLjAyOCA0ODguOTYgODQzLjkzMyA0ODguNTcyTDg0NC43OTkgNDg4LjE4M0M4NDUuMjQxIDQ4NC43OSA4NDUuNjM2IDQ4MS43NTMgODQ1Ljk4IDQ3OS4wNzZDODQ2LjMyNCA0NzYuNCA4NDYuNjY3IDQ3My43MDcgODQ3LjAwOCA0NzFDODQ3LjQzNiA0NjcuODI0IDg0Ny44IDQ2NS4wMjIgODQ4LjEwMiA0NjIuNTk1Qzg0OC40MzMgNDYwLjEzNSA4NDguNzQ4IDQ1Ny42NiA4NDkuMDQ2IDQ1NS4xNzJMODMxLjM1OSA0NTYuNTYxQzgzMS4wMzEgNDU5LjA1MSA4MzAuNzAyIDQ2MS41MjcgODMwLjM3MiA0NjMuOTg3QzgzMC4wNyA0NjYuNDEzIDgyOS43MTkgNDY5LjIxNSA4MjkuMzIyIDQ3Mi4zODlDODI5LjA4NiA0NzQuMTA0IDgyOC44NTEgNDc1LjgyNiA4MjguNjE2IDQ3Ny41NTNDODI3LjQxOCA0NzcuNzIxIDgyNi4xNTEgNDc3Ljg2MiA4MjQuODE1IDQ3Ny45NjdDODIxLjg0NSA0NzguMjAxIDgxOS4yODYgNDc3LjgxNiA4MTcuMTQzIDQ3Ni44MTRDODE1LjAzMSA0NzUuODA5IDgxMy4zMzEgNDc0LjM1NiA4MTIuMDQyIDQ3Mi40NTVDODEwLjc1MiA0NzAuNTU0IDgwOS44NzEgNDY4LjM3NCA4MDkuNCA0NjUuOTE1QzgwOC45MjcgNDYzLjQyNiA4MDguODggNDYwLjg0MSA4MDkuMjU1IDQ1OC4xNjFDODA5LjY1MiA0NTQuOTg3IDgxMC40MjYgNDUyLjMwNiA4MTEuNTc5IDQ1MC4xMkM4MTIuNzI5IDQ0Ny45MDQgODE0LjEyOSA0NDYuMDk5IDgxNS43NzYgNDQ0LjcwNkM4MTcuNDIzIDQ0My4zMTQgODE5LjIzNSA0NDIuMjYyIDgyMS4yMTMgNDQxLjU1MkM4MjMuMTkgNDQwLjg0MiA4MjUuMjIyIDQ0MC40MDUgODI3LjMwNCA0NDAuMjQxQzgyOC44MzUgNDQwLjEyMSA4MzAuNjU3IDQ0MC4xNjIgODMyLjc2OCA0NDAuMzY1QzgzNC45MDcgNDQwLjUzNiA4MzcuMjU1IDQ0MC45OTkgODM5LjgwOSA0NDEuNzUzQzg0Mi4zNjIgNDQyLjQ3NyA4NDUuMTAyIDQ0My42MTkgODQ4LjAyOCA0NDUuMTc2TDg1MS43MzggNDI3LjY5Qzg1MC4xNDcgNDI3LjA0NCA4NDguMzU5IDQyNi40NzYgODQ2LjM4IDQyNS45ODVDODQ0LjQgNDI1LjQ5MyA4NDIuMjg4IDQyNS4wODggODQwLjA0NSA0MjQuNzcyQzgzNy44MDIgNDI0LjQ1NSA4MzUuNDYgNDI0LjI1NSA4MzMuMDE5IDQyNC4xNjlaTTg4Ny40NDEgNDM4Ljg5NUM4ODQuMjc2IDQzNy44MzMgODgwLjQyOSA0MzcuNjMgODc1LjkgNDM4LjI4NkM4NzQuMjg5IDQzOC41MiA4NzIuNjQ0IDQzOC44NTEgODcwLjk2OCA0MzkuMjgxQzg2OS4zMjMgNDM5LjcwNSA4NjcuNzE3IDQ0MC4xODYgODY2LjE1IDQ0MC43MjRDODY0LjU3OCA0NDEuMjMxIDg2My4wODkgNDQxLjc3MyA4NjEuNjgyIDQ0Mi4zNDlDODYwLjI3MiA0NDIuODk1IDg1OS4wMTUgNDQzLjQzNCA4NTcuOTEzIDQ0My45NjZMODU3LjM3IDQ1OC44NUM4NTguNzQ1IDQ1OC4wNjEgODYwLjA5OSA0NTcuMzM4IDg2MS40MzEgNDU2LjY3OUM4NjIuNzY0IDQ1Ni4wMiA4NjQuMDc3IDQ1NS40NDEgODY1LjM3MSA0NTQuOTQ0Qzg2Ni42NiA0NTQuNDE1IDg2Ny45MTcgNDUzLjk4NSA4NjkuMTQxIDQ1My42NTNDODcwLjM5MSA0NTMuMjg1IDg3MS41OTUgNDUzLjAxNyA4NzIuNzUgNDUyLjg1Qzg3NC42OTUgNDUyLjU2OCA4NzYuMjk0IDQ1Mi41NyA4NzcuNTQ2IDQ1Mi44NTRDODc4LjgyNyA0NTMuMTM0IDg3OS43NTIgNDUzLjYyIDg4MC4zMTggNDU0LjMxNEM4ODAuOTE1IDQ1NS4wMDMgODgxLjE3MiA0NTUuODIgODgxLjA5MSA0NTYuNzYzTDg2OC4wMTQgNDYwLjY1OUM4NjYuMTY5IDQ2MS4yMDYgODY0LjQxOCA0NjEuODY0IDg2Mi43NiA0NjIuNjMyQzg2MS4xMzMgNDYzLjM5NiA4NTkuNjczIDQ2NC4zNTIgODU4LjM4IDQ2NS41MDFDODU3LjA4NCA0NjYuNjIgODU2LjAzNyA0NjcuOTY3IDg1NS4yNDEgNDY5LjU0MUM4NTQuNDQ1IDQ3MS4xMTUgODUzLjk3MyA0NzMgODUzLjgyNiA0NzUuMTk0Qzg1My42MTkgNDc4LjA0OCA4NTQuMDMyIDQ4MC41OCA4NTUuMDY2IDQ4Mi43ODlDODU2LjEyNiA0ODQuOTYzIDg1Ny42OTkgNDg2LjYxMyA4NTkuNzg3IDQ4Ny43MzlDODYxLjg3IDQ4OC44MzMgODY0LjMxIDQ4OS4xNzkgODY3LjEwNyA0ODguNzc0Qzg2OC45MDEgNDg4LjUxNCA4NzAuNTE2IDQ4Ny45ODUgODcxLjk1MiA0ODcuMTg3Qzg3My4zOTIgNDg2LjQxOSA4NzQuNjcgNDg1LjM4IDg3NS43ODQgNDg0LjA3MUM4NzYuOTI4IDQ4Mi43NTYgODc3LjkxMSA0ODEuMTg2IDg3OC43MzMgNDc5LjM2TDg3OS44NzMgNDc5LjE5NUw4ODAuNTI0IDQ4NS42MThMODk0LjcwNyA0ODMuNTYzQzg5NC45MyA0ODAuMzk1IDg5NS4xMjIgNDc3LjQzNCA4OTUuMjgyIDQ3NC42OEM4OTUuNDcyIDQ3MS45MjEgODk1LjY1IDQ2OS4zMDMgODk1LjgxOSA0NjYuODI2TDg5NS45ODMgNDYzLjc3N0M4OTYuMTE5IDQ2Mi4xNDMgODk2LjIyNiA0NjAuNTI5IDg5Ni4zMDUgNDU4LjkzNUM4OTYuNDE1IDQ1Ny4zMzYgODk2LjUzNSA0NTUuNzA0IDg5Ni42NjcgNDU0LjA0Qzg5Ni45MDYgNDUwLjEyNiA4OTYuMjIgNDQ2Ljg4OCA4OTQuNjA3IDQ0NC4zMjhDODkzLjAyMSA0NDEuNzM0IDg5MC42MzIgNDM5LjkyMiA4ODcuNDQxIDQzOC44OTVaTTk3Mi43ODUgNDI1LjAxNEM5NzAuMjczIDQyMi4yIDk2Ni42OTcgNDIxLjI2IDk2Mi4wNjEgNDIyLjE5OEM5NjAuMTM1IDQyMi41ODcgOTU4LjMwNCA0MjMuMzAyIDk1Ni41NzIgNDI0LjM0MkM5NTQuODYzIDQyNS4zNDYgOTUzLjMyIDQyNi42MyA5NTEuOTQ0IDQyOC4xOTRDOTUwLjU5MiA0MjkuNzIxIDk0OS41IDQzMS40NDcgOTQ4LjY2NyA0MzMuMzdMOTQ3LjUyOSA0MzMuNTk4Qzk0Ni42MDMgNDMxLjM0OCA5NDUuMjM3IDQyOS42OTggOTQzLjQzMSA0MjguNjQ3Qzk0MS4yMTggNDI3LjMwOSA5MzguNDU2IDQyNi45NzMgOTM1LjE0NSA0MjcuNjQzQzkzMy4yMTggNDI4LjAzMyA5MzEuNDAxIDQyOC43NDQgOTI5LjY5OSA0MjkuNzc4QzkyNy45OSA0MzAuNzgxIDkyNi40NjEgNDMyLjA0OCA5MjUuMTA5IDQzMy41NzRDOTIzLjc1MSA0MzUuMDcxIDkyMi42NTUgNDM2Ljc4MiA5MjEuODIyIDQzOC43MDVMOTIwLjUxIDQzOC45NzFMOTE5LjY4MSA0MzEuMzgyTDkwNS43NDYgNDM1QzkwNS43MTggNDM4Ljg5MiA5MDUuNjg4IDQ0Mi42OSA5MDUuNjU0IDQ0Ni4zOTVDOTA1LjYxNCA0NTAuMDY5IDkwNS41OSA0NTMuNjc4IDkwNS41ODYgNDU3LjIyTDkwNS41NSA0NjEuOTI4QzkwNS41MDUgNDY1Ljg4NiA5MDUuNDY3IDQ2OS40MiA5MDUuNDM3IDQ3Mi41MjlDOTA1LjQwMiA0NzUuNjA3IDkwNS4zNzcgNDc4LjgxIDkwNS4zNiA0ODIuMTM1TDkyMi4yMDcgNDc4LjcyOUM5MjIuMjI0IDQ3NS40MDQgOTIyLjIzOSA0NzIuMjM0IDkyMi4yNTYgNDY5LjIyMkM5MjIuMjk4IDQ2Ni4xNzMgOTIyLjMzMyA0NjIuOTM3IDkyMi4zNjIgNDU5LjUxNUw5MjIuNDQxIDQ1MC4zNzhDOTIyLjk2OSA0NDkuNDI1IDkyMy41MTkgNDQ4LjU3NyA5MjQuMDg5IDQ0Ny44MzVDOTI0LjY1NCA0NDcuMDYzIDkyNS4yODIgNDQ2LjQzNiA5MjUuOTY3IDQ0NS45NTJDOTI2LjY0NyA0NDUuNDM5IDkyNy40MDggNDQ1LjA5NiA5MjguMjUxIDQ0NC45MjZDOTI5LjgxNSA0NDQuNjEgOTMwLjkxOSA0NDUuMTA4IDkzMS41NiA0NDYuNDE5QzkzMi4yMjUgNDQ3LjY5NSA5MzIuNTQ5IDQ0OS40NDkgOTMyLjUzIDQ1MS42NzhMOTMyLjQ4IDQ1Ny40NjlDOTMyLjQ4MSA0NjAuODg1IDkzMi40NzUgNDY0LjExNSA5MzIuNDY0IDQ2Ny4xNTdDOTMyLjQ0NiA0NzAuMTY5IDkzMi40MTUgNDczLjM0MSA5MzIuMzY4IDQ3Ni42NzJMOTQ5LjI1OCA0NzMuMjU2Qzk0OS4yODEgNDY5Ljk2MSA5NDkuMzA3IDQ2Ni43NTggOTQ5LjMzNyA0NjMuNjVDOTQ5LjM2NiA0NjAuNTQxIDk0OS4zODggNDU3LjAxIDk0OS40MDQgNDUzLjA1OUM5NDkuNDM2IDQ1MS4yMDQgOTQ5LjQ1OSA0NDkuMzgyIDk0OS40NzMgNDQ3LjU5M0M5NDkuNDc4IDQ0Ni41MjcgOTQ5LjQ4NCA0NDUuNTQgOTQ5LjQ4OSA0NDQuNjM1Qzk0OS45NjMgNDQzLjgwNyA5NTAuNDU0IDQ0My4wNjEgOTUwLjk2MyA0NDIuNDAxQzk1MS41NjMgNDQxLjY1MyA5NTIuMjA0IDQ0MS4wMjEgOTUyLjg4MyA0NDAuNTA4Qzk1My41NjMgNDM5Ljk5NSA5NTQuMzI1IDQzOS42NTQgOTU1LjE2OCA0MzkuNDg0Qzk1Ni43MzMgNDM5LjE2NyA5NTcuODM4IDQzOS42NjQgOTU4LjQ3OSA0NDAuOTc2Qzk1OS4xNDQgNDQyLjI1MSA5NTkuNDY2IDQ0NC4wMDUgOTU5LjQ0NyA0NDYuMjM0TDk1OS4zOTYgNDUyLjAyN0M5NTkuNDEgNDU1LjUwMiA5NTkuNDA4IDQ1OC43NDcgOTU5LjM5IDQ2MS43NTlDOTU5LjM2NyA0NjQuNzQxIDk1OS4zNDggNDY3Ljg5NSA5NTkuMzMxIDQ3MS4yMkw5NzYuMTc0IDQ2Ny44MTFDOTc2LjE5NyA0NjQuNTE2IDk3Ni4yMjMgNDYxLjMxNSA5NzYuMjUzIDQ1OC4yMDdDOTc2LjI4MiA0NTUuMDk5IDk3Ni4zMiA0NTEuNTY1IDk3Ni4zNjYgNDQ3LjYwN0M5NzYuMzY4IDQ0NS43NTcgOTc2LjM3NiA0NDMuOTM3IDk3Ni4zOSA0NDIuMTQ4Qzk3Ni40MjggNDQwLjMyMyA5NzYuNDUxIDQzOC43MzYgOTc2LjQ2MSA0MzcuMzg3Qzk3Ni41MjEgNDMxLjk1MyA5NzUuMjk3IDQyNy44MjggOTcyLjc4NSA0MjUuMDE0Wk04NzkuODczIDQ2OS41NTdDODc5LjQxOCA0NzAuNDkyIDg3OC45MDIgNDcxLjMxMiA4NzguMzIxIDQ3Mi4wMTdDODc3Ljc0IDQ3Mi43MjIgODc3LjA3OCA0NzMuMjk4IDg3Ni4zMzcgNDczLjc0N0M4NzUuNjIxIDQ3NC4xNjEgODc0Ljg1MiA0NzQuNDI4IDg3NC4wMzEgNDc0LjU0N0M4NzIuOTM3IDQ3NC43MDYgODcxLjk1NyA0NzQuNDc1IDg3MS4wOTEgNDczLjg1NkM4NzAuMjU2IDQ3My4yMzIgODY5Ljg2MiA0NzIuMjMzIDg2OS45MTIgNDcwLjg2MUM4NjkuOTM2IDQ2OS45NTcgODcwLjE2OSA0NjkuMjA5IDg3MC42MTEgNDY4LjYxN0M4NzEuMDQ4IDQ2Ny45OTUgODcxLjYxIDQ2Ny40NzkgODcyLjI5NiA0NjcuMDdDODczLjAxMSA0NjYuNjU1IDg3My43OCA0NjYuMjgxIDg3NC42IDQ2NS45NDVDODc1LjgwNyA0NjUuNDkgODc2Ljc3MyA0NjUuMDg2IDg3Ny40OTggNDY0LjczM0M4NzguMjIyIDQ2NC4zNzkgODc4Ljc5NiA0NjQuMDQ4IDg3OS4yMTYgNDYzLjczOUM4NzkuNjYzIDQ2My4zOTUgODgwLjA0NSA0NjMuMDI5IDg4MC4zNjEgNDYyLjY0Mkw4NzkuODczIDQ2OS41NTdaTTEwMDkuODggNDA4LjcwMUMxMDA2LjI4IDQwOC40MDQgMTAwMi4xNCA0MDkuMjY1IDk5Ny40NjUgNDExLjI4NEM5OTMuMzAxIDQxMy4wODIgOTg5Ljk4IDQxNS41MjQgOTg3LjUwMyA0MTguNjFDOTg1LjA0MyA0MjEuNjU1IDk4My40IDQyNS4xNTcgOTgyLjU3OCA0MjkuMTE1Qzk4MS43NTUgNDMzLjA3NCA5ODEuNzUxIDQzNy4yNzcgOTgyLjU2MiA0NDEuNzIxQzk4My41NTggNDQ3LjIwOCA5ODUuNTMxIDQ1MS40NjMgOTg4LjQ4MiA0NTQuNDg3Qzk5MS40MjMgNDU3LjQ4MiA5OTUuMDggNDU5LjE3NyA5OTkuNDU0IDQ1OS41NzFDMTAwMy44MyA0NTkuOTY0IDEwMDguNjcgNDU5LjAxMyAxMDEzLjk3IDQ1Ni43MjNDMTAxNi4wOCA0NTUuODEyIDEwMTcuOTcgNDU0Ljg0NyAxMDE5LjY0IDQ1My44M0MxMDIxLjMzIDQ1Mi44MDEgMTAyMi43OCA0NTEuODAxIDEwMjMuOTYgNDUwLjgyN0MxMDI1LjE0IDQ0OS44NTQgMTAyNi4wNCA0NDguOTY5IDEwMjYuNjYgNDQ4LjE3M0wxMDIzLjUyIDQzNC4yMDRDMTAyMi41NSA0MzUuMzgyIDEwMjEuNDEgNDM2LjUwMyAxMDIwLjEgNDM3LjU2NkMxMDE4LjgxIDQzOC42MTYgMTAxNy41IDQzOS41NjIgMTAxNi4xNiA0NDAuNDA0QzEwMTQuODIgNDQxLjIxNyAxMDEzLjU5IDQ0MS44NjMgMTAxMi40NyA0NDIuMzQzQzEwMTAuMDUgNDQzLjM4OSAxMDA3Ljg0IDQ0My45NjcgMTAwNS44NCA0NDQuMDdDMTAwMy44NCA0NDQuMTczIDEwMDIuMTcgNDQzLjY3MSAxMDAwLjgyIDQ0Mi41NjdDMTAwMC4wMiA0NDEuOTA5IDk5OS4zNzYgNDQwLjk5NCA5OTguODgxIDQzOS44MjlMMTAyMy40NyA0MjkuMjE0QzEwMjMuNDcgNDI4LjI5IDEwMjMuNDIgNDI3LjM2OSAxMDIzLjMyIDQyNi40NTNDMTAyMy4yMiA0MjUuNTM4IDEwMjMuMSA0MjQuNTE3IDEwMjIuOTUgNDIzLjM5MkMxMDIyLjI4IDQxOC44ODcgMTAyMC44MyA0MTUuMzk3IDEwMTguNiA0MTIuOTIyQzEwMTYuMzkgNDEwLjQwNiAxMDEzLjQ4IDQwOC45OTkgMTAwOS44OCA0MDguNzAxWk0xMDAyLjAxIDQyMS42MTlDMTAwMy43MiA0MjAuODgxIDEwMDUuMjMgNDIxLjE3NCAxMDA2LjUzIDQyMi40OTZDMTAwNy42MiA0MjMuNjEyIDEwMDguMzUgNDI1LjA3NSAxMDA4LjczIDQyNi44OEw5OTcuMzIzIDQzMi4xNjhDOTk3LjE5MyA0MzAuNTg4IDk5Ny4yMzMgNDI5LjIgOTk3LjQ0MyA0MjguMDA2Qzk5Ny43NjggNDI2LjMxMiA5OTguMzM5IDQyNC45NDIgOTk5LjE1NyA0MjMuODk1Qzk5OS45NzUgNDIyLjg0NyAxMDAwLjkzIDQyMi4wODcgMTAwMi4wMSA0MjEuNjE5WiIgZmlsbD0iI0Y3RkYxNCIvPgo8cGF0aCBkPSJNNzIyLjEwMSAzNy45MTE5QzcyMi4zOCAzNi44MDY4IDcyNC4yMDggMzYuNjQ2OSA3MjQuNjc0IDM3LjY4NjhDNzI5LjY3MyA0OC44MjIyIDc0Mi40MjkgNzguMzM0OSA3NTkuNDk0IDg0LjY4MTVDNzc3LjY1MSA5MS40MzQgNzk3LjE2NSA2OS41MzM5IDgwNC4wNjggNjIuMTA4OEM4MDQuODMzIDYxLjI4NTkgODA2LjMxNyA2MS45OTc3IDgwNi4xMzQgNjMuMTA2M0M4MDQuNzIgNzEuMTk2NCA3OTEuMjIzIDE0Ni44MTIgNzkxLjIyMyAxNDYuODEyQzc1NC4yMDYgMTMyLjYzNCA3MDkuNTA1IDEzNi41NDUgNjc1LjUxMyAxNTYuOTM1QzY3NS41MTMgMTU2LjkzNSA2NDkuMDg5IDg0LjgxMjQgNjQ2LjI5MyA3Ny4wOTA2QzY0NS45MiA3Ni4wMzA1IDY0Ny4yNTcgNzUuMDcyIDY0OC4xNTQgNzUuNzQ5NkM2NTYuMjQxIDgxLjg2MzEgNjc5LjI2MiAxMDAuMDQyIDY5NS45NyA5MC4yMzkyQzcxMS42NzQgODEuMDI1NiA3MTkuMTEyIDQ5Ljc0NjEgNzIyLjEwMSAzNy45MTE5WiIgZmlsbD0iI0Y3RkYxNCIvPgo8L2c+PC9zdmc+" data-fallback="https://icons.duckduckgo.com/ip3/kings.game.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Kings Game</b><small>kings.game</small></span></a></td>
-            <td>317.1K</td>
-            <td><a href="https://www.similarweb.com/website/kings.game/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Kings Game">View report ↗</a></td>
+            <td class="wt-visits"><strong>317.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−64.6% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 17.34 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 17.34"/><circle cx="63" cy="17.34" r="2"/></svg><div><b>0.2%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.206%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/kings.game/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Kings Game">View report ↗</a></td>
           </tr>
           <tr data-name="icecasino" data-domain="icecasino.com" data-visits="301700">
+            <td class="wt-rank">29</td>
             <td><a class="wt-operator" href="/sportsbooks/icecasino"><span class="wt-logo" aria-hidden="true"><span>I</span><img src="https://www.google.com/s2/favicons?domain=icecasino.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/icecasino.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>IceCasino</b><small>icecasino.com</small></span></a></td>
-            <td>301.7K</td>
-            <td><a href="https://www.similarweb.com/website/icecasino.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for IceCasino">View report ↗</a></td>
+            <td class="wt-visits"><strong>301.7K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−29.21% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 11.67 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 11.67"/><circle cx="63" cy="11.67" r="2"/></svg><div><b>0.2%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.196%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/icecasino.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for IceCasino">View report ↗</a></td>
           </tr>
           <tr data-name="tower.bet" data-domain="tower.bet" data-visits="284800">
+            <td class="wt-rank">30</td>
             <td><a class="wt-operator" href="/sportsbooks/tower-bet"><span class="wt-logo" aria-hidden="true"><span>T</span><img src="https://www.google.com/s2/favicons?domain=tower.bet&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/tower.bet.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Tower.bet</b><small>tower.bet</small></span></a></td>
-            <td>284.8K</td>
-            <td><a href="https://www.similarweb.com/website/tower.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Tower.bet">View report ↗</a></td>
+            <td class="wt-visits"><strong>284.8K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+55.02% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 12.68 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 12.68L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.2%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.185%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/tower.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Tower.bet">View report ↗</a></td>
           </tr>
           <tr data-name="fortunejack" data-domain="fortunejack.com" data-visits="265700">
+            <td class="wt-rank">31</td>
             <td><a class="wt-operator" href="/sportsbooks/fortunejack"><span class="wt-logo" aria-hidden="true"><span>F</span><img src="https://www.google.com/s2/favicons?domain=fortunejack.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/fortunejack.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>FortuneJack</b><small>fortunejack.com</small></span></a></td>
-            <td>265.7K</td>
-            <td><a href="https://www.similarweb.com/website/fortunejack.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for FortuneJack">View report ↗</a></td>
+            <td class="wt-visits"><strong>265.7K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+300% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 19 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 19L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.2%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.172%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/fortunejack.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for FortuneJack">View report ↗</a></td>
           </tr>
           <tr data-name="500casino" data-domain="500.casino" data-visits="251000">
+            <td class="wt-rank">32</td>
             <td><a class="wt-operator" href="/sportsbooks/500casino"><span class="wt-logo" aria-hidden="true"><span>5</span><img src="https://www.google.com/s2/favicons?domain=500.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/500.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>500Casino</b><small>500.casino</small></span></a></td>
-            <td>251K</td>
-            <td><a href="https://www.similarweb.com/website/500.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for 500Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>251K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+0.25% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7.04 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7.04L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.2%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.163%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/500.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for 500Casino">View report ↗</a></td>
           </tr>
           <tr data-name="degen casino" data-domain="degen.com" data-visits="223000">
+            <td class="wt-rank">33</td>
             <td><a class="wt-operator" href="/sportsbooks/degen-casino"><span class="wt-logo" aria-hidden="true"><span>DC</span><img src="https://www.google.com/s2/favicons?domain=degen.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/degen.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Degen Casino</b><small>degen.com</small></span></a></td>
-            <td>223K</td>
-            <td><a href="https://www.similarweb.com/website/degen.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Degen Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>223K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−6% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 7.96 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 7.96"/><circle cx="63" cy="7.96" r="2"/></svg><div><b>0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.145%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/degen.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Degen Casino">View report ↗</a></td>
           </tr>
           <tr data-name="slotoro" data-domain="slotoro.bet" data-visits="202600">
+            <td class="wt-rank">34</td>
             <td><a class="wt-operator" href="/sportsbooks/slotoro"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=slotoro.bet&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/slotoro.bet.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Slotoro</b><small>slotoro.bet</small></span></a></td>
-            <td>202.6K</td>
-            <td><a href="https://www.similarweb.com/website/slotoro.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Slotoro">View report ↗</a></td>
+            <td class="wt-visits"><strong>202.6K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+16.84% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 9.31 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 9.31L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.131%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/slotoro.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Slotoro">View report ↗</a></td>
           </tr>
           <tr data-name="riobet" data-domain="riobet.com" data-visits="195700">
+            <td class="wt-rank">35</td>
             <td><a class="wt-operator" href="/sportsbooks/riobet"><span class="wt-logo" aria-hidden="true"><span>R</span><img src="https://www.google.com/s2/favicons?domain=riobet.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/riobet.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>RioBet</b><small>riobet.com</small></span></a></td>
-            <td>195.7K</td>
-            <td><a href="https://www.similarweb.com/website/riobet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for RioBet">View report ↗</a></td>
+            <td class="wt-visits"><strong>195.7K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+55.68% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 12.72 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 12.72L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.127%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/riobet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for RioBet">View report ↗</a></td>
           </tr>
           <tr data-name="jb.com" data-domain="jb.com" data-visits="194100">
+            <td class="wt-rank">36</td>
             <td><a class="wt-operator" href="/sportsbooks/jb-com"><span class="wt-logo" aria-hidden="true"><span>J</span><img src="https://www.google.com/s2/favicons?domain=jb.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/jb.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>JB.COM</b><small>jb.com</small></span></a></td>
-            <td>194.1K</td>
-            <td><a href="https://www.similarweb.com/website/jb.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for JB.COM">View report ↗</a></td>
+            <td class="wt-visits"><strong>194.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−79.1% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 19.66 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 19.66"/><circle cx="63" cy="19.66" r="2"/></svg><div><b>0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.126%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/jb.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for JB.COM">View report ↗</a></td>
           </tr>
           <tr data-name="bet105.ag" data-domain="bet105.ag" data-visits="184100">
+            <td class="wt-rank">37</td>
             <td><a class="wt-operator" href="/sportsbooks/bet105-ag"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=bet105.ag&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/bet105.ag.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>bet105.ag</b><small>bet105.ag</small></span></a></td>
-            <td>184.1K</td>
-            <td><a href="https://www.similarweb.com/website/bet105.ag/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for bet105.ag">View report ↗</a></td>
+            <td class="wt-visits"><strong>184.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−30.63% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 11.9 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 11.9"/><circle cx="63" cy="11.9" r="2"/></svg><div><b>0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.119%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/bet105.ag/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for bet105.ag">View report ↗</a></td>
           </tr>
           <tr data-name="bspin.io" data-domain="bspin.io" data-visits="165400">
+            <td class="wt-rank">38</td>
             <td><a class="wt-operator" href="/sportsbooks/bspin-io"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=bspin.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/bspin.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Bspin.io</b><small>bspin.io</small></span></a></td>
-            <td>165.4K</td>
-            <td><a href="https://www.similarweb.com/website/bspin.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Bspin.io">View report ↗</a></td>
+            <td class="wt-visits"><strong>165.4K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−50.89% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 15.14 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 15.14"/><circle cx="63" cy="15.14" r="2"/></svg><div><b>0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.107%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/bspin.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Bspin.io">View report ↗</a></td>
           </tr>
           <tr data-name="lucky block" data-domain="luckyblock.com" data-visits="161100">
+            <td class="wt-rank">39</td>
             <td><a class="wt-operator" href="/sportsbooks/lucky-block"><span class="wt-logo" aria-hidden="true"><span>LB</span><img src="https://www.google.com/s2/favicons?domain=luckyblock.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/luckyblock.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Lucky Block</b><small>luckyblock.com</small></span></a></td>
-            <td>161.1K</td>
-            <td><a href="https://www.similarweb.com/website/luckyblock.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Lucky Block">View report ↗</a></td>
+            <td class="wt-visits"><strong>161.1K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+61.54% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 13.1 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 13.1L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.105%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/luckyblock.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Lucky Block">View report ↗</a></td>
           </tr>
           <tr data-name="jet casino" data-domain="jet.casino" data-visits="137400">
+            <td class="wt-rank">40</td>
             <td><a class="wt-operator" href="/sportsbooks/jet-casino"><span class="wt-logo" aria-hidden="true"><span>JC</span><img src="https://www.google.com/s2/favicons?domain=jet.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/jet.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Jet Casino</b><small>jet.casino</small></span></a></td>
-            <td>137.4K</td>
-            <td><a href="https://www.similarweb.com/website/jet.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Jet Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>137.4K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+13.5% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 8.9 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 8.9L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.089%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/jet.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Jet Casino">View report ↗</a></td>
           </tr>
           <tr data-name="sportbet.one" data-domain="sportbet.one" data-visits="130100">
+            <td class="wt-rank">41</td>
             <td><a class="wt-operator" href="/sportsbooks/sportbet-one"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=sportbet.one&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/sportbet.one.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Sportbet.one</b><small>sportbet.one</small></span></a></td>
-            <td>130.1K</td>
-            <td><a href="https://www.similarweb.com/website/sportbet.one/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Sportbet.one">View report ↗</a></td>
+            <td class="wt-visits"><strong>130.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−16.85% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 9.7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 9.7"/><circle cx="63" cy="9.7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.084%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/sportbet.one/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Sportbet.one">View report ↗</a></td>
           </tr>
           <tr data-name="wild.io" data-domain="wild.io" data-visits="129500">
+            <td class="wt-rank">42</td>
             <td><a class="wt-operator" href="/sportsbooks/wild-io"><span class="wt-logo" aria-hidden="true"><span>W</span><img src="https://www.google.com/s2/favicons?domain=wild.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/wild.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Wild.io</b><small>wild.io</small></span></a></td>
-            <td>129.5K</td>
-            <td><a href="https://www.similarweb.com/website/wild.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Wild.io">View report ↗</a></td>
+            <td class="wt-visits"><strong>129.5K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+34.77% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 11.13 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 11.13L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.084%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/wild.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Wild.io">View report ↗</a></td>
           </tr>
           <tr data-name="hitnspin" data-domain="hitnspin.com" data-visits="118200">
+            <td class="wt-rank">43</td>
             <td><a class="wt-operator" href="/sportsbooks/hitnspin"><span class="wt-logo" aria-hidden="true"><span>H</span><img src="https://www.google.com/s2/favicons?domain=hitnspin.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/hitnspin.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>HitnSpin</b><small>hitnspin.com</small></span></a></td>
-            <td>118.2K</td>
-            <td><a href="https://www.similarweb.com/website/hitnspin.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for HitnSpin">View report ↗</a></td>
+            <td class="wt-visits"><strong>118.2K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−1.39% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 7.22 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 7.22"/><circle cx="63" cy="7.22" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.077%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/hitnspin.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for HitnSpin">View report ↗</a></td>
           </tr>
           <tr data-name="1go casino" data-domain="1go.casino" data-visits="116500">
+            <td class="wt-rank">44</td>
             <td><a class="wt-operator" href="/sportsbooks/1go-casino"><span class="wt-logo" aria-hidden="true"><span>1C</span><img src="https://www.google.com/s2/favicons?domain=1go.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/1go.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>1Go Casino</b><small>1go.casino</small></span></a></td>
-            <td>116.5K</td>
-            <td><a href="https://www.similarweb.com/website/1go.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for 1Go Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>116.5K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">&gt;5,000% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><span class="wt-row-line-placeholder" aria-hidden="true"></span><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.076%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/1go.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for 1Go Casino">View report ↗</a></td>
           </tr>
           <tr data-name="betcoin.ag" data-domain="betcoin.ag" data-visits="101500">
+            <td class="wt-rank">45</td>
             <td><a class="wt-operator" href="/sportsbooks/betcoin-ag"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=betcoin.ag&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/betcoin.ag.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Betcoin.ag</b><small>betcoin.ag</small></span></a></td>
-            <td>101.5K</td>
-            <td><a href="https://www.similarweb.com/website/betcoin.ag/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Betcoin.ag">View report ↗</a></td>
+            <td class="wt-visits"><strong>101.5K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+52.47% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 12.51 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 12.51L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.066%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/betcoin.ag/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Betcoin.ag">View report ↗</a></td>
           </tr>
           <tr data-name="bets.io" data-domain="bets.io" data-visits="95300">
+            <td class="wt-rank">46</td>
             <td><a class="wt-operator" href="/sportsbooks/bets-io"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=bets.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/bets.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Bets.io</b><small>bets.io</small></span></a></td>
-            <td>95.3K</td>
-            <td><a href="https://www.similarweb.com/website/bets.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Bets.io">View report ↗</a></td>
+            <td class="wt-visits"><strong>95.3K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−28.17% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 11.51 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 11.51"/><circle cx="63" cy="11.51" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.062%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/bets.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Bets.io">View report ↗</a></td>
           </tr>
           <tr data-name="wintomato" data-domain="wintomato.com" data-visits="89100">
+            <td class="wt-rank">47</td>
             <td><a class="wt-operator" href="/sportsbooks/wintomato"><span class="wt-logo" aria-hidden="true"><span>W</span><img src="https://www.google.com/s2/favicons?domain=wintomato.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/wintomato.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>WinTomato</b><small>wintomato.com</small></span></a></td>
-            <td>89.1K</td>
-            <td><a href="https://www.similarweb.com/website/wintomato.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for WinTomato">View report ↗</a></td>
+            <td class="wt-visits"><strong>89.1K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+10.47% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 8.52 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 8.52L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.058%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/wintomato.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for WinTomato">View report ↗</a></td>
           </tr>
           <tr data-name="goated" data-domain="goated.com" data-visits="86100">
+            <td class="wt-rank">48</td>
             <td><a class="wt-operator" href="/sportsbooks/goated"><span class="wt-logo" aria-hidden="true"><span>G</span><img src="https://www.google.com/s2/favicons?domain=goated.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/goated.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Goated</b><small>goated.com</small></span></a></td>
-            <td>86.1K</td>
-            <td><a href="https://www.similarweb.com/website/goated.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Goated">View report ↗</a></td>
+            <td class="wt-visits"><strong>86.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−19.04% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 10.05 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 10.05"/><circle cx="63" cy="10.05" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.056%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/goated.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Goated">View report ↗</a></td>
           </tr>
           <tr data-name="winwinbet" data-domain="winwin.bet" data-visits="79300">
+            <td class="wt-rank">49</td>
             <td><a class="wt-operator" href="/sportsbooks/winwinbet"><span class="wt-logo" aria-hidden="true"><span>W</span><img src="https://www.google.com/s2/favicons?domain=winwin.bet&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/winwin.bet.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>WinWinBet</b><small>winwin.bet</small></span></a></td>
-            <td>79.3K</td>
-            <td><a href="https://www.similarweb.com/website/winwin.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for WinWinBet">View report ↗</a></td>
+            <td class="wt-visits"><strong>79.3K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+57.22% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 12.82 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 12.82L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.051%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/winwin.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for WinWinBet">View report ↗</a></td>
           </tr>
           <tr data-name="starda casino" data-domain="starda.casino" data-visits="63200">
+            <td class="wt-rank">50</td>
             <td><a class="wt-operator" href="/sportsbooks/starda-casino"><span class="wt-logo" aria-hidden="true"><span>SC</span><img src="https://www.google.com/s2/favicons?domain=starda.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/starda.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Starda Casino</b><small>starda.casino</small></span></a></td>
-            <td>63.2K</td>
-            <td><a href="https://www.similarweb.com/website/starda.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Starda Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>63.2K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−68.34% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 17.93 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 17.93"/><circle cx="63" cy="17.93" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.041%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/starda.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Starda Casino">View report ↗</a></td>
           </tr>
           <tr data-name="toshi.bet" data-domain="toshi.bet" data-visits="49300">
+            <td class="wt-rank">51</td>
             <td><a class="wt-operator" href="/sportsbooks/toshi-bet"><span class="wt-logo" aria-hidden="true"><span>T</span><img src="https://www.google.com/s2/favicons?domain=toshi.bet&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/toshi.bet.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Toshi.bet</b><small>toshi.bet</small></span></a></td>
-            <td>49.3K</td>
-            <td><a href="https://www.similarweb.com/website/toshi.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Toshi.bet">View report ↗</a></td>
+            <td class="wt-visits"><strong>49.3K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+12.14% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 8.73 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 8.73L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.032%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/toshi.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Toshi.bet">View report ↗</a></td>
           </tr>
           <tr data-name="bitz.io" data-domain="bitz.io" data-visits="43800">
+            <td class="wt-rank">52</td>
             <td><a class="wt-operator" href="/sportsbooks/bitz-io"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=bitz.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/bitz.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Bitz.io</b><small>bitz.io</small></span></a></td>
-            <td>43.8K</td>
-            <td><a href="https://www.similarweb.com/website/bitz.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Bitz.io">View report ↗</a></td>
+            <td class="wt-visits"><strong>43.8K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−64.57% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 17.33 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 17.33"/><circle cx="63" cy="17.33" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.028%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/bitz.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Bitz.io">View report ↗</a></td>
           </tr>
           <tr data-name="acebet" data-domain="acebet.com" data-visits="41600">
+            <td class="wt-rank">53</td>
             <td><a class="wt-operator" href="/sportsbooks/acebet"><span class="wt-logo" aria-hidden="true"><span>A</span><img src="https://www.google.com/s2/favicons?domain=acebet.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/acebet.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Acebet</b><small>acebet.com</small></span></a></td>
-            <td>41.6K</td>
-            <td><a href="https://www.similarweb.com/website/acebet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Acebet">View report ↗</a></td>
+            <td class="wt-visits"><strong>41.6K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−67.17% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 17.75 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 17.75"/><circle cx="63" cy="17.75" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.027%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/acebet.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Acebet">View report ↗</a></td>
           </tr>
           <tr data-name="rakebit" data-domain="rakebit.com" data-visits="36600">
+            <td class="wt-rank">54</td>
             <td><a class="wt-operator" href="/sportsbooks/rakebit"><span class="wt-logo" aria-hidden="true"><span>R</span><img src="https://www.google.com/s2/favicons?domain=rakebit.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/rakebit.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Rakebit</b><small>rakebit.com</small></span></a></td>
-            <td>36.6K</td>
-            <td><a href="https://www.similarweb.com/website/rakebit.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Rakebit">View report ↗</a></td>
+            <td class="wt-visits"><strong>36.6K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−49.17% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 14.87 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 14.87"/><circle cx="63" cy="14.87" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.024%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/rakebit.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Rakebit">View report ↗</a></td>
           </tr>
           <tr data-name="chips.gg" data-domain="chips.gg" data-visits="25100">
+            <td class="wt-rank">55</td>
             <td><a class="wt-operator" href="/sportsbooks/chips-gg"><span class="wt-logo" aria-hidden="true"><span>C</span><img src="https://www.google.com/s2/favicons?domain=chips.gg&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/chips.gg.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Chips.gg</b><small>chips.gg</small></span></a></td>
-            <td>25.1K</td>
-            <td><a href="https://www.similarweb.com/website/chips.gg/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Chips.gg">View report ↗</a></td>
+            <td class="wt-visits"><strong>25.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−38.36% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 13.14 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 13.14"/><circle cx="63" cy="13.14" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.016%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/chips.gg/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Chips.gg">View report ↗</a></td>
           </tr>
           <tr data-name="sol casino" data-domain="sol.casino" data-visits="20700">
+            <td class="wt-rank">56</td>
             <td><a class="wt-operator" href="/sportsbooks/sol-casino"><span class="wt-logo" aria-hidden="true"><span>SC</span><img src="https://www.google.com/s2/favicons?domain=sol.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/sol.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Sol Casino</b><small>sol.casino</small></span></a></td>
-            <td>20.7K</td>
-            <td><a href="https://www.similarweb.com/website/sol.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Sol Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>20.7K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+2.19% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7.34 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7.34L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.013%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/sol.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Sol Casino">View report ↗</a></td>
           </tr>
           <tr data-name="fresh casino" data-domain="fresh.casino" data-visits="19300">
+            <td class="wt-rank">57</td>
             <td><a class="wt-operator" href="/sportsbooks/fresh-casino"><span class="wt-logo" aria-hidden="true"><span>FC</span><img src="https://www.google.com/s2/favicons?domain=fresh.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/fresh.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Fresh Casino</b><small>fresh.casino</small></span></a></td>
-            <td>19.3K</td>
-            <td><a href="https://www.similarweb.com/website/fresh.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Fresh Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>19.3K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−54.65% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 15.74 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 15.74"/><circle cx="63" cy="15.74" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.013%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/fresh.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Fresh Casino">View report ↗</a></td>
           </tr>
           <tr data-name="whale.io" data-domain="whale.io" data-visits="18100">
+            <td class="wt-rank">58</td>
             <td><a class="wt-operator" href="/sportsbooks/whale-io"><span class="wt-logo" aria-hidden="true"><span>W</span><img src="https://www.google.com/s2/favicons?domain=whale.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/whale.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Whale.io</b><small>whale.io</small></span></a></td>
-            <td>18.1K</td>
-            <td><a href="https://www.similarweb.com/website/whale.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Whale.io">View report ↗</a></td>
+            <td class="wt-visits"><strong>18.1K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+3.91% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7.6 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7.6L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.012%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/whale.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Whale.io">View report ↗</a></td>
           </tr>
           <tr data-name="vega.bet" data-domain="vega.bet" data-visits="12200">
+            <td class="wt-rank">59</td>
             <td><a class="wt-operator" href="/sportsbooks/vega-bet"><span class="wt-logo" aria-hidden="true"><span>V</span><img src="https://www.google.com/s2/favicons?domain=vega.bet&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/vega.bet.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Vega.bet</b><small>vega.bet</small></span></a></td>
-            <td>12.2K</td>
-            <td><a href="https://www.similarweb.com/website/vega.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Vega.bet">View report ↗</a></td>
+            <td class="wt-visits"><strong>12.2K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−38.09% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 13.09 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 13.09"/><circle cx="63" cy="13.09" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.008%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/vega.bet/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Vega.bet">View report ↗</a></td>
           </tr>
           <tr data-name="96.com" data-domain="96.com" data-visits="9200">
+            <td class="wt-rank">60</td>
             <td><a class="wt-operator" href="/sportsbooks/96-com"><span class="wt-logo" aria-hidden="true"><span>9</span><img src="https://www.google.com/s2/favicons?domain=96.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/96.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>96.com</b><small>96.com</small></span></a></td>
-            <td>9.2K</td>
-            <td><a href="https://www.similarweb.com/website/96.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for 96.com">View report ↗</a></td>
+            <td class="wt-visits"><strong>9.2K</strong><small class="wt-row-delta is-up" title="Compared with the previous month">+6.16% <span aria-hidden="true">↗</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-up" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7.93 L63 7 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7.93L63 7"/><circle cx="63" cy="7" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.006%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/96.com/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for 96.com">View report ↗</a></td>
           </tr>
           <tr data-name="betpanda" data-domain="betpanda.io" data-visits="7100">
+            <td class="wt-rank">61</td>
             <td><a class="wt-operator" href="/sportsbooks/betpanda"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=betpanda.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/betpanda.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Betpanda</b><small>betpanda.io</small></span></a></td>
-            <td>7.1K</td>
-            <td><a href="https://www.similarweb.com/website/betpanda.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Betpanda">View report ↗</a></td>
+            <td class="wt-visits"><strong>7.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−25.17% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 11.03 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 11.03"/><circle cx="63" cy="11.03" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.005%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/betpanda.io/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Betpanda">View report ↗</a></td>
           </tr>
           <tr data-name="bookie.ag" data-domain="bookie.ag" data-visits="4100">
+            <td class="wt-rank">62</td>
             <td><a class="wt-operator" href="/sportsbooks/bookie-ag"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=bookie.ag&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/bookie.ag.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Bookie.ag</b><small>bookie.ag</small></span></a></td>
-            <td>4.1K</td>
-            <td><a href="https://www.similarweb.com/website/bookie.ag/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Bookie.ag">View report ↗</a></td>
+            <td class="wt-visits"><strong>4.1K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−48.81% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 14.81 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 14.81"/><circle cx="63" cy="14.81" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.003%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/bookie.ag/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Bookie.ag">View report ↗</a></td>
           </tr>
           <tr data-name="legzo casino" data-domain="legzo.casino" data-visits="1700">
+            <td class="wt-rank">63</td>
             <td><a class="wt-operator" href="/sportsbooks/legzo-casino"><span class="wt-logo" aria-hidden="true"><span>LC</span><img src="https://www.google.com/s2/favicons?domain=legzo.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/legzo.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Legzo Casino</b><small>legzo.casino</small></span></a></td>
-            <td>1.7K</td>
-            <td><a href="https://www.similarweb.com/website/legzo.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Legzo Casino">View report ↗</a></td>
+            <td class="wt-visits"><strong>1.7K</strong><small class="wt-row-delta is-down" title="Compared with the previous month">−45.55% <span aria-hidden="true">↘</span></small></td>
+            <td class="wt-share-cell"><div class="wt-row-share"><svg class="wt-row-line is-down" width="65" height="25" viewBox="0 0 65 25" aria-hidden="true"><path class="wt-row-area" d="M2 7 L63 14.29 V24 H2 Z"/><path class="wt-row-stroke" d="M2 7L63 14.29"/><circle cx="63" cy="14.29" r="2"/></svg><div><b>&lt;0.1%</b><div class="wt-share-track" aria-hidden="true"><i style="width:0.001%"></i></div></div></div></td>
+            <td class="wt-report"><a href="https://www.similarweb.com/website/legzo.casino/" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for Legzo Casino">View report ↗</a></td>
           </tr>
           <tr data-name="betanything" data-domain="betanything.eu" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/betanything"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=betanything.eu&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/betanything.eu.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>BetAnything</b><small>betanything.eu</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="betbolt" data-domain="betbolt.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/betbolt"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=betbolt.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/betbolt.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>BetBolt</b><small>betbolt.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="betski" data-domain="betski.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/betski"><span class="wt-logo" aria-hidden="true"><span>B</span><img src="https://www.google.com/s2/favicons?domain=betski.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/betski.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Betski</b><small>betski.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="chancer" data-domain="chancer1.xyz" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/chancer"><span class="wt-logo" aria-hidden="true"><span>C</span><img src="https://www.google.com/s2/favicons?domain=chancer1.xyz&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/chancer1.xyz.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Chancer</b><small>chancer1.xyz</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="cryptorino" data-domain="cryptorino.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/cryptorino"><span class="wt-logo" aria-hidden="true"><span>C</span><img src="https://www.google.com/s2/favicons?domain=cryptorino.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/cryptorino.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Cryptorino</b><small>cryptorino.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="dicey.com" data-domain="dicey.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/dicey-com"><span class="wt-logo" aria-hidden="true"><span>D</span><img src="https://www.google.com/s2/favicons?domain=dicey.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/dicey.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Dicey.com</b><small>dicey.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="fairpari" data-domain="fairpari.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/fairpari"><span class="wt-logo" aria-hidden="true"><span>F</span><img src="https://www.google.com/s2/favicons?domain=fairpari.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/fairpari.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>FairPari</b><small>fairpari.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="fieryplay casino" data-domain="fieryplay.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/fieryplay-casino"><span class="wt-logo" aria-hidden="true"><span>FC</span><img src="https://www.google.com/s2/favicons?domain=fieryplay.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/fieryplay.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>FieryPlay Casino</b><small>fieryplay.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="flush.com" data-domain="flush.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/flush-com"><span class="wt-logo" aria-hidden="true"><span>F</span><img src="https://www.google.com/s2/favicons?domain=flush.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/flush.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Flush.com</b><small>flush.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="fs.casino" data-domain="fs.casino" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/fs-casino"><span class="wt-logo" aria-hidden="true"><span>F</span><img src="https://www.google.com/s2/favicons?domain=fs.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/fs.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>FS.Casino</b><small>fs.casino</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="hexabet" data-domain="hexabet.io" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/hexabet"><span class="wt-logo" aria-hidden="true"><span>H</span><img src="https://www.google.com/s2/favicons?domain=hexabet.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/hexabet.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Hexabet</b><small>hexabet.io</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="irwin casino" data-domain="irwin.casino" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/irwin-casino"><span class="wt-logo" aria-hidden="true"><span>IC</span><img src="https://www.google.com/s2/favicons?domain=irwin.casino&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/irwin.casino.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Irwin Casino</b><small>irwin.casino</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="madmarket" data-domain="madmarket.io" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/madmarket"><span class="wt-logo" aria-hidden="true"><span>M</span><img src="https://www.google.com/s2/favicons?domain=madmarket.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/madmarket.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>MadMarket</b><small>madmarket.io</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="nitrobetting" data-domain="nitrobetting.eu" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/nitrobetting"><span class="wt-logo" aria-hidden="true"><span>N</span><img src="https://www.google.com/s2/favicons?domain=nitrobetting.eu&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/nitrobetting.eu.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Nitrobetting</b><small>nitrobetting.eu</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="razed" data-domain="razedcasino.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/razed"><span class="wt-logo" aria-hidden="true"><span>R</span><img src="https://www.google.com/s2/favicons?domain=razedcasino.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/razedcasino.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Razed</b><small>razedcasino.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="solcasino.io" data-domain="solcasino.io" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/solcasino-io"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=solcasino.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/solcasino.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>SolCasino.io</b><small>solcasino.io</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="sweatbet" data-domain="sweatbet.io" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/sweatbet"><span class="wt-logo" aria-hidden="true"><span>S</span><img src="https://www.google.com/s2/favicons?domain=sweatbet.io&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/sweatbet.io.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Sweatbet</b><small>sweatbet.io</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="v.vegas" data-domain="v.vegas" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/v-vegas"><span class="wt-logo" aria-hidden="true"><span>V</span><img src="https://www.google.com/s2/favicons?domain=v.vegas&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/v.vegas.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>V.Vegas</b><small>v.vegas</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="velwins" data-domain="velwins.pro" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/velwins"><span class="wt-logo" aria-hidden="true"><span>V</span><img src="https://www.google.com/s2/favicons?domain=velwins.pro&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/velwins.pro.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Velwins</b><small>velwins.pro</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="verde casino" data-domain="verde.bet" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/verde-casino"><span class="wt-logo" aria-hidden="true"><span>VC</span><img src="https://www.google.com/s2/favicons?domain=verde.bet&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/verde.bet.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Verde Casino</b><small>verde.bet</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           <tr data-name="yeet" data-domain="yeet.com" data-visits="">
+            <td class="wt-rank">—</td>
             <td><a class="wt-operator" href="/sportsbooks/yeet"><span class="wt-logo" aria-hidden="true"><span>Y</span><img src="https://www.google.com/s2/favicons?domain=yeet.com&amp;sz=64" data-fallback="https://icons.duckduckgo.com/ip3/yeet.com.ico" alt="" width="34" height="34" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span><span class="wt-operator-title"><b>Yeet</b><small>yeet.com</small></span></a></td>
-            <td class="wt-none"><span aria-label="Not available">—</span></td>
-            <td><span class="wt-none">Not available</span></td>
+            <td class="wt-visits"><span class="wt-none" aria-label="Not available">—</span></td>
+            <td class="wt-share-cell"><span class="wt-none">—</span></td>
+            <td class="wt-report"><span class="wt-none">Not available</span></td>
           </tr>
           </tbody>
         </table>
       </div>
       <p class="wt-empty" hidden>No matching operators.</p>
-      <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a><br>Estimated global website visits, not unique visitors or sportsbook-only activity. Missing figures do not mean zero visits.</p>
+      <div class="wt-board-footer">
+        <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a> · November 2026<br>Share is of the visits to the domains with estimates. Lines compare two months. Missing data does not mean zero.</p>
+        <div class="wt-pager" aria-label="Website traffic pages" hidden>
+          <button type="button" data-page="prev">Prev</button><span class="wt-page-status" aria-live="polite"></span><button type="button" data-page="next">Next</button>
+        </div>
+      </div>
     </section>
     <!-- website-traffic:end -->
     </div>
