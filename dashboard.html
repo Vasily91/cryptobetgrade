@@ -3968,9 +3968,9 @@ function renderComplaintDetail(op, id, c){
     B: "Priority B — funds frozen / prolonged review",
     C: "Priority C — sportsbook issue"
   }[c.priority] || "";
-  const statusNarrative = meta.cls === "bad" ? "From the player's account, this has not been made right."
+  const statusNarrative = c.statusNarrative || (meta.cls === "bad" ? "From the player's account, this has not been made right."
     : meta.cls === "good" ? "This case reached a resolution."
-    : "This case was closed without a clear resolution either way.";
+    : "This case was closed without a clear resolution either way.");
   return `
       <span class="back-link" onclick="backToComplaints('${id}')">← Back to all complaints</span>
       <div class="complaint-detail-grid">
