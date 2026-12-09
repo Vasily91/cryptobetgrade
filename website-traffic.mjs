@@ -3,6 +3,7 @@ export const period = "November 2026";
 export const periodId = "2026-11";
 export const estimates = Object.freeze({
   "stake.com": "55.5M",
+  "gamba.com": "616.2K",
   "bc.game": "3.3M",
   "rainbet.com": "20.6M",
   "roobet.com": "2.6M",
@@ -92,6 +93,7 @@ export const monthlyChange = Object.freeze({
   "duelbits.com": 72.12,
   "fortunejack.com": 300,
   "fresh.casino": -54.65,
+  "gamba.com": -43.23,
   "gamdom.com": -28.21,
   "gg.bet": -21.06,
   "goated.com": -19.04,
