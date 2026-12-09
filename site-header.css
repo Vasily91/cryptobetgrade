@@ -95,3 +95,12 @@ html[data-theme="dark"] nav.cbg-site-nav :is(a,button,input):focus-visible{
   html[data-theme="dark"] nav.cbg-site-nav > .wrap > .nav-actions{margin-left:auto;min-width:0}
   html[data-theme="dark"] nav.cbg-site-nav .nav-user-email{max-width:min(28vw,130px)}
 }
+
+@media(max-width:370px){
+  html[data-theme="dark"] nav.cbg-site-nav > .wrap .logo{gap:4px!important;min-width:0!important;flex-shrink:1!important}
+  html[data-theme="dark"] nav.cbg-site-nav .logo :is(.wordmark-light,.wordmark-bold){font-size:13px!important}
+  html[data-theme="dark"] nav.cbg-site-nav .logo .mark{width:24px!important;height:24px!important;flex:none}
+  html[data-theme="dark"] nav.cbg-site-nav .nav-hamburger{width:32px!important;height:32px!important}
+  html[data-theme="dark"] nav.cbg-site-nav .nav-actions{flex:none!important;gap:4px!important;max-width:none!important}
+  html[data-theme="dark"] nav.cbg-site-nav .nav-actions :is(a.btn,a.link-muted){padding:6px 6px!important;font-size:10px!important;white-space:nowrap}
+}

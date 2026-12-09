@@ -34,7 +34,7 @@ if (section){
     tbody.append(...rows);
     scroller.scrollTop=0;
     empty.hidden = matches.length > 0;
-    result.textContent = `${matches.length} of ${rows.length} operators shown`;
+    result.textContent = `${matches.length} of ${rows.length} operators match`;
     button.closest("th").setAttribute("aria-sort", descending ? "descending" : "ascending");
     button.querySelector("span").textContent = descending ? "↓" : "↑";
     pager.hidden=pages<=1;
@@ -56,7 +56,7 @@ if (section){
     for(const row of matches){
       const name=row.querySelector(".wt-operator-title b")?.textContent ?? row.dataset.name;
       const link=row.querySelector(".wt-report a")?.href ?? "";
-      cells.push([name,row.dataset.domain,section.dataset.period,link?"Similarweb":"",link]);
+      cells.push([name,row.dataset.domain,link?section.dataset.period:"",link?"Similarweb":"",link]);
     }
     const csv=new Blob(["\uFEFF"+cells.map(row=>row.map(quote).join(",")).join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"});
     const url=URL.createObjectURL(csv);

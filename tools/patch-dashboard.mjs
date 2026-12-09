@@ -67,6 +67,8 @@ function matchRealPath(pathname){
   }
   m = path.match(/^\\/sportsbooks\\/([a-z0-9-]+)\\/complaints$/);
   if(m) return { opId: m[1], tab: "complaints", complaintId: null };
+  m = path.match(/^\\/sportsbooks\\/([a-z0-9-]+)\\/reviews$/);
+  if(m) return { opId: m[1], tab: "reviews", complaintId: null };
   m = path.match(/^\\/sportsbooks\\/([a-z0-9-]+)$/);
   if(m) return { opId: m[1], tab: "overview", complaintId: null };
   m = path.match(/^\\/complaints\\/([a-z0-9-]+)$/);

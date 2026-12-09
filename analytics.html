@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow">
 <title>Analytics — CryptoBetGrade</title>
-<meta name="description" content="On-chain deposit volume, market share and hot-wallet balance data for crypto sportsbooks and casinos — sortable, searchable market explorer.">
+<meta name="description" content="Compare crypto sportsbooks by on-chain deposits, market share and estimated website traffic. Filter and sort each dataset separately.">
 <link rel="canonical" href="https://cryptobetgrade.com/analytics">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CryptoBetGrade">
 <meta property="og:title" content="Analytics — CryptoBetGrade">
-<meta property="og:description" content="On-chain deposit volume, market share and hot-wallet balance data for crypto sportsbooks and casinos — sortable, searchable market explorer.">
+<meta property="og:description" content="Compare crypto sportsbooks by on-chain deposits, market share and estimated website traffic. Filter and sort each dataset separately.">
 <meta property="og:url" content="https://cryptobetgrade.com/analytics">
 <meta property="og:image" content="https://cryptobetgrade.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Analytics — CryptoBetGrade">
-<meta name="twitter:description" content="On-chain deposit volume, market share and hot-wallet balance data for crypto sportsbooks and casinos.">
+<meta name="twitter:description" content="Compare crypto sportsbooks by on-chain deposits, market share and estimated website traffic.">
 <meta name="twitter:image" content="https://cryptobetgrade.com/og-image.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -1669,7 +1669,7 @@ html[data-theme="dark"] .reset-btn{
 <style>nav{zoom:1.1;}</style>
 <link rel="stylesheet" href="/site-header.css?v=1">
 <link rel="stylesheet" href="/website-traffic.css?v=4">
-<script type="module" src="/website-traffic-table.mjs?v=3"></script>
+<script type="module" src="/website-traffic-table.mjs?v=4"></script>
 <link rel="stylesheet" href="/analytics-desk.css?v=2">
 <script type="module" src="/analytics-desk.mjs"></script>
 </head>
@@ -1756,8 +1756,8 @@ html[data-theme="dark"] .reset-btn{
     <!-- website-traffic:start -->
     <section id="website-traffic" class="wt-section wt-board" aria-labelledby="website-traffic-title" data-period="2026-11">
       <div class="wt-header">
-        <div><div class="wt-title-line"><h2 id="website-traffic-title">Website traffic</h2><span class="wt-board-kicker">Analytics · Traffic data</span></div><p>Estimated monthly visits to each operator’s website.</p></div>
-        <div class="wt-board-meta"><div class="wt-badges"><time class="wt-period" datetime="2026-11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v5m8-5v5M4 10h16"/></svg>November 2026</time><span class="wt-coverage">63 of 84 with data</span></div><span class="wt-result" aria-live="polite">84 of 84 operators shown</span></div>
+        <div><div class="wt-title-line"><h2 id="website-traffic-title">Website traffic</h2><span class="wt-board-kicker">Analytics · Traffic data</span></div><p>Estimated visits to each entire website, not unique visitors or sportsbook-only activity.</p></div>
+        <div class="wt-board-meta"><div class="wt-badges"><time class="wt-period" datetime="2026-11"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M8 3v5m8-5v5M4 10h16"/></svg>November 2026</time><span class="wt-coverage">63 of 84 with data</span></div><span class="wt-result" aria-live="polite">84 of 84 operators match</span></div>
       </div>
       <div class="wt-controls" hidden>
         <label>Find an operator <input type="search" placeholder="Name or domain…"></label>
@@ -1771,7 +1771,7 @@ html[data-theme="dark"] .reset-btn{
       </div>
       <div class="wt-overview">
         <article class="wt-stat-card wt-stat-main"><div class="wt-stat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg> Total estimated visits</div><strong>154.1M</strong><small>November 2026 · Worldwide · covered domains</small></article>
-        <article class="wt-stat-card"><div class="wt-stat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8m-5 0h5v5"/></svg> Top operator</div><strong>Stake <span>(55.5M)</span></strong><small>36% of covered visits</small></article>
+        <article class="wt-stat-card"><div class="wt-stat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 8-8m-5 0h5v5"/></svg> Most estimated visits</div><strong>Stake <span>(55.5M)</span></strong><small>36% of covered visits</small></article>
         <article class="wt-stat-card wt-stat-coverage"><div class="wt-stat-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg> Data coverage</div><strong>63 of 84 operators</strong><div class="wt-share-track" aria-hidden="true"><i style="width:75.00%"></i></div><small>Source: <a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a></small></article>
       </div>
       <div class="wt-scroll" tabindex="0" role="region" aria-label="Website traffic table">
@@ -2371,7 +2371,7 @@ html[data-theme="dark"] .reset-btn{
       </div>
       <p class="wt-empty" hidden>No matching operators.</p>
       <div class="wt-board-footer">
-        <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a> · November 2026<br>Share is of the visits to the domains with estimates. Lines compare two months. Missing data does not mean zero.</p>
+        <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a> · November 2026<br>Share is of the visits to the domains with estimates. Missing data does not mean zero.</p>
         <div class="wt-pager" aria-label="Website traffic pages" hidden>
           <button type="button" data-page="prev">Prev</button><span class="wt-page-status" aria-live="polite"></span><button type="button" data-page="next">Next</button>
         </div>
