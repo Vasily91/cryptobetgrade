@@ -191,7 +191,7 @@ html[data-theme="dark"] .wt-board .wt-row-delta.is-down{color:#ffaaa4}
 @media(max-width:545px){.wt-board .wt-share-cell{display:none}.wt-board .wt-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.wt-board .wt-stat-coverage{grid-column:1/-1}.wt-board .wt-table :is(th,td).wt-visits{min-width:0;width:auto}.wt-board .wt-report a{font-size:.67rem}.wt-board .wt-rank{display:none}}
 
 /* Align the summary and controls to one left-hand reading edge. */
-.analytics-shell [data-desk-panel="traffic"] #website-traffic.wt-board{padding:clamp(14px,2vw,27px)!important}
+.analytics-shell [data-desk-panel="traffic"] #traffic-explorer.wt-board{padding:clamp(14px,2vw,27px)!important}
 .wt-board .wt-header{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:9px;margin-bottom:15px}
 .wt-board .wt-board-meta{align-content:flex-start;align-items:center;flex-direction:row;justify-content:flex-start;gap:5px 13px;text-align:left}
 .wt-board .wt-badges{justify-content:flex-start}

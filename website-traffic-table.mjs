@@ -1,4 +1,4 @@
-const section = document.getElementById("website-traffic");
+const section = document.getElementById("traffic-explorer");
 if (section){
   const button = section.querySelector(".wt-sort");
   const input = section.querySelector("input");

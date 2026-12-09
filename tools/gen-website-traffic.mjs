@@ -61,10 +61,40 @@ const rendered = rows.map(o=>{
             <td class="wt-report">${amount===null?'<span class="wt-none">Not available</span>':`<a href="${similarwebReport(o.logoDomain)}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for ${esc(o.name)}">View report ↗</a>`}</td>
           </tr>`;
 }).join("\n");
+const heroMarker = /<!-- traffic-hero:start -->[\s\S]*?<!-- traffic-hero:end -->/;
+if (!heroMarker.test(file)) throw new Error("Cannot locate Analytics traffic hero markers");
+const hero = `<!-- traffic-hero:start -->
+<header id="website-traffic" class="desk-hero desk-traffic-hero" data-desk-panel="traffic">
+  <div class="wrap desk-hero-grid">
+    <div class="desk-copy">
+      <span class="desk-pill"><i aria-hidden="true"></i> Market analytics <span aria-hidden="true">·</span> Website traffic</span>
+      <h1>See who gets<br><em>the visits.</em></h1>
+      <p>Compare estimated monthly visits to crypto sportsbook websites. The estimates cover entire domains, not just sportsbook activity or unique visitors.</p>
+      <div class="desk-facts"><span><b>${covered} of ${rows.length}</b> with data</span><span><b><time datetime="${periodId}">${esc(period)}</time></b></span><span>Worldwide</span></div>
+      <a class="desk-jump" href="#traffic-explorer">Browse the traffic table <span aria-hidden="true">↓</span></a>
+    </div>
+    <aside class="desk-snapshot" aria-label="Website traffic snapshot">
+      <div class="desk-snapshot-top">
+        <div><span>Total estimated visits</span><strong>${formatNumber.format(total)}</strong></div>
+        <span class="desk-period">Monthly</span>
+      </div>
+      <div class="desk-distribution" aria-label="Share of visits to domains with estimates">
+        <div class="desk-distribution-title">Share of covered visits</div>
+        <div class="desk-distribution-bar" style="grid-template-columns:${topShare.toFixed(2)}fr ${(100-topShare).toFixed(2)}fr" aria-hidden="true"><span></span><span></span></div>
+        <div class="desk-distribution-labels"><span><i></i>${covered ? esc(top.name) : "Top domain"} <b>${formatShare.format(topShare)}%</b></span><span><i></i>Rest <b>${formatShare.format(100-topShare)}%</b></span></div>
+      </div>
+      <div class="desk-snapshot-foot">
+        <div><span>Most estimated visits</span><b>${covered ? `${esc(top.name)} (${esc(top.value)})` : "—"}</b></div>
+        <div><span>Source</span><a class="desk-source" href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a></div>
+      </div>
+    </aside>
+  </div>
+</header>
+<!-- traffic-hero:end -->`;
 const block = `    <!-- website-traffic:start -->
-    <section id="website-traffic" class="wt-section wt-board" aria-labelledby="website-traffic-title" data-period="${periodId}">
+    <section id="traffic-explorer" class="wt-section wt-board" aria-labelledby="website-traffic-title" data-period="${periodId}">
       <div class="wt-header">
-        <div><div class="wt-title-line"><h2 id="website-traffic-title">Website traffic</h2><span class="wt-board-kicker">Analytics · Traffic data</span></div><p>Estimated visits to each entire website, not unique visitors or sportsbook-only activity.</p></div>
+        <div><div class="wt-title-line"><h2 id="website-traffic-title">Traffic explorer</h2></div><p>Find an operator or sort by estimated monthly visits.</p></div>
         <div class="wt-board-meta"><div class="wt-badges"><time class="wt-period" datetime="${periodId}">${calendar}${esc(period)}</time><span class="wt-coverage">${covered} of ${rows.length} with data</span></div><span class="wt-result" aria-live="polite">${rows.length} of ${rows.length} operators match</span></div>
       </div>
       <div class="wt-controls" hidden>
@@ -76,11 +106,6 @@ const block = `    <!-- website-traffic:start -->
           </details>
           <button type="button" class="wt-export" title="Download operator names, domains and source links (no traffic figures)">${download} Export sources CSV</button>
         </div>
-      </div>
-      <div class="wt-overview">
-        <article class="wt-stat-card wt-stat-main"><div class="wt-stat-title">${globe} Total estimated visits</div><strong>${formatNumber.format(total)}</strong><small>${esc(period)} · Worldwide · covered domains</small></article>
-        <article class="wt-stat-card"><div class="wt-stat-title">${trendIcon} Most estimated visits</div><strong>${covered ? `${esc(top.name)} <span>(${esc(top.value)})</span>` : "—"}</strong><small>${formatShare.format(topShare)}% of covered visits</small></article>
-        <article class="wt-stat-card wt-stat-coverage"><div class="wt-stat-title">${database} Data coverage</div><strong>${covered} of ${rows.length} operators</strong><div class="wt-share-track" aria-hidden="true"><i style="width:${coverage.toFixed(2)}%"></i></div><small>Source: <a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a></small></article>
       </div>
       <div class="wt-scroll" tabindex="0" role="region" aria-label="Website traffic table">
         <table class="wt-table">
@@ -99,5 +124,5 @@ ${rendered}
       </div>
     </section>
     <!-- website-traffic:end -->`;
-writeFileSync(analytics, file.replace(literal,()=>block));
+writeFileSync(analytics, file.replace(heroMarker,()=>hero).replace(literal,()=>block));
 console.log(`Rendered website traffic: ${covered}/${rows.length} for ${period}; ${total} total; ${top.name} share ${topShare.toFixed(1)}%`);
