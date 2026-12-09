@@ -1670,23 +1670,23 @@ html[data-theme="dark"] .reset-btn{
 <link rel="stylesheet" href="/site-header.css?v=1">
 <link rel="stylesheet" href="/website-traffic.css?v=4">
 <script type="module" src="/website-traffic-table.mjs?v=5"></script>
-<link rel="stylesheet" href="/analytics-desk.css?v=3">
+<link rel="stylesheet" href="/analytics-desk.css?v=4">
 <script type="module" src="/analytics-desk.mjs?v=2"></script>
 </head>
 <body>
 
-<nav class="cbg-site-nav" aria-label="Main navigation">
+<nav class="cbg-site-nav analytics-site-nav" aria-label="Main navigation">
   <div class="wrap">
     <a href="index.html#home" class="logo">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 L19.5 5.2 V11.6 C19.5 17 16.2 20.7 12 22 C7.8 20.7 4.5 17 4.5 11.6 V5.2 Z" fill="#0b6e4f"/><path d="M12.8 8.8 A3.7 3.7 0 1 0 12.8 16.2" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="12.9" y="13.8" width="1.5" height="3.2" rx="0.5" fill="#8fcdae"/><rect x="15" y="11.6" width="1.5" height="5.4" rx="0.5" fill="#c9b467"/><rect x="17.1" y="9.4" width="1.5" height="7.6" rx="0.5" fill="#c8860d"/></svg></span>
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 19.5 5.2v6.4c0 5-3.5 8-7.5 10.4-4-2.4-7.5-5.4-7.5-10.4V5.2Z" fill="#57d995"/><path d="M12.8 8.8a3.7 3.7 0 1 0 0 7.4" stroke="#07130e" stroke-width="2.1" fill="none" stroke-linecap="round"/><path fill="#07130e" d="M13 13.8h1.5V17H13zm2.1-2.3h1.5V17h-1.5zm2.1-2.1h1.5V17h-1.5z"/></svg></span>
       <span><span class="wordmark-light">Crypto</span><span class="wordmark-bold">BetGrade</span></span>
     </a>
     <div class="navlinks">
-      <a href="index.html#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg> Home</a>
-      <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Sportsbooks</a>
-      <a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Research</a>
-      <a href="analytics.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg> Analytics</a>
-      <a href="complaints.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Complaints</a>
+      <a href="index.html#home">Home</a>
+      <a href="dashboard.html">Sportsbooks</a>
+      <a href="research.html">Research</a>
+      <a href="analytics.html" class="active" aria-current="page">Analytics</a>
+      <a href="complaints.html">Complaints</a>
     </div>
     <div class="nav-actions" id="navAuthSlot"></div>
     <button type="button" class="nav-hamburger" id="navHamburger" aria-expanded="false" aria-controls="mobileNavPanel" aria-label="Menu">
@@ -1698,7 +1698,7 @@ html[data-theme="dark"] .reset-btn{
     <a href="index.html#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg> Home</a>
     <a href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg> Sportsbooks</a>
     <a href="research.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Research</a>
-    <a href="analytics.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg> Analytics</a>
+    <a href="analytics.html" class="active" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg> Analytics</a>
     <a href="complaints.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg> Complaints</a>
     <a href="file-a-complaint.html" id="mobileNavFileComplaint" style="display:none" onclick="return cbgFileComplaintNavClick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg> File a complaint</a>
   </div>
@@ -1721,31 +1721,43 @@ html[data-theme="dark"] .reset-btn{
   </div>
 </div>
 
-<header class="desk-hero" data-desk-panel="chain">
-  <div class="wrap desk-hero-grid">
-    <div class="desk-copy">
-      <span class="desk-pill"><i aria-hidden="true"></i> Market analytics <span aria-hidden="true">·</span> On-chain research</span>
-      <h1>Follow the money,<br><em>not the marketing.</em></h1>
-      <p>See who receives crypto deposits, how market share shifts, and how much of the tracked volume goes to the biggest operators.</p>
-      <div class="desk-facts">
-        <span><b>77</b> tracked operators</span><span><b>8.9M</b> deposit wallets</span><span><b>365 days</b> of volume</span>
+<header class="desk-hero desk-compact-hero" data-desk-panel="chain">
+  <div class="wrap">
+    <div class="desk-compact-title">
+      <div class="desk-copy">
+        <span class="desk-pill"><i aria-hidden="true"></i> On-chain market intelligence</span>
+        <h1>Crypto sportsbook <em>analytics</em></h1>
+        <p>Tracked deposit volume, market share, 30-day shifts and hot-wallet balances across crypto operators.</p>
       </div>
+      <dl class="desk-meta">
+        <div><dt>Top 3 share, 30D</dt><dd>65.9%</dd></div>
+        <div><dt>Hot wallets</dt><dd>$454.8M</dd></div>
+        <div><dt>Snapshot</dt><dd><time datetime="2026-12-08">Dec 8, 2026</time></dd></div>
+      </dl>
     </div>
-    <aside class="desk-snapshot" aria-label="On-chain market snapshot">
-      <div class="desk-snapshot-top">
-        <div><span>Tracked deposit volume</span><strong>$49.6B</strong></div>
-        <span class="desk-period">365D</span>
+    <div class="kpi-grid">
+        <article class="kpi-card featured">
+          <span class="kpi-label">365D deposit volume</span>
+          <strong>$49.6B</strong>
+          <small>Across the tracked market</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Deposit wallets · 365D</span>
+          <strong>8.9M</strong>
+          <small>Tracked wallets / depositors in source data</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Average deposit</span>
+          <strong>$513</strong>
+          <small>365-day market average</small>
+        </article>
+        <article class="kpi-card">
+          <span class="kpi-label">Operators tracked</span>
+          <strong>77</strong>
+          <small>Market-wide coverage</small>
+        </article>
       </div>
-      <div class="desk-distribution" aria-label="Share of 30-day tracked deposit volume">
-        <div class="desk-distribution-title">30-day market concentration</div>
-        <div class="desk-distribution-bar" aria-hidden="true"><span></span><span></span></div>
-        <div class="desk-distribution-labels"><span><i></i>Top 3 <b>65.9%</b></span><span><i></i>Rest <b>34.1%</b></span></div>
-      </div>
-      <div class="desk-snapshot-foot">
-        <div><span>Tracked operators</span><b>77</b></div>
-        <div><span>Tracked hot-wallet balance</span><b>$454.8M</b></div>
-      </div>
-    </aside>
+    <p class="desk-coverage-note">Market-wide figures include operators not yet reviewed by CryptoBetGrade.</p>
   </div>
 </header>
 
@@ -2413,40 +2425,16 @@ html[data-theme="dark"] .reset-btn{
 
     <div data-desk-panel="chain">
 
-    <section class="kpi-section">
-      <div class="kpi-grid">
-        <article class="kpi-card featured">
-          <span class="kpi-label">365D deposit volume</span>
-          <strong>$49.6B</strong>
-          <small>Across the tracked market</small>
-        </article>
-        <article class="kpi-card">
-          <span class="kpi-label">Deposit wallets · 365D</span>
-          <strong>8.9M</strong>
-          <small>Tracked wallets / depositors in source data</small>
-        </article>
-        <article class="kpi-card">
-          <span class="kpi-label">Average deposit</span>
-          <strong>$513</strong>
-          <small>365-day market average</small>
-        </article>
-        <article class="kpi-card">
-          <span class="kpi-label">Operators tracked</span>
-          <strong>77</strong>
-          <small>Market-wide coverage</small>
-        </article>
-      </div>
-      <p class="data-caption">Market-wide figures include operators not yet reviewed by CryptoBetGrade.</p>
-    </section>
+
 
 
     <section class="explorer-section" id="market-explorer">
       <div class="section-heading split explorer-heading">
         <div>
           <span class="eyebrow">Interactive market explorer</span>
-          <h2>Sort the market your way.</h2>
+          <h2>Compare operators immediately</h2>
         </div>
-        <p>Search, filter and rank operators by the signal you care about instead of reading one fixed leaderboard.</p>
+        <p>Search by name or domain and rank by market share, volume, deposits, 30-day change or hot-wallet balance.</p>
       </div>
 
       <div class="explorer-shell">
@@ -2496,7 +2484,9 @@ html[data-theme="dark"] .reset-btn{
         <div class="explorer-content compact">
           <div class="explorer-list-panel">
             <div class="explorer-list-head">
+              <span class="explorer-rank-head">#</span>
               <span>Operator</span>
+              <span class="explorer-distribution-head">Distribution</span>
               <span id="metricHeadLabel">Market share</span>
             </div>
             <div id="explorerRows"></div>
@@ -2937,9 +2927,9 @@ function renderExplorer(){
         <span class="explorer-rank">${i+1}</span>
         <a class="explorer-name" href="/sportsbooks/${x.slug}" style="text-decoration:none;color:inherit;">
           <img class="explorer-logo" src="https://www.google.com/s2/favicons?domain=${x.domain}&sz=64" data-fallback="https://icons.duckduckgo.com/ip3/${x.domain}.ico" data-initials="${explorerInitials(x.name)}" alt="${x.name} logo" loading="lazy" onerror="handleExplorerLogoError(this)">
-          <b>${x.name}</b>
+          <span class="explorer-name-info"><b>${x.name}</b><small>${x.domain}</small></span>
         </a>
-        <div class="explorer-bar"><i style="width:${width}%"></i></div>
+        <div class="explorer-bar" aria-hidden="true"><i style="width:${width}%"></i></div>
         <div class="explorer-value">
           <b>${metricMeta[metric].fmt(val)}</b>
           <small class="${changeClass}">${metric==="change" || x.change==null ? "" : (x.change>0?"+":"")+x.change.toFixed(1)+"% 30D"}</small>
