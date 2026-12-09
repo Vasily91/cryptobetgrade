@@ -343,8 +343,8 @@ function operatorMeta(op) {
       ? `${op.name}: not yet scored by CryptoBetGrade. Licensing and verification notes, ${op.complaintStats.total} reported complaint${op.complaintStats.total === 1 ? "" : "s"} and sources. Payouts were not tested. Read visitor complaints and reviews, or submit your own.`
       : `${op.name} reviewed: Trust Score ${op.score}/10, ${op.complaintStats.total} reported complaints, licensing, KYC stance, and payout reliability — independently assessed by CryptoBetGrade. Read visitor complaints and reviews, or submit your own.`),
     canonicalPath: `/sportsbooks/${op.id}`,
-    viewHtml: op.overviewHtml.replace(/(<div class="ov-side"(?:\s[^>]*)?>)/, (_, rail) =>
-      rail + renderTrafficProfile(op.logoDomain)),
+    viewHtml: op.overviewHtml.replace('<div class="section-title">Bonuses, withdrawals &amp; KYC</div>',
+      heading => renderTrafficProfile(op.logoDomain) + heading),
     jsonLd,
   };
 }

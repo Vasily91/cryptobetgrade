@@ -165,16 +165,67 @@ function changeBadge(domain){
   return `<span class="wt-change is-${direction}" aria-label="${escapeTrafficText(figure)} versus previous month"><b><span aria-hidden="true">${arrow}</span> ${escapeTrafficText(figure)}</b><small aria-hidden="true">vs previous month</small></span>`;
 }
 
+// Two points share a zero-based index (previous month = 100).
+// Do not interpolate a trend or invent regional proportions.
+function monthComparison(domain){
+  if (changePeriodId !== periodId) return null;
+  const change=monthlyChange[domain], latest=visitsNumber(estimates[domain]);
+  if (typeof change !== "number" || change <= -100 || !Number.isFinite(change) || !(latest>0)) return null;
+  const factor=1+change/100;
+  const current=new Date(`${periodId}-01T00:00:00Z`);
+  if(!Number.isFinite(+current)) return null;
+  const previous=new Date(current);
+  previous.setUTCMonth(previous.getUTCMonth()-1);
+  const label=new Intl.DateTimeFormat("en-US",{month:"short",timeZone:"UTC"});
+  const number=new Intl.NumberFormat("en-US",{notation:"compact",maximumSignificantDigits:3});
+  const old=number.format(latest/factor);
+  const max=Math.max(1,factor);
+  // Fixed zero line at the bottom; proportional volume, not arbitrary slope.
+  const y0=+(103-80/max).toFixed(2);
+  const y1=+(103-80*factor/max).toFixed(2);
+  const share=+(100/(1+factor)).toFixed(2);
+  return {old, y0, y1, share, prior:label.format(previous), current:label.format(current), tone:change<0?"down":"up"};
+}
+function comparisonChart(c){
+  if(!c) return "";
+  return `<div class="wt-chart is-${c.tone}">
+    <svg viewBox="0 0 220 112" fill="none" aria-hidden="true">
+      <path class="wt-chart-area" d="M8 ${c.y0} L212 ${c.y1} V104 H8 Z"/>
+      <path class="wt-chart-axis" d="M8 104H212 M212 ${c.y1}V104"/>
+      <path class="wt-chart-line" d="M8 ${c.y0}L212 ${c.y1}"/>
+      <circle cx="212" cy="${c.y1}" r="5"/>
+    </svg>
+    <div class="wt-chart-label"><span>${c.prior}</span><span>${c.current}</span></div>
+  </div>`;
+}
+function comparisonBar(c, value){
+  if(!c) return `<div class="wt-mix"><div class="wt-mix-track" aria-hidden="true"></div><p>Two-month comparison unavailable</p></div>`;
+  return `<div class="wt-mix" aria-label="Estimated visits by month" title="Previous-month visits are estimated from the reported month-over-month change.">
+    <div class="wt-mix-track" aria-hidden="true" style="--wt-prior:${c.share}%"><span></span><span></span></div>
+    <div class="wt-mix-labels">
+      <span><i></i>${c.prior} <strong>≈${c.old}</strong></span>
+      <span><i></i>${c.current} <strong>${escapeTrafficText(value)}</strong></span>
+    </div>
+  </div>`;
+}
+
 export function renderTrafficProfile(domain){
   if (!Object.hasOwn(estimates,domain)) return "";
-  return `<aside class="wt-profile" aria-label="Website traffic" data-website-traffic-card>
+  const comparison=monthComparison(domain);
+  return `<aside class="wt-profile wt-feature" aria-label="Website traffic" data-website-traffic-card>
     <div class="wt-profile-head">
       <div class="wt-eyebrow"><span class="wt-globe">${globe}</span> Website traffic</div>
       ${changeBadge(domain)}
     </div>
-    <strong class="wt-value">${escapeTrafficText(estimates[domain])}</strong>
-    <p class="wt-estimate">Estimated monthly visits</p>
-    <p class="wt-profile-meta"><span>${globe} Worldwide</span><span>${calendar} <time datetime="${periodId}">${period}</time></span></p>
-    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a></div>
+    <div class="wt-feature-body">
+      <div>
+        <strong class="wt-value">${escapeTrafficText(estimates[domain])}</strong>
+        <p class="wt-estimate">Estimated monthly visits</p>
+        <p class="wt-profile-meta"><span>${globe} Worldwide</span><span>${calendar} <time datetime="${periodId}">${period}</time></span></p>
+      </div>
+      ${comparisonChart(comparison)}
+    </div>
+    ${comparisonBar(comparison,estimates[domain])}
+    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${periodId==="2026-11" ? '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
   </aside>`;
 }
