@@ -159,11 +159,13 @@ function changeBadge(domain){
   const change = monthlyChange[domain];
   const comparison = typeof change === "string" && change.startsWith(">") ? ">" : "";
   const value = Number(comparison ? change.slice(1) : change);
-  if (!Number.isFinite(value)) return "";
-  const direction = value > 0 ? "up" : value < 0 ? "down" : "flat";
-  const formatted = new Intl.NumberFormat("en-US", { maximumFractionDigits:2 }).format(Math.abs(value));
-  const figure = `${comparison || (value > 0 ? "+" : value < 0 ? "−" : "")}${formatted}%`;
-  const arrow = direction === "up" ? '↗' : direction === "down" ? '↘' : '→';
+  // Profile cards retain the plot and month figures for declines, without
+  // a red change badge. The Analytics and directory columns are unchanged.
+  if (!Number.isFinite(value) || value < 0) return "";
+  const direction = value > 0 ? "up" : "flat";
+  const formatted = new Intl.NumberFormat("en-US", { maximumFractionDigits:2 }).format(value);
+  const figure = `${comparison || (value > 0 ? "+" : "")}${formatted}%`;
+  const arrow = direction === "up" ? '↗' : '→';
   return `<span class="wt-change is-${direction}" aria-label="${escapeTrafficText(figure)} versus previous month"><b><span aria-hidden="true">${arrow}</span> ${escapeTrafficText(figure)}</b><small aria-hidden="true">vs previous month</small></span>`;
 }
 

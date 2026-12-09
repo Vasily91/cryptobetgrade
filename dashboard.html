@@ -1363,6 +1363,16 @@ html[data-theme="dark"] #view:has(> .op-list) .op-col-actions a:focus-visible,ht
 <script type="module" src="/website-traffic-profile.mjs"></script>
 <link rel="stylesheet" href="/sportsbooks-directory.css?v=1">
 <style>
+/* Let long licensing and country chips wrap in the identity column,
+   instead of displacing the score and visit button on desktop. */
+@media(min-width:821px){
+  .detail-card:has(> .detail-head .detail-logo-wrap h1) > .detail-head { flex-wrap:nowrap!important; }
+  .detail-card > .detail-head:has(.detail-logo-wrap h1) > .detail-logo-wrap { flex:1 1 0%; min-width:0; }
+  .detail-card > .detail-head:has(.detail-logo-wrap h1) > .profile-score-actions { flex:0 0 auto; margin-inline-start:auto; }
+  .detail-card > .detail-head .detail-logo-wrap .tags > .tag { max-inline-size:100%; white-space:normal; overflow-wrap:anywhere; }
+}
+</style>
+<style>
 .directory-visit-filter{margin:2px 0 7px}
 .directory-visit-filter label[for="directoryVisitsFilter"]{display:block;color:#e1ede6;padding-bottom:5px;font-weight:650}
 .directory-visit-filter label small{color:#a7baaf;font-weight:400;font-size:10px}
@@ -3892,10 +3902,13 @@ function renderOverviewTab(op, id, editing, ctx){
                   </div>`;
                 }
                 if(!val) return "";
+                const bonusRules = key==="welcomeBonus" && op.id==="sportmarket" && op.terms?.bonus?.source==="https://www.sportmarket.com/promotions/"
+                  ? ' <a href="https://www.sportmarket.com/promotions/" target="_blank" rel="noopener noreferrer">Full terms ↗</a>'
+                  : "";
                 return `
                   <div class="sidebar-row">
                     <div class="si-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${path}</svg></div>
-                    <div class="si-text"><div class="si-label">${label}</div><div class="si-value">${val}</div></div>
+                    <div class="si-text"><div class="si-label">${label}</div><div class="si-value">${val}${bonusRules}</div></div>
                   </div>`;
               }).join("")}
               ${(!sidebar.license && !sidebar.launched && !op.ownership.parent && !op.ownership.related && !sidebar.welcomeBonus && !sidebar.minDeposit && !sidebar.cryptocurrencies) ? '<div class="empty-note">No key information added yet.</div>' : ""}
