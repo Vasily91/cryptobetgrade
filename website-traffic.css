@@ -189,3 +189,20 @@ html[data-theme="dark"] .wt-board .wt-row-delta.is-down{color:#ffaaa4}
 .wt-board-actions button:disabled,.wt-pager button:disabled{opacity:.48;cursor:default}
 @media(max-width:740px){.wt-board .wt-row-share{grid-template-columns:minmax(0,1fr);gap:2px}.wt-board :is(.wt-row-line,.wt-row-line-placeholder){display:none}.wt-board .wt-overview{gap:7px}.wt-board-meta{align-items:flex-start}.wt-board .wt-operator-title small{font-size:.67rem}}
 @media(max-width:545px){.wt-board .wt-share-cell{display:none}.wt-board .wt-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.wt-board .wt-stat-coverage{grid-column:1/-1}.wt-board .wt-table :is(th,td).wt-visits{min-width:0;width:auto}.wt-board .wt-report a{font-size:.67rem}.wt-board .wt-rank{display:none}}
+
+/* Align the summary and controls to one left-hand reading edge. */
+.analytics-shell [data-desk-panel="traffic"] #website-traffic.wt-board{padding:clamp(14px,2vw,27px)!important}
+.wt-board .wt-header{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:9px;margin-bottom:15px}
+.wt-board .wt-board-meta{align-content:flex-start;align-items:center;flex-direction:row;justify-content:flex-start;gap:5px 13px;text-align:left}
+.wt-board .wt-badges{justify-content:flex-start}
+.wt-board .wt-result{padding-left:0}
+.wt-board .wt-controls{justify-content:flex-start;gap:8px 16px}
+.wt-board .wt-board-actions{justify-content:flex-start}
+.wt-board .wt-filter>label{left:0;right:auto}
+.wt-board .wt-table :is(th,td).wt-visits,.wt-board .wt-table :is(th,td).wt-report{text-align:left}
+.wt-board .wt-table :is(th,td).wt-visits{width:18%}
+.wt-board .wt-table :is(th,td).wt-share-cell{width:27%}
+.wt-board .wt-table :is(th,td).wt-report{width:13%}
+.wt-board .wt-table th.wt-visits .wt-sort{text-align:left}
+.wt-board .wt-board-footer .wt-source{text-align:left}
+@media(max-width:545px){.wt-board .wt-controls{gap:8px}.wt-board .wt-controls>label{width:100%}.wt-board .wt-controls input{width:min(100%,290px);flex:1}.wt-board .wt-table :is(th,td).wt-visits{width:auto}.wt-board .wt-table :is(th,td).wt-report{width:auto}.wt-board .wt-board-meta{gap:4px 8px}}
