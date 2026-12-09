@@ -605,6 +605,27 @@ html[data-theme="dark"] .complaints-cta{background:linear-gradient(145deg,rgba(5
   .complaints-table :is(.ct-op a,.ct-title,.ct-cat,.ct-view){min-width:0;white-space:normal!important;overflow-wrap:anywhere}
 }
 
+/* Improve the legibility of the existing complaints dashboard. */
+.page-hero h1{font-size:38px!important;font-weight:750}
+.page-hero .wrap>p:not(.meta){font-size:14px!important}
+.hero-tools :is(.hero-search input,.hero-count){font-size:12.5px}
+.complaints-main .stat-tile .stat-value{font-size:25px!important}
+.complaints-main .stat-tile :is(.stat-label,.stat-sub){font-size:11px!important}
+.complaints-main .explorer-control label{font-size:10px!important}
+.complaints-main :is(.cs-trigger,.cs-option,.reset-btn){font-size:12px!important}
+.complaints-main .complaints-table{font-size:12px!important}
+html[data-theme="dark"] .complaints-main .complaints-table th{font-size:10px!important;color:var(--ink-2)!important}
+.complaints-main .complaints-table :is(.ct-op a,.ct-title,.ct-amount){font-size:13px!important;font-weight:700}
+html[data-theme="dark"] .complaints-main .ct-title{color:var(--ink)!important}
+.complaints-main .complaints-table :is(.ct-cat,.ct-view,.status-pill){font-size:10.5px!important}
+.complaints-main .explorer-pagination :is(button,span){font-size:11.5px!important}
+.complaints-main .explorer-footnote p{font-size:10.5px!important}
+.complaints-main .cbg-card-title b,.complaints-main .complaints-cta h2{font-size:14px!important}
+.complaints-main .complaints-cta p{font-size:11px!important}
+@media(max-width:700px){
+  .page-hero h1{font-size:31px!important}
+  .complaints-main .complaints-table td:nth-child(5){font-size:10px!important}
+}
 </style>
 </head>
 <body>
