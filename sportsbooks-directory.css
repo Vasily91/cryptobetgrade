@@ -172,21 +172,3 @@ html[data-theme="dark"] #view:has(> .directory-heading) .op-row:first-child { bo
 }
 .directory-visit-change svg { width:9px;height:9px;margin-inline-start:3px;vertical-align:-.5px; }
 .directory-spark .spark-fill { mask-image:linear-gradient(#000,transparent); }
-
-@media (min-width:901px) and (max-width:1099px){
-  html[data-theme="dark"] body:has(.directory-heading) nav.cbg-site-nav > .wrap {
-    display:flex!important;align-items:center;justify-content:space-between;
-  }
-  html[data-theme="dark"] body:has(.directory-heading) nav.cbg-site-nav .navlinks { display:none!important; }
-  html[data-theme="dark"] body:has(.directory-heading) nav.cbg-site-nav .nav-hamburger { display:inline-flex!important; }
-  html[data-theme="dark"] body:has(.directory-heading) nav.cbg-site-nav .nav-actions { margin-left:auto; }
-  html[data-theme="dark"] body:has(.directory-heading) nav.cbg-site-nav .mobile-nav-panel.open {
-    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
-    position:absolute;right:24px;top:100%;width:min(380px,calc(100vw - 48px));
-    z-index:60;padding:8px;border:1px solid #354b3f;border-radius:12px;box-shadow:0 12px 30px #0008;
-  }
-  html[data-theme="dark"] body:has(.directory-heading) nav.cbg-site-nav .mobile-nav-panel a {
-    display:flex;align-items:center;gap:8px;padding:10px;border-radius:6px;color:#dcece3;text-decoration:none;
-  }
-  html[data-theme="dark"] body:has(.directory-heading) nav.cbg-site-nav .mobile-nav-panel svg { width:15px;height:15px;flex:none; }
-}
