@@ -1361,6 +1361,7 @@ html[data-theme="dark"] #view:has(> .op-list) .op-col-actions a:focus-visible,ht
 <link rel="stylesheet" href="/site-header.css?v=1">
 <link rel="stylesheet" href="/website-traffic.css">
 <script type="module" src="/website-traffic-profile.mjs"></script>
+<link rel="stylesheet" href="/sportsbooks-directory.css?v=1">
 <style>
 
 /* Match the back link to the same centered width as a profile. */
@@ -2945,7 +2946,7 @@ let state = {
   operators: seedOperators(),
   listSort: { key: "trust", dir: "desc" },
   listPage: 1,
-  listFilters: { kyc: [], provider: [], onchain: [] },
+  listFilters: { kyc: [], provider: [], onchain: [], traffic: [] },
   filterPanelOpen: false
 };
 let isAdmin = false;
@@ -3243,9 +3244,17 @@ function toggleFilter(dim, val){
   renderList();
 }
 function clearFilters(){
-  state.listFilters = { kyc:[], provider:[], onchain:[] };
+  state.listFilters = { kyc:[], provider:[], onchain:[], traffic:[] };
   state.listPage = 1;
   renderList();
+}
+function setDirectorySort(value){
+  const [key,dir] = value.split(":");
+  if(!["trust","traffic","reliability"].includes(key) || !["asc","desc"].includes(dir)) return;
+  state.listSort = {key,dir};
+  state.listPage = 1;
+  renderList();
+  document.getElementById("directorySort")?.focus();
 }
 function setSort(key){
   if(state.listSort.key===key){ state.listSort.dir = state.listSort.dir==="desc" ? "asc" : "desc"; }
@@ -3260,7 +3269,7 @@ function goToPage(p){
 }
 function sortValue(op, key){
   if(key==="trust") return (op.score===null || op.score===undefined) ? -1 : op.score;
-  if(key==="deposits") return (op.onchain && op.onchain.deposits24h!==null && op.onchain.deposits24h!==undefined) ? op.onchain.deposits24h : -1;
+  if(key==="traffic") return directoryData?.directoryVisits(op.logoDomain) ?? -1;
   if(key==="reliability"){ const b = op.breakdown ? op.breakdown.payout : null; return (b===null||b===undefined) ? -1 : b; }
   return 0;
 }
@@ -3278,7 +3287,19 @@ function renderPagination(page, totalPages){
   btns += `<button onclick="goToPage(${page+1})" ${page===totalPages?"disabled":""}>›</button>`;
   return `<div class="pagination">${btns}</div>`;
 }
+// This module shares the same exact-domain monthly snapshot as Analytics.
+let directoryData;
+let directoryLoad;
 function renderList(){
+  if(directoryData === undefined && document.querySelector("main #view")){
+    if(!directoryLoad) {
+      directoryLoad = import("/sportsbooks-directory.mjs?v=1").then(
+        mod => { directoryData = mod; },
+        () => { directoryData = null; }
+      ).then(() => render());
+    }
+    return;
+  }
   const searchEl = document.getElementById("searchBox");
   const rawQ = searchEl?.value ?? (new URLSearchParams(location.search).get("q") || "").slice(0,150);
   const q = rawQ.toLowerCase();
@@ -3291,17 +3312,19 @@ function renderList(){
   const hadFocus = document.activeElement === searchEl;
   const selStart = searchEl ? searchEl.selectionStart : null;
   const selEnd = searchEl ? searchEl.selectionEnd : null;
-  let rows = state.operators.filter(o => o.name.toLowerCase().includes(q));
+  let rows = state.operators.filter(o => o.name.toLowerCase().includes(q) || (o.logoDomain || "").toLowerCase().includes(q));
 
   const f = state.listFilters;
   if(f.kyc.length) rows = rows.filter(o => f.kyc.includes(kycStanceOf(o.name)));
   if(f.provider && f.provider.length) rows = rows.filter(o => f.provider.includes(sportsbookProviderOf(o.name)));
   if(f.onchain && f.onchain.length) rows = rows.filter(o => o.onchain && o.onchain.deposits24h !== null && o.onchain.deposits24h !== undefined);
 
+  if(f.traffic.length) rows = rows.filter(o => sortValue(o,"traffic") >= 0);
   const sortKey = state.listSort.key, sortDir = state.listSort.dir;
   rows = rows.slice().sort((a,b) => {
-    const d = sortValue(b, sortKey) - sortValue(a, sortKey);
-    return sortDir==="asc" ? -d : d;
+    const va = sortValue(a,sortKey), vb = sortValue(b,sortKey);
+    if(va < 0 || vb < 0) return Number(va < 0) - Number(vb < 0);
+    return sortDir==="asc" ? va - vb : vb - va;
   });
 
   const pageSize = 10;
@@ -3310,37 +3333,44 @@ function renderList(){
   if(state.listPage < 1) state.listPage = 1;
   const page = state.listPage;
   const pageRows = rows.slice((page-1)*pageSize, page*pageSize);
-  const activeFilterCount = f.kyc.length + (f.provider ? f.provider.length : 0) + (f.onchain ? f.onchain.length : 0);
+  const activeFilterCount = f.kyc.length + f.provider.length + f.onchain.length + f.traffic.length;
 
+  const sortColumns = [["trust","Trust Score"],["traffic","Monthly visits"],["reliability","Reliability"]];
+  const filterWasFocused = document.activeElement?.classList?.contains("filter-btn");
+  const sortWasFocused = document.activeElement?.dataset?.directorySort;
   const view = document.getElementById("view");
   view.innerHTML = `
-    <div class="page-head">
-      <div class="sportsbooks-heading"><div class="sportsbooks-heading-line"><h1>Crypto sportsbooks</h1><span class="sportsbooks-count">${rows.length} ${rows.length===1?"sportsbook":"sportsbooks"} found</span></div><p>Click any crypto sportsbook to see the full profile.</p></div>
+    <div class="page-head directory-heading">
+      <div class="sportsbooks-heading"><div class="sportsbooks-heading-line"><h1>Crypto sportsbooks</h1><span class="sportsbooks-count">${rows.length} ${rows.length===1?"sportsbook":"sportsbooks"} found</span></div><p>Compare crypto sportsbooks by Trust Score, estimated website visits and key terms.</p></div>
       <div class="list-controls">
-        <div class="search"><svg class="sportsbooks-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="searchBox" aria-label="Search crypto sportsbooks" placeholder="Search crypto sportsbooks…" value="${cbgEscape(rawQ)}" oninput="renderList()"></div>
+        <div class="search"><svg class="sportsbooks-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="searchBox" aria-label="Search crypto sportsbooks" placeholder="Search crypto sportsbooks…" value="${cbgEscape(rawQ)}" oninput="state.listPage=1;renderList()"></div>
         <span class="result-count">${rows.length} of ${state.operators.length} shown</span>
         <div style="position:relative;">
-          <button class="filter-btn ${activeFilterCount?"has-active":""}" onclick="toggleFilterPanel()">
+          <button type="button" class="filter-btn ${activeFilterCount?"has-active":""}" aria-expanded="${state.filterPanelOpen}" aria-controls="directoryFilters" onclick="toggleFilterPanel()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 4 20 4 14 12 14 19 10 21 10 12 4 4"></polygon></svg>
             Filters${activeFilterCount?` (${activeFilterCount})`:""}
           </button>
-          <div class="filter-panel ${state.filterPanelOpen?"open":""}">
+          <div id="directoryFilters" class="filter-panel ${state.filterPanelOpen?"open":""}">
             <div class="fp-title">KYC stance</div>
             ${Object.keys(KYC_STANCE_LABEL).filter(k => k !== "unclear").map(k => `<label><input type="checkbox" ${f.kyc.includes(k)?"checked":""} onchange="toggleFilter('kyc','${k}')"> ${KYC_STANCE_LABEL[k]}</label>`).join("")}
             <div class="fp-title">Sportsbook provider</div>
             ${Object.keys(SPORTSBOOK_PROVIDER_LABEL).map(k => `<label><input type="checkbox" ${(f.provider||[]).includes(k)?"checked":""} onchange="toggleFilter('provider','${k}')"> ${SPORTSBOOK_PROVIDER_LABEL[k]}</label>`).join("")}
             <div class="fp-title">Data coverage</div>
+            ${directoryData ? `<label><input type="checkbox" ${f.traffic.includes("yes")?"checked":""} onchange="toggleFilter('traffic','yes')"> Has website traffic estimates</label>` : ""}
             <label><input type="checkbox" ${(f.onchain||[]).includes("yes")?"checked":""} onchange="toggleFilter('onchain','yes')"> Has real-time on-chain data</label>
             ${activeFilterCount ? `<div style="margin-top:10px;"><a href="javascript:void(0)" onclick="clearFilters()" style="font-size:12px;font-weight:700;color:var(--brand-dark);">Clear filters</a></div>` : ""}
           </div>
         </div>
       </div>
     </div>
+    <div class="directory-mobile-sort"><label for="directorySort">Sort by</label>
+      <select id="directorySort" onchange="setDirectorySort(this.value)">
+      ${sortColumns.map(([key,label]) => ["desc","asc"].map(dir => `<option value="${key}:${dir}" ${key===sortKey&&dir===sortDir?"selected":""}>${label}: ${dir==="desc"?"high to low":"low to high"}</option>`).join("")).join("")}
+      </select>
+    </div>
     <div class="list-table-head">
-      <div>Sportsbook</div>
-      <div class="th-sort ${sortKey==="trust"?"active":""}" onclick="setSort('trust')">Trust Score ${sortKey==="trust"?sortArrowSvg(sortDir):""}</div>
-      <div class="th-sort ${sortKey==="deposits"?"active":""}" onclick="setSort('deposits')">24h Deposits ${sortKey==="deposits"?sortArrowSvg(sortDir):""}</div>
-      <div class="th-sort ${sortKey==="reliability"?"active":""}" onclick="setSort('reliability')">Reliability ${sortKey==="reliability"?sortArrowSvg(sortDir):""}</div>
+      <div>Rank &amp; sportsbook</div>
+      ${sortColumns.map(([key,label]) => `<button type="button" class="th-sort ${sortKey===key?"active":""}" data-directory-sort="${key}" aria-label="${label}${key===sortKey?`, sorted ${sortDir==="desc"?"high to low":"low to high"}`:""}" onclick="setSort('${key}')">${label} ${sortKey===key?sortArrowSvg(sortDir):""}</button>`).join("")}
       <div>Key info</div>
       <div class="sportsbooks-actions-label">Actions</div>
     </div>
@@ -3349,14 +3379,24 @@ function renderList(){
         const g = gradeInfo(op.score);
         const rel = reliabilityInfo(op);
         const winnersPill = WINNERS_WELCOME[op.name] ? "Winners welcome" : null;
-        const pros = winnersPill ? [(op.keyPros||[])[0], winnersPill].filter(Boolean).slice(0,2) : (op.keyPros||[]).slice(0,2);
         const sevCon = severityConTag(op);
         const year = estYearShort(op);
         const url = visitUrl(op);
         const filledBars = rel.score===null ? 0 : Math.round(rel.score/2);
         const sportsTier = sportsTierInfo(op);
         const cryptoCount = op.type === "Betting broker" && Number.isInteger(op.sidebar?.cryptoCount) && op.sidebar.cryptoCount > 0 ? op.sidebar.cryptoCount : null;
-        const scorePercent = typeof op.score === "number" && Number.isFinite(op.score) ? Math.min(100,Math.max(0,op.score*10)) : null;
+        const cryptoPill = cryptoCount ? `${cryptoCount} ${cryptoCount===1?"cryptocurrency":"cryptocurrencies"} accepted` : null;
+        const pros = [...new Set([winnersPill,cryptoPill,...(op.keyPros||[])].filter(Boolean))];
+        const stance = kycStanceOf(op.name);
+        // Keep adverse terms visible. Brokers retain the two explanatory
+        // green tags; KYC remains readable as plain text in those rows.
+        const hasKycPill = stance !== "unclear" && !(sevCon && pros.length) && !(winnersPill && cryptoPill && !sevCon);
+        const tags = [
+          sevCon ? `<span class="mini-tag bad">${cbgEscape(sevCon)}</span>` : "",
+          hasKycPill ? kycTagHtml(op) : "",
+          ...pros.map(p=>`<span class="mini-tag good">${cbgEscape(p)}</span>`)
+        ].filter(Boolean).slice(0,2);
+        const sportsCount = sportsShort(op);
         const overallPosition = (page-1)*pageSize+index+1;
         const lead = page===1 && index===0 && sortKey==="trust" && sortDir==="desc" && !q && !activeFilterCount;
         return `
@@ -3368,34 +3408,29 @@ function renderList(){
               <div class="op-title"><a class="name" href="/sportsbooks/${op.id}">${op.name}</a></div>
               <div class="op-meta">
                 <span>${op.type === "Betting broker" ? "Sportsbook broker" : op.type}</span>
-                ${kycTagHtml(op)}
                 ${year!=="—" ? `<span>Est. ${year}</span>` : ""}
+                ${!hasKycPill && stance!=="unclear" ? `<span>${KYC_STANCE_LABEL[stance]}</span>` : ""}
               </div>
-              <div class="op-tagrow">
-                ${sevCon ? `<span class="mini-tag bad">${sevCon}</span>` : ""}
-                ${pros.map(p => `<span class="mini-tag good">${p}</span>`).join("")}
-                ${cryptoCount ? `<span class="mini-tag good">${cryptoCount} ${cryptoCount===1?"cryptocurrency":"cryptocurrencies"} accepted</span>` : ""}
-              </div>
+              ${tags.length ? `<div class="op-tagrow">${tags.join("")}</div>` : ""}
             </div>
           </div>
           <div class="op-col-score">
-            ${scorePercent===null ? "" : `<svg class="sportsbooks-score-gauge" viewBox="0 0 42 23" aria-hidden="true"><path class="gauge-track" d="M3 20a18 18 0 0 1 36 0"/><path class="gauge-value" d="M3 20a18 18 0 0 1 36 0" pathLength="100" stroke-dasharray="${scorePercent} 100"/></svg>`}
-            <div class="n">${op.score===null?"—":op.score.toFixed(1)}<span style="font-size:13px;font-weight:600;color:var(--ink-muted);">/10</span></div>
+            <div class="directory-mobile-label">Trust Score</div>
+            <div class="n">${Number.isFinite(op.score) ? `${op.score.toFixed(1)}<span>/10</span>` : "—"}</div>
             <div class="l"><span class="grade-pill ${g.cls}">${g.label}</span></div>
           </div>
-          <div class="op-col-deposits">
-            <div class="n">${fmtCompact(op.onchain ? op.onchain.deposits24h : null)}</div>
-            <div class="l">24h deposits</div>
+          <div class="op-col-traffic" data-estimated-visits="${directoryData?.directoryVisits(op.logoDomain) ?? ""}">
+            ${directoryData?.directoryTrafficHtml(op.logoDomain) ?? '<div class="directory-visit-number" aria-label="Monthly visits unavailable">—</div><div class="directory-visit-caption">No traffic data</div>'}
           </div>
-          <div class="op-col-reliability">
+          <div class="op-col-reliability ${rel.cls}">
             <div class="n">${rel.label}</div>
-            <div class="l">${rel.score===null ? "Not yet scored" : "Payout reliability"}</div>
-            <div class="rel-bar">${[0,1,2,3,4].map(i => `<span class="${i<filledBars ? "on "+rel.bar : ""}"></span>`).join("")}</div>
+            ${rel.score===null ? "" : `<div class="rel-bar" aria-hidden="true">${[0,1,2,3,4].map(i => `<span class="${i<filledBars ? "on "+rel.bar : ""}"></span>`).join("")}</div>`}
+            <div class="l">${rel.score===null ? "Payout reliability not scored" : "Payout reliability"}</div>
           </div>
           <div class="op-col-info">
             <div class="ki-row"><span class="ki-label">Min deposit</span><span class="ki-val">${minDepositShort(op)}</span></div>
             <div class="ki-row"><span class="ki-label">Payout time</span><span class="ki-val">${payoutTimeShort(op)}</span></div>
-            <div class="ki-row"><span class="ki-label">Sports range</span><span class="ki-val">${sportsTier.cls ? `<span class="sports-tag ${sportsTier.cls}">${sportsTier.label}</span>` : sportsTier.label}</span></div>
+            <div class="ki-row"><span class="ki-label">Sports</span><span class="ki-val">${sportsCount !== "—" ? cbgEscape(sportsCount) : (sportsTier.cls ? `<span class="sports-tag ${sportsTier.cls}">${sportsTier.label}</span>` : sportsTier.label)}</span></div>
           </div>
           <div class="op-col-actions">
             <a class="btn btn-outline btn-sm" href="/sportsbooks/${op.id}">View profile</a>
@@ -3405,7 +3440,10 @@ function renderList(){
       }).join("") || `<div class="empty-note">No crypto sportsbooks match "${cbgEscape(q)}".</div>`}
     </div>
     ${renderPagination(page, totalPages)}
+    <div class="directory-source">${directoryData ? `<span>Source: <a href="https://www.similarweb.com/" target="_blank" rel="noopener noreferrer">Similarweb ↗</a> · <time datetime="${directoryData.periodId}">${directoryData.period}</time> · Worldwide, whole-domain visits</span><a href="/analytics#traffic-explorer">Website traffic analytics →</a>` : ""}</div>
   `;
+  if(filterWasFocused) view.querySelector(".filter-btn")?.focus();
+  if(sortWasFocused) view.querySelector(`[data-directory-sort="${sortWasFocused}"]`)?.focus();
   if(hadFocus){
     const newSearchEl = document.getElementById("searchBox");
     if(newSearchEl){
