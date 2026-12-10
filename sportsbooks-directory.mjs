@@ -13,10 +13,7 @@ export function directoryTrafficHtml(domain) {
   }
   const combined = combinedTraffic(domain);
   const value = operatorTrafficEstimate(domain);
-  if (combined) {
-    return `<div class="directory-visit-top"><a class="directory-visit-number" href="/sportsbooks/500casino#traffic-by-domain" aria-label="${value} estimated visits in ${period} across two domains; view breakdown">${value}</a></div><div class="directory-visit-caption" title="Sum of domain estimates; overlapping visits may be counted twice">2 domains combined</div>`;
-  }
-  const change = periodId === changePeriodId && Object.hasOwn(monthlyChange, domain) ? monthlyChange[domain] : null;
+  const change = !combined && periodId === changePeriodId && Object.hasOwn(monthlyChange, domain) ? monthlyChange[domain] : null;
   const threshold = change === '>5000';
   const bounded = typeof change === 'number' && Number.isFinite(change) && change > -100;
   const direction = threshold || change > 0 ? 'up' : change < 0 ? 'down' : 'flat';

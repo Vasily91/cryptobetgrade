@@ -292,28 +292,13 @@ export function operatorTrafficEstimate(domain){
   return combinedTraffic(source)?.value ?? estimates[source] ?? null;
 }
 
-function render500DomainTraffic(){
-  const combined = combinedTraffic("500.casino");
-  if (!combined) return "";
-  const {domains, value} = combined;
-  return `<details class="wt-domain-breakdown" id="traffic-by-domain" open>
-    <summary><span>Traffic by domain</span><small>${escapeTrafficText(value)} combined</small></summary>
-    <p>Worldwide · ${escapeTrafficText(period)}. Approximately <strong>${escapeTrafficText(value)}</strong> estimated visits summed across both domains.</p>
-    <table aria-label="500Casino traffic estimates by domain">
-      <thead><tr><th scope="col">Domain</th><th scope="col">Monthly visits</th></tr></thead>
-      <tbody>${domainTrafficRows(domains)}</tbody>
-    </table>
-    <p>Source: Similarweb (linked reports). This sum is not deduplicated and may include overlapping visits. The directory and Analytics count the combined estimate once under 500Casino.</p>
-  </details>`;
-}
-
 export function renderTrafficProfile(domain){
   domain = trafficSourceDomain(domain);
   if (!Object.hasOwn(estimates,domain)) return "";
   const combined=combinedTraffic(domain);
   const value=operatorTrafficEstimate(domain);
   const comparison=combined ? null : monthComparison(domain);
-  return `<aside class="wt-profile wt-feature" aria-label="Website traffic" data-website-traffic-card>
+  return `<aside class="wt-profile wt-feature" aria-label="Website traffic" data-website-traffic-card${combined ? ' id="traffic-by-domain"' : ""}>
     <div class="wt-profile-head">
       <div class="wt-eyebrow"><span class="wt-globe">${globe}</span> Website traffic</div>
       ${combined ? "" : changeBadge(domain)}
@@ -321,13 +306,13 @@ export function renderTrafficProfile(domain){
     <div class="wt-feature-body">
       <div>
         <strong class="wt-value">${escapeTrafficText(value)}</strong>
-        <p class="wt-estimate">${combined ? "Estimated monthly visits across 2 domains" : "Estimated monthly visits"}</p>
+        <p class="wt-estimate">Estimated monthly visits</p>
         <p class="wt-profile-meta"><span>${globe} Worldwide</span><span>${calendar} <time datetime="${periodId}">${period}</time></span></p>
       </div>
       ${comparisonChart(comparison)}
     </div>
     ${combined ? "" : comparisonBar(comparison,value)}
-    ${domain === "bc.game" ? renderBcDomainTraffic() : domain === "500.casino" ? render500DomainTraffic() : ""}
-    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${periodId==="2026-11" ? domain==="razed.com" ? '<span>Checked <time datetime="2026-12-10">Dec 10</time></span>' : '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
+    ${domain === "bc.game" ? renderBcDomainTraffic() : ""}
+    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${combined ? `<a href="${similarwebReport("csgo500.com")}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for csgo500.com">csgo500.com ↗</a>` : ""}${periodId==="2026-11" ? domain==="razed.com" ? '<span>Checked <time datetime="2026-12-10">Dec 10</time></span>' : '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
   </aside>`;
 }
