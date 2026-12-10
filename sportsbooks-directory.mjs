@@ -1,4 +1,4 @@
-import { period, periodId, combinedTraffic, operatorTrafficEstimate, changePeriodId, monthlyChange, visitsNumber, similarwebReport } from './website-traffic.mjs';
+import { period, periodId, combinedTraffic, operatorTrafficEstimate, changePeriodId, monthlyChange, trafficSourceDomain, visitsNumber, similarwebReport } from './website-traffic.mjs';
 
 export { period, periodId };
 export function directoryVisits(domain) {
@@ -7,6 +7,7 @@ export function directoryVisits(domain) {
 
 const formatChange = new Intl.NumberFormat('en-US', {maximumFractionDigits:2});
 export function directoryTrafficHtml(domain) {
+  domain = trafficSourceDomain(domain);
   if (directoryVisits(domain) === null) {
     return '<div class="directory-visit-number" aria-label="Monthly visits unavailable">—</div><div class="directory-visit-caption">No traffic data</div>';
   }
