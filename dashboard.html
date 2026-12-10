@@ -3678,7 +3678,10 @@ function renderDetail(id){
         ${detailTab==="overview" ? renderOverviewTab(op, id, editing, {keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon}) : ""}
         ${detailTab==="complaints" ? renderComplaintsTab(op, id) : ""}
         ${detailTab==="reviews" ? renderReviewsTab(op, id) : ""}
-        ${detailTab==="analytics" ? renderAnalyticsTab(op, id, editing) : ""}
+        ${detailTab==="analytics" ? `
+          ${!editing ? `<div class="wt-profile-analytics" data-analytics-traffic-domain="${escAttr(op.logoDomain || "")}"></div>` : ""}
+          ${renderAnalyticsTab(op, id, editing)}
+        ` : ""}
       </div>
     </div>
   `;
