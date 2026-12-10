@@ -13,6 +13,10 @@ export const estimates = Object.freeze({
   "duelbits.com": "404.8K",
   "winna.com": "999.3K",
   "razed.com": "231K",
+  "reybets.com": "2.8M",
+  "melbet.com": "814.6K",
+  "cryptorino.io": "324K",
+  "jasino.com": "150.4K",
   "thrill.com": "1.7M",
   "bets.io": "95.3K",
   "cloudbet.com": "387.4K",
@@ -113,6 +117,10 @@ export const monthlyChange = Object.freeze({
   "rainbet.com": 1.39,
   "rakebit.com": -49.17,
   "razed.com": 12.7,
+  "reybets.com": 104.1,
+  "melbet.com": -28.69,
+  "cryptorino.io": 14.9,
+  "jasino.com": -81.54,
   "riobet.com": 55.68,
   "rollbit.com": -7.17,
   "roobet.com": -17.86,
@@ -144,7 +152,8 @@ export function escapeTrafficText(value){
 }
 
 // Resolve verified report domains separately from existing operator/logo keys.
-const reportDomains = Object.freeze({ "razedcasino.com": "razed.com" });
+const reportDomains = Object.freeze({ "razedcasino.com": "razed.com", "cryptorino.com": "cryptorino.io" });
+const checkedDec10 = new Set(["razed.com", "reybets.com", "melbet.com", "cryptorino.io", "jasino.com"]);
 
 export function trafficSourceDomain(domain){
   return Object.hasOwn(reportDomains, domain) ? reportDomains[domain] : domain;
@@ -313,6 +322,6 @@ export function renderTrafficProfile(domain){
     </div>
     ${combined ? "" : comparisonBar(comparison,value)}
     ${domain === "bc.game" ? renderBcDomainTraffic() : ""}
-    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${combined ? `<a href="${similarwebReport("csgo500.com")}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for csgo500.com">csgo500.com ↗</a>` : ""}${periodId==="2026-11" ? domain==="razed.com" ? '<span>Checked <time datetime="2026-12-10">Dec 10</time></span>' : '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
+    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${combined ? `<a href="${similarwebReport("csgo500.com")}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for csgo500.com">csgo500.com ↗</a>` : ""}${periodId==="2026-11" ? checkedDec10.has(domain) ? '<span>Checked <time datetime="2026-12-10">Dec 10</time></span>' : '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
   </aside>`;
 }
