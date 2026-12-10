@@ -1,16 +1,16 @@
 import { readFileSync, writeFileSync } from "node:fs";
-import { monthlyChange, changePeriodId, combinedTraffic, operatorTrafficEstimate, estimates, escapeTrafficText as esc, period, periodId, similarwebReport, visitsNumber } from "../website-traffic.mjs";
+import { monthlyChange, changePeriodId, combinedTraffic, operatorTrafficEstimate, estimates, escapeTrafficText as esc, period, periodId, similarwebReport, trafficSourceDomain, visitsNumber } from "../website-traffic.mjs";
 
 const { operators } = JSON.parse(readFileSync(new URL("../data.json",import.meta.url),"utf8"));
 const analytics = new URL("../analytics.html",import.meta.url);
 const file = readFileSync(analytics, "utf8");
 const literal = /    <!-- website-traffic:start -->[\s\S]*?    <!-- website-traffic:end -->/;
 if (!literal.test(file)) throw new Error("Cannot locate Analytics traffic markers");
-const validDomains = new Set(operators.map(o=>o.logoDomain));
+const validDomains = new Set(operators.map(o=>trafficSourceDomain(o.logoDomain)));
 for (const [domain, value] of Object.entries(estimates)){
   if (!validDomains.has(domain) || visitsNumber(value) === null) throw new Error("Invalid traffic entry: " + domain);
 }
-const rows = operators.map(o => ({...o, value:operatorTrafficEstimate(o.logoDomain), combined:combinedTraffic(o.logoDomain)}));
+const rows = operators.map(o => ({...o, sourceDomain:trafficSourceDomain(o.logoDomain), value:operatorTrafficEstimate(o.logoDomain), combined:combinedTraffic(o.logoDomain)}));
 rows.sort((a,b)=>(visitsNumber(b.value)??-1)-(visitsNumber(a.value)??-1) || a.name.localeCompare(b.name));
 const ranks = new Map(rows.filter(o=>o.value!==null).map((o,i)=>[o.id,i+1]));
 const covered = ranks.size, total = rows.reduce((sum,o)=>sum+(visitsNumber(o.value) ?? 0),0);
@@ -51,14 +51,14 @@ function rowChange(domain){
 }
 
 const rendered = rows.map(o=>{
-  const amount=visitsNumber(o.value), c=amount===null||o.combined?null:rowChange(o.logoDomain);
+  const amount=visitsNumber(o.value), c=amount===null||o.combined?null:rowChange(o.sourceDomain);
   const share=amount===null||!total?0:amount/total*100, rank=ranks.get(o.id);
-  return `          <tr data-name="${esc([o.name.toLowerCase(), ...(o.combined ? o.combined.domains.slice(1).map(([domain])=>domain) : [])].join(" "))}" data-domain="${esc(o.logoDomain.toLowerCase())}" data-visits="${amount ?? ""}">
+  return `          <tr data-name="${esc([o.name.toLowerCase(), ...(o.combined ? o.combined.domains.slice(1).map(([domain])=>domain) : [])].join(" "))}" data-domain="${esc(o.sourceDomain.toLowerCase())}" data-visits="${amount ?? ""}">
             <td class="wt-rank">${rank?String(rank).padStart(2,"0"):"—"}</td>
-            <td><a class="wt-operator" href="/sportsbooks/${encodeURIComponent(o.id)}">${logo(o)}<span class="wt-operator-title"><b>${esc(o.name)}</b><small>${esc(o.logoDomain)}</small></span></a></td>
+            <td><a class="wt-operator" href="/sportsbooks/${encodeURIComponent(o.id)}">${logo(o)}<span class="wt-operator-title"><b>${esc(o.name)}</b><small>${esc(o.sourceDomain)}</small></span></a></td>
             <td class="wt-visits">${amount===null?'<span class="wt-none" aria-label="Not available">—</span>':`<strong>${esc(o.value)}</strong>${o.combined ? `<small><a href="/sportsbooks/${encodeURIComponent(o.id)}#traffic-by-domain" title="Sum of domain estimates; overlapping visits may be counted twice">2 domains combined</a></small>` : c?.badge ?? ""}`}</td>
             <td class="wt-share-cell">${amount===null?'<span class="wt-none">—</span>':`<div class="wt-row-share">${c?.line||'<span class="wt-row-line-placeholder" aria-hidden="true"></span>'}<div><b>${share<0.1&&share>0?"&lt;0.1":formatShare.format(share)}%</b><div class="wt-share-track" aria-hidden="true"><i style="width:${share.toFixed(3)}%"></i></div></div></div>`}</td>
-            <td class="wt-report">${amount===null?'<span class="wt-none">Not available</span>':`<a href="${similarwebReport(o.logoDomain)}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for ${esc(o.logoDomain)}">View report ↗</a>`}</td>
+            <td class="wt-report">${amount===null?'<span class="wt-none">Not available</span>':`<a href="${similarwebReport(o.logoDomain)}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for ${esc(o.sourceDomain)}">View report ↗</a>`}</td>
           </tr>`;
 }).join("\n");
 const heroMarker = /<!-- traffic-hero:start -->[\s\S]*?<!-- traffic-hero:end -->/;

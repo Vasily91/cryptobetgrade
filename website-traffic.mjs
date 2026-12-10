@@ -12,6 +12,7 @@ export const estimates = Object.freeze({
   "gamdom.com": "1.7M",
   "duelbits.com": "404.8K",
   "winna.com": "999.3K",
+  "razed.com": "231K",
   "thrill.com": "1.7M",
   "bets.io": "95.3K",
   "cloudbet.com": "387.4K",
@@ -111,6 +112,7 @@ export const monthlyChange = Object.freeze({
   "qzino.com": 25.32,
   "rainbet.com": 1.39,
   "rakebit.com": -49.17,
+  "razed.com": 12.7,
   "riobet.com": 55.68,
   "rollbit.com": -7.17,
   "roobet.com": -17.86,
@@ -141,8 +143,15 @@ export function escapeTrafficText(value){
   return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 }
 
+// Resolve verified report domains separately from existing operator/logo keys.
+const reportDomains = Object.freeze({ "razedcasino.com": "razed.com" });
+
+export function trafficSourceDomain(domain){
+  return Object.hasOwn(reportDomains, domain) ? reportDomains[domain] : domain;
+}
+
 export function similarwebReport(domain){
-  return "https://www.similarweb.com/website/" + encodeURIComponent(domain) + "/";
+  return "https://www.similarweb.com/website/" + encodeURIComponent(trafficSourceDomain(domain)) + "/";
 }
 
 export function visitsNumber(value){
@@ -279,7 +288,8 @@ export function combinedTraffic(domain){
 }
 
 export function operatorTrafficEstimate(domain){
-  return combinedTraffic(domain)?.value ?? estimates[domain] ?? null;
+  const source = trafficSourceDomain(domain);
+  return combinedTraffic(source)?.value ?? estimates[source] ?? null;
 }
 
 function render500DomainTraffic(){
@@ -298,6 +308,7 @@ function render500DomainTraffic(){
 }
 
 export function renderTrafficProfile(domain){
+  domain = trafficSourceDomain(domain);
   if (!Object.hasOwn(estimates,domain)) return "";
   const combined=combinedTraffic(domain);
   const value=operatorTrafficEstimate(domain);
@@ -317,6 +328,6 @@ export function renderTrafficProfile(domain){
     </div>
     ${combined ? "" : comparisonBar(comparison,value)}
     ${domain === "bc.game" ? renderBcDomainTraffic() : domain === "500.casino" ? render500DomainTraffic() : ""}
-    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${periodId==="2026-11" ? '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
+    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${periodId==="2026-11" ? domain==="razed.com" ? '<span>Checked <time datetime="2026-12-10">Dec 10</time></span>' : '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
   </aside>`;
 }
