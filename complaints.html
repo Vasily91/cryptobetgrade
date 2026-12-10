@@ -631,6 +631,14 @@ html[data-theme="dark"] .complaints-main .ct-title{color:var(--ink)!important}
 .complaints-main .explorer-footnote p{font-size:10.5px!important}
 .complaints-main .cbg-card-title b,.complaints-main .complaints-cta h2{font-size:14px!important}
 .complaints-main .complaints-cta p{font-size:11px!important}
+/* Keep the closely packed sidebar as readable as the complaint table. */
+.complaints-main .cbg-side .rank-head b{font-size:15px;line-height:1.3}
+.complaints-main .cbg-side .rank-head span{font-size:10px}
+.complaints-main .cbg-side .rank-row{grid-template-columns:20px minmax(0,1fr) max-content!important}
+.complaints-main .cbg-side .rank-name>b{font-size:13px!important;white-space:normal;overflow-wrap:anywhere}
+.complaints-main .cbg-side .rank-value b{font-size:14px!important}
+.complaints-main .cbg-side :is(.rank-num,.rank-value small){font-size:11px!important}
+html[data-theme="dark"] .complaints-main .cbg-side :is(.rank-head span,.rank-num,.rank-value small){color:var(--ink-2)!important}
 @media(max-width:700px){
   .page-hero h1{font-size:31px!important}
   .complaints-main .stat-tile .stat-value{font-size:23px!important}

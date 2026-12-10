@@ -56,7 +56,7 @@ const rendered = rows.map(o=>{
   return `          <tr data-name="${esc([o.name.toLowerCase(), ...(o.combined ? o.combined.domains.slice(1).map(([domain])=>domain) : [])].join(" "))}" data-domain="${esc(o.sourceDomain.toLowerCase())}" data-visits="${amount ?? ""}">
             <td class="wt-rank">${rank?String(rank).padStart(2,"0"):"—"}</td>
             <td><a class="wt-operator" href="/sportsbooks/${encodeURIComponent(o.id)}">${logo(o)}<span class="wt-operator-title"><b>${esc(o.name)}</b><small>${esc(o.sourceDomain)}</small></span></a></td>
-            <td class="wt-visits">${amount===null?'<span class="wt-none" aria-label="Not available">—</span>':`<strong>${esc(o.value)}</strong>${o.combined ? `<small><a href="/sportsbooks/${encodeURIComponent(o.id)}#traffic-by-domain" title="Sum of domain estimates; overlapping visits may be counted twice">2 domains combined</a></small>` : c?.badge ?? ""}`}</td>
+            <td class="wt-visits">${amount===null?'<span class="wt-none" aria-label="Not available">—</span>':`<strong>${esc(o.value)}</strong>${c?.badge ?? ""}`}</td>
             <td class="wt-share-cell">${amount===null?'<span class="wt-none">—</span>':`<div class="wt-row-share">${c?.line||'<span class="wt-row-line-placeholder" aria-hidden="true"></span>'}<div><b>${share<0.1&&share>0?"&lt;0.1":formatShare.format(share)}%</b><div class="wt-share-track" aria-hidden="true"><i style="width:${share.toFixed(3)}%"></i></div></div></div>`}</td>
             <td class="wt-report">${amount===null?'<span class="wt-none">Not available</span>':`<a href="${similarwebReport(o.logoDomain)}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for ${esc(o.sourceDomain)}">View report ↗</a>`}</td>
           </tr>`;
@@ -117,7 +117,7 @@ ${rendered}
       </div>
       <p class="wt-empty" hidden>No matching operators.</p>
       <div class="wt-board-footer">
-        <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a> · ${esc(period)}<br>Share is of visits to domains with estimates. ${rows.some(o=>o.combined) ? "Combined estimates can count overlapping visits. " : ""}Missing data does not mean zero.</p>
+        <p class="wt-source"><a href="https://www.similarweb.com/website/" target="_blank" rel="noopener noreferrer">Source: Similarweb ↗</a> · ${esc(period)}<br>Share is of visits to domains with estimates. Domain estimates can include repeat visits. Missing data does not mean zero.</p>
         <div class="wt-pager" aria-label="Website traffic pages" hidden>
           <button type="button" data-page="prev">Prev</button><span class="wt-page-status" aria-live="polite"></span><button type="button" data-page="next">Next</button>
         </div>
