@@ -235,7 +235,7 @@ const bcMirrors = Object.freeze({
 });
 const bcLocalSites = Object.freeze({ "bcgame.mx": "22.7M", "bcbet.ng": null });
 
-function bcTrafficRows(entries){
+function domainTrafficRows(entries){
   return entries.map(([domain,value]) => `<tr data-traffic-domain-row="${escapeTrafficText(domain)}">
     <th scope="row">${value ? `<a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for ${escapeTrafficText(domain)}">${escapeTrafficText(domain)} ↗</a>` : escapeTrafficText(domain)}</th>
     <td>${value ? `<strong>${escapeTrafficText(value)}</strong>` : '<span>No verified estimate</span>'}</td>
@@ -252,14 +252,38 @@ function renderBcDomainTraffic(){
     <p>Worldwide · ${bcMirrorPeriod}. About <strong>${rounded}</strong> visits summed across the ${measured.length} measured mirrors, excluding the main domain and local operations.</p>
     <table aria-label="BC.GAME mirror traffic estimates">
       <thead><tr><th scope="col">Mirror</th><th scope="col">Monthly visits</th></tr></thead>
-      <tbody>${bcTrafficRows(mirrors)}</tbody>
+      <tbody>${domainTrafficRows(mirrors)}</tbody>
     </table>
     <table aria-label="Separately operated BC.GAME sites">
       <thead><tr><th scope="col">Local operation</th><th scope="col">Monthly visits</th></tr></thead>
-      <tbody>${bcTrafficRows(Object.entries(bcLocalSites))}</tbody>
+      <tbody>${domainTrafficRows(Object.entries(bcLocalSites))}</tbody>
     </table>
     <p>Source: Similarweb (linked reports). Estimates count whole-domain visits, not individual users or sportsbook visits. The same visitor or redirect can appear on multiple domains.</p>
     <p>Domain references: <a href="https://help.bc.support/en/articles/10751982-official-mirrors" target="_blank" rel="noopener noreferrer">BC.GAME Help Center</a>, <a href="https://anjouangaming.com/license-register/?search=bc.game" target="_blank" rel="noopener noreferrer">Anjouan register</a> and <a href="https://bc.game/licenses" target="_blank" rel="noopener noreferrer">operator disclosures</a>.</p>
+  </details>`;
+}
+
+
+// Legacy alternate domain is shown on the operator profile only. Keep the
+// canonical-domain estimate as the catalogue and market-wide comparison basis.
+const csgo500PeriodId = "2026-11";
+const csgo500Visits = "333.1K";
+
+function render500DomainTraffic(){
+  if (periodId !== csgo500PeriodId) return "";
+  const domains = [["500.casino", estimates["500.casino"]], ["csgo500.com", csgo500Visits]];
+  const numbers = domains.map(([, value]) => visitsNumber(value));
+  if (numbers.some(value => value === null)) return "";
+  const combined = new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2})
+    .format(numbers.reduce((sum,value) => sum + value, 0));
+  return `<details class="wt-domain-breakdown" id="traffic-by-domain" open>
+    <summary><span>Traffic by domain</span><small>${escapeTrafficText(combined)} combined</small></summary>
+    <p>Worldwide · ${escapeTrafficText(period)}. Approximately <strong>${escapeTrafficText(combined)}</strong> estimated visits summed across both domains.</p>
+    <table aria-label="500Casino traffic estimates by domain">
+      <thead><tr><th scope="col">Domain</th><th scope="col">Monthly visits</th></tr></thead>
+      <tbody>${domainTrafficRows(domains)}</tbody>
+    </table>
+    <p>Source: Similarweb (linked reports). This sum is not deduplicated and may include overlapping visits. The main figure and rankings use 500.casino only.</p>
   </details>`;
 }
 
@@ -280,7 +304,7 @@ export function renderTrafficProfile(domain){
       ${comparisonChart(comparison)}
     </div>
     ${comparisonBar(comparison,estimates[domain])}
-    ${domain === "bc.game" ? renderBcDomainTraffic() : ""}
+    ${domain === "bc.game" ? renderBcDomainTraffic() : domain === "500.casino" ? render500DomainTraffic() : ""}
     <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${periodId==="2026-11" ? '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
   </aside>`;
 }
