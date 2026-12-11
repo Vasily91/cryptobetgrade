@@ -228,6 +228,7 @@
   .arb-warning .arb-tooltip{display:none;position:absolute;top:calc(100% + 8px);left:0;width:340px;max-width:80vw;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px rgba(11,11,11,0.14);z-index:20;font-size:12px;color:var(--ink-2);line-height:1.55;font-weight:400;white-space:normal;}
   .arb-warning:hover .arb-tooltip,.arb-warning:focus-within .arb-tooltip{display:block;}
   .good-warning{position:relative;display:inline-flex;align-items:center;gap:7px;background:var(--good-bg);border:1px solid #b7e6a8;border-radius:999px;padding:7px 14px 7px 12px;cursor:default;}
+  a.good-warning{text-decoration:none;cursor:pointer;}
   .good-warning svg{flex:none;width:16px;height:16px;color:var(--good);}
   .good-warning .h{font-weight:700;font-size:12.5px;color:var(--good-ink);}
   .good-warning .arb-tooltip{display:none;position:absolute;top:calc(100% + 8px);left:0;width:340px;max-width:80vw;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;box-shadow:0 10px 30px rgba(11,11,11,0.14);z-index:20;font-size:12px;color:var(--ink-2);line-height:1.55;font-weight:400;white-space:normal;}
@@ -2139,6 +2140,41 @@ const ARBITRAGE_VOID_ONLY = {
 // (e.g. "17+ cryptocurrencies accepted", "Sportsbook powered by BetBy").
 // Caveats/nuance and full sourcing detail belong in the prose fields
 // elsewhere on the profile, not in these pills.
+// Verified operator guidance. VPN use is not permission to bypass eligibility rules.
+const VPN_POLICY = Object.freeze({
+  "razed": [
+    "https://www.razed.com/nz/blog/bitcoin-casino-australia/",
+    "Razed describes itself as VPN-friendly. Only where you are eligible to play."
+  ],
+  "betpanda": [
+    "https://blog.betpandacasino.io/binance-crypto-betting-sites/",
+    "Betpanda describes its platform as VPN-friendly. Do not bypass country restrictions."
+  ],
+  "rakebit": [
+    "https://rakebit.com/sports/",
+    "Rakebit describes its sportsbook as VPN-friendly. Do not bypass country restrictions or use a VPN for bonuses."
+  ],
+  "bc-game": [
+    "https://bc.game/help/terms-service",
+    "VPN use is not automatically prohibited. Do not misrepresent your location or bypass any restrictions."
+  ],
+  "wild-io": [
+    "https://help.wild.io/en/articles/6721425-can-i-use-a-vpn",
+    "Wild.io accepts VPN use. Restricted-country terms still apply."
+  ],
+  "trustdice": [
+    "https://trustdice.win/vpn-casino",
+    "Trust Dice says it allows VPN use. Only where you are eligible to play."
+  ],
+  "duelbits": [
+    "https://help.duelbits.com/en/articles/17130535-account-security-best-practices-on-duelbits",
+    "For privacy only, with the VPN set to the permitted country you are actually in."
+  ],
+  "sportbet-one": [
+    "https://sportbet.one/blog/best-no-kyc-crypto-casino-sites-play-without-extra-verification/",
+    "Sportbet.one describes itself as VPN-friendly. Do not bypass country restrictions."
+  ]
+});
 const KEY_PROS = {
   "Gamba": ["Sportsbook powered by BetBy", "Crypto wallet balances"],
   "Kings Game": ["8,000+ games","Wide crypto support","Rakeback and VIP program","Sportsbook powered by BetBy"],
@@ -3436,11 +3472,13 @@ function renderList(){
         const cryptoPill = cryptoCount ? `${cryptoCount} ${cryptoCount===1?"cryptocurrency":"cryptocurrencies"} accepted` : null;
         const pros = [...new Set([winnersPill,cryptoPill,...(op.keyPros||[])].filter(Boolean))];
         const stance = kycStanceOf(op.name);
+        const vpn = VPN_POLICY[op.id];
         // Keep adverse terms visible. Brokers retain the two explanatory
         // green tags; KYC remains readable as plain text in those rows.
-        const hasKycPill = stance !== "unclear" && !(sevCon && pros.length) && !(winnersPill && cryptoPill && !sevCon);
+        const hasKycPill = !vpn && stance !== "unclear" && !(sevCon && pros.length) && !(winnersPill && cryptoPill && !sevCon);
         const tags = [
           sevCon ? `<span class="mini-tag bad">${cbgEscape(sevCon)}</span>` : "",
+          vpn ? `<span class="mini-tag good" title="${cbgEscape(vpn[1])}">VPN allowed</span>` : "",
           hasKycPill ? kycTagHtml(op) : "",
           ...pros.map(p=>`<span class="mini-tag good">${cbgEscape(p)}</span>`)
         ].filter(Boolean).slice(0,2);
@@ -3515,6 +3553,7 @@ function renderDetail(id){
   };
 
   const keyPros = op.keyPros || [];
+    const vpnPolicy = VPN_POLICY[op.id];
   const keyCons = op.keyCons || [];
   const checklist = op.checklist || [];
   const sidebar = op.sidebar || {license:"",launched:"",welcomeBonus:"",minDeposit:"",cryptocurrencies:""};
@@ -3596,8 +3635,9 @@ function renderDetail(id){
         </div>
       ` : ""}
 
-      ${(hasRedRow || ARBITRAGE_VOID_ONLY[op.name] || hasGreenRow || keyPros.length) ? `
+      ${(hasRedRow || ARBITRAGE_VOID_ONLY[op.name] || hasGreenRow || keyPros.length || vpnPolicy) ? `
         <div class="warning-row">
+          ${vpnPolicy ? `<a class="good-warning" href="${cbgEscape(vpnPolicy[0])}" target="_blank" rel="noopener noreferrer" title="${cbgEscape(vpnPolicy[1])}">${checkIcon}<span class="h">VPN allowed</span></a>` : ""}
           ${ARBITRAGE_CLAUSE[op.name] ? `
             <div class="arb-warning" tabindex="0">
               ${xIcon}
