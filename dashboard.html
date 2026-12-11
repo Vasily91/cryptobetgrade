@@ -2677,6 +2677,7 @@ const LOGO_OVERRIDES = {
 // the plain domain when present. Only operators with a supplied link are set;
 // everyone else falls back to their bare domain (see visitUrl()).
 const AFFILIATE_URLS = {
+  "NV Casino": "https://getnvpartnerspromo.com/l/6b1befe39b362d79300bdba2",
   "Flush.com": "https://flush.com/?TDDO4F",
   "1win": "https://r1wqqtz.com/?open=register&p=2437",
   "Sportmarket": "https://www.sportmarket.com/?affiliateid=434",
@@ -3905,7 +3906,7 @@ function renderOverviewTab(op, id, editing, ctx){
                 ["cryptocurrencies","Cryptocurrencies", sidebar.cryptocurrencies, `<circle cx="8" cy="10" r="5"/><circle cx="15" cy="14" r="5"/>`]
               ].map(([key,label,val,path]) => {
                 if(key==="website"){
-                  const website = visitUrl(op);
+                  const website = op.id === "nv-casino" ? "https://nv.casino" : visitUrl(op);
                   const sponsored = website && website === op.affiliateUrl;
                   return `
                   <div class="sidebar-row">
