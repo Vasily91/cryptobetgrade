@@ -147,6 +147,7 @@
   <url><loc>https://cryptobetgrade.com/complaints/betpanda-13000-usd-winnings-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/betpanda-500-usd-winnings-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/betpanda-1697-usd-balance-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/betpanda-43-balance-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/gamdom</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/gamdom/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/gamdom/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -375,6 +376,11 @@
   <url><loc>https://cryptobetgrade.com/sportsbooks/1win</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/1win/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/1win/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/1win-3500-usdt-sportsbook-account-closed-withdrawal-blocked-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/1win-420000-sportsbook-account-closed-withdrawal-blocked-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/1win-1550-sportsbook-account-closed-withdrawal-blocked-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/1win-1714-usdt-sportsbook-account-closed-withdrawal-blocked-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/1win-4300-usdt-sportsbook-account-closed-withdrawal-blocked-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/1win-230000-withdrawal-delay-speed-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/1win-3614-usd-bets-voided</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/1win-6777-bets-voided</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -837,6 +843,23 @@
   <url><loc>https://cryptobetgrade.com/sportsbooks/jasino/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/jasino/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://cryptobetgrade.com/complaints/jasino-10000-usdt-withdrawal-withheld-pending-betting-integrity-review</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/epicbet</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/epicbet/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/epicbet/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/epicbet-6500-usd-account-closed</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/epicbet-5000-eur-account-closed</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/epicbet-280-usd-account-closed</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/betlabel</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/betlabel/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/betlabel/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/betlabel-110-usd-withdrawal-withheld-pending-verification-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/betlabel-396-eur-bonus-terms-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/betlabel-2400-eur-withdrawal-withheld-pending-verification-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/pinnacle</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/pinnacle/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/sportsbooks/pinnacle/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/pinnacle-20954-usdt-winnings-confiscated</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://cryptobetgrade.com/complaints/pinnacle-1400-usdt-withdrawal-delay-speed-dispute</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/sweatbet</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/sweatbet/reviews</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
   <url><loc>https://cryptobetgrade.com/sportsbooks/sweatbet/complaints</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
