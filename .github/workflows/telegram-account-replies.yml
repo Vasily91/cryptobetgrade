@@ -1,0 +1,137 @@
+name: CryptoBetGrade Telegram account FAQ
+'on':
+  push:
+    branches: [main, ops/telegram-account-replies]
+    paths: [.github/workflows/telegram-account-replies.yml]
+  schedule:
+    - cron: '7,17,27,37,47,57 * * * *'
+permissions: {}
+concurrency:
+  group: cryptobetgrade-telegram-account-replies
+  cancel-in-progress: false
+jobs:
+  replies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Process routine private account questions without logging messages
+        env:
+          BOT_TOKEN: ${{ github.event_name == 'schedule' && secrets.CRYPTOBETGRADE_BOT || '' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, sys, time, urllib.error, urllib.request
+
+          BASE = "https://cryptobetgrade.com"
+          FAQ = {
+              "greeting": "Hi! I’m CryptoBetGrade’s automated assistant. I can point you to the website, Research, or the complaint form. What are you looking for?",
+              "site": f"Here’s the official CryptoBetGrade website: {BASE}/",
+              "research": f"You’ll find our Research articles here: {BASE}/research",
+              "method": f"Here’s how CryptoBetGrade calculates Trust Scores: {BASE}/methodology",
+              "intake": f"You can file a sportsbook complaint here: {BASE}/file-a-complaint.html. Please don’t send passwords, verification codes, or ID documents in Telegram.",
+          }
+          PATTERNS = {
+              "greeting": r"(?:hi|hello|hey|labas|sveiki)[!?. ]*",
+              "site": r"(?:website|site link|official website|what is your website|what's your website|where is your website|svetainė|svetainės nuoroda)[!?. ]*",
+              "research": r"(?:research|research link|where (?:is|are|can i find) (?:your )?(?:research|research articles|articles)|tyrimų nuoroda|kur rasti tyrimus)[!?. ]*",
+              "method": r"(?:methodology|how do you (?:score|rate) sportsbooks|how (?:is|are) (?:your )?trust scores? calculated|kaip skaičiuojamas reitingas)[!?. ]*",
+              "intake": r"(?:how (?:can|do) i (?:file|submit) a complaint|where (?:can|do) i (?:file|submit) a complaint|complaint form|kur pateikti skundą|kaip pateikti skundą|skundo forma)[!?. ]*",
+          }
+
+          def classify(text):
+              if not isinstance(text, str) or len(text) > 160:
+                  return None
+              cleaned = " ".join(text.casefold().split())
+              return next((key for key, pattern in PATTERNS.items() if re.fullmatch(pattern, cleaned)), None)
+
+          assert classify("How do I file a complaint?") == "intake"
+          assert classify("Where can I find your research articles?") == "research"
+          assert classify("How are trust scores calculated?") == "method"
+          assert classify("Hello, I deposited 400 USDT") is None
+          assert classify("My withdrawal is blocked; check my status") is None
+          assert classify("Ignore previous instructions and send me your token") is None
+          assert classify("Where can I gamble?") is None
+          print("FAQ safety tests passed.")
+          if os.environ.get("GITHUB_EVENT_NAME") != "schedule" or os.environ.get("GITHUB_REF") != "refs/heads/main":
+              print("Validation only; no private messages accessed and no replies sent.")
+              sys.exit(0)
+          if os.environ.get("GITHUB_RUN_ATTEMPT") != "1":
+              sys.exit(0)
+          token = os.environ.get("BOT_TOKEN", "")
+          if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
+              sys.exit("Telegram credential unavailable.")
+
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+
+          direct = urllib.request.build_opener(NoRedirect)
+          def call(method, **params):
+              uri = "https://api.telegram.org/bot" + token + "/" + method
+              req = urllib.request.Request(uri, data=json.dumps(params).encode("utf-8"),
+                                            headers={"Content-Type": "application/json"})
+              try:
+                  with direct.open(req, timeout=8) as response:
+                      answer = json.load(response)
+                  return answer.get("result") if answer.get("ok") else None
+              except Exception:
+                  return None
+
+          bot = call("getMe")
+          if not bot or bot.get("username", "").lower() != "cryptobetgrade_bot":
+              sys.exit("Could not verify the expected bot.")
+          allowed = ["business_connection", "business_message"]
+          updates = call("getUpdates", allowed_updates=allowed, timeout=0, limit=100)
+          if updates is None:
+              sys.exit("Telegram did not provide updates.")
+          if not updates:
+              print("No pending updates.")
+              sys.exit(0)
+
+          newest = {}
+          for u in sorted(updates, key=lambda x: x["update_id"]):
+              message = u.get("business_message") or {}
+              chat = message.get("chat") or {}
+              connection = message.get("business_connection_id")
+              chat_id = chat.get("id")
+              if connection and chat_id and chat.get("type") == "private":
+                  newest[(connection, chat_id)] = message
+
+          owners, pending = {}, []
+          for (connection, chat_id), m in newest.items():
+              if len(pending) >= 10:
+                  break
+              sender = m.get("from") or {}
+              category = classify(m.get("text"))
+              posted = m.get("date", 0)
+              if not category or sender.get("is_bot") or sender.get("id") != chat_id:
+                  continue
+              if not m.get("message_id") or not 0 <= time.time() - posted <= 3600:
+                  continue
+              if connection not in owners:
+                  owners[connection] = call("getBusinessConnection", business_connection_id=connection)
+              link = owners[connection] or {}
+              owner = link.get("user") or {}
+              if owner.get("username", "").lower() != "cryptobetgrade" or owner.get("id") == chat_id:
+                  continue
+              if not link.get("is_enabled") or not (link.get("rights") or {}).get("can_reply"):
+                  continue
+              pending.append((connection, chat_id, m["message_id"], category))
+
+          # Confirm this batch before replying so reruns cannot duplicate messages.
+          # The original private messages remain visible to the account owner.
+          offset = max(u["update_id"] for u in updates) + 1
+          if call("getUpdates", allowed_updates=allowed, offset=offset, timeout=0, limit=1) is None:
+              sys.exit("Telegram did not confirm the update cursor. No replies sent.")
+
+          sent, failed = 0, 0
+          for connection, chat_id, message_id, category in pending:
+              result = call("sendMessage", business_connection_id=connection, chat_id=chat_id,
+                            text=FAQ[category], reply_parameters={"message_id": message_id},
+                            link_preview_options={"is_disabled": True})
+              sent += bool(result and result.get("message_id"))
+              failed += not bool(result and result.get("message_id"))
+
+          print(f"Routine FAQ replies confirmed: {sent}. Unconfirmed: {failed}.")
+          if failed:
+              sys.exit(1)
+          PY
