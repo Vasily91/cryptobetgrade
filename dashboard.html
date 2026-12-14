@@ -205,6 +205,8 @@
 
   /* DETAIL */
   .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--brand-dark);font-weight:700;font-size:13.5px;text-decoration:none;cursor:pointer;margin-bottom:18px;}
+  .complaint-route-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 18px;}
+  .complaint-route-links .back-link{margin:0;}
   .detail-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px;max-width:1080px;margin:0 auto;box-shadow:0 10px 30px rgba(11,11,11,0.05);}
   .detail-head{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;margin-bottom:24px;}
   .detail-logo-wrap{display:flex;gap:18px;align-items:flex-start;}
@@ -3992,7 +3994,7 @@ function renderOverviewTab(op, id, editing, ctx){
 
 /* ---- COMPLAINTS TAB ---- */
 function renderComplaintsTab(op, id){
-  if(activeCommunityComplaintId) return renderCommunityComplaintDetail(id, activeCommunityComplaintId);
+  if(activeCommunityComplaintId) return renderCommunityComplaintDetail(op, id, activeCommunityComplaintId);
   if(activeComplaintId){
     const c = op.complaints.find(x => x.id === activeComplaintId);
     if(c) return renderComplaintDetail(op, id, c);
@@ -4104,6 +4106,15 @@ function overviewComplaintsPreviewHtml(op, id){
         </div>
   `;
 }
+function complaintRouteLinks(id, name){
+  const href = "/sportsbooks/" + encodeURIComponent(id);
+  const label = cbgEscape(name);
+  return `<div class="complaint-route-links" role="navigation" aria-label="Related sportsbook pages">
+    <a class="back-link" href="${href}/complaints">← ${label} complaints</a>
+    <a class="back-link" href="${href}">${label} review</a>
+  </div>`;
+}
+
 function renderComplaintDetail(op, id, c){
   const meta = complaintStatusMeta(c.status);
   const priorityInfo = {
@@ -4115,7 +4126,7 @@ function renderComplaintDetail(op, id, c){
     : meta.cls === "good" ? "This case reached a resolution."
     : "This case was closed without a clear resolution either way.");
   return `
-      <span class="back-link" onclick="backToComplaints('${id}')">← Back to all complaints</span>
+      ${complaintRouteLinks(id, op.name)}
       <div class="complaint-detail-grid">
         <div class="complaint-detail-card">
           <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
@@ -4164,9 +4175,9 @@ function renderComplaintDetail(op, id, c){
 // renderComplaintDetail fills for curated complaints); the real content is
 // filled in async by cbgLoadCommunityDetail right after, since (unlike the
 // curated case) it isn't already in memory.
-function renderCommunityComplaintDetail(id, complaintId){
+function renderCommunityComplaintDetail(op, id, complaintId){
   return `
-      <span class="back-link" onclick="backToComplaints('${id}')">← Back to all complaints</span>
+      ${complaintRouteLinks(id, op.name)}
       <div id="cbgCommunityDetail-${complaintId}"><div class="empty-note">Loading…</div></div>
   `;
 }
