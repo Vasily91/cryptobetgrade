@@ -760,7 +760,10 @@ function communityComplaintThreadHtml(c, messages, operatorName) {
     : `<div class="login"><a href="#" onclick="return cbgOpenAuthModal && cbgOpenAuthModal()">Log in</a> to join the discussion.</div>`;
   const msgCount = messages.length;
   return `
-      <span class="back-link" onclick="backToComplaints('${esc(c.operator_slug)}')">← Back to all complaints</span>
+      <div class="complaint-route-links" role="navigation" aria-label="Related sportsbook pages">
+        <a class="back-link" href="/sportsbooks/${encodeURIComponent(c.operator_slug)}/complaints">← ${esc(operatorName)} complaints</a>
+        <a class="back-link" href="/sportsbooks/${encodeURIComponent(c.operator_slug)}">${esc(operatorName)} review</a>
+      </div>
       <div class="cbg-cdx">
         <div class="layout">
           <article class="card main-card">
