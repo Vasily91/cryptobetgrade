@@ -19,6 +19,7 @@ const STATIC_URLS = [
   { loc: "https://cryptobetgrade.com/research-crypto-sportsbook-withdrawal-evidence", changefreq: "monthly", priority: "0.5" },
   { loc: "https://cryptobetgrade.com/research-house-bet-risk", changefreq: "monthly", priority: "0.5" },
   { loc: "https://cryptobetgrade.com/research-crypto-sportsbook-withdrawal-disputes", changefreq: "monthly", priority: "0.5" },
+  { loc: "https://cryptobetgrade.com/research-rainbet-visits-deposits-complaints", changefreq: "monthly", priority: "0.5" },
   { loc: "https://cryptobetgrade.com/", changefreq: "daily", priority: "1.0" },
   { loc: "https://cryptobetgrade.com/dashboard", changefreq: "daily", priority: "0.9" },
   { loc: "https://cryptobetgrade.com/analytics", changefreq: "daily", priority: "0.8" },
