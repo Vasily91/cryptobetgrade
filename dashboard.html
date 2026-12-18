@@ -2690,7 +2690,7 @@ const PAYOUT_TIME_SHORT = {
 };
 
 // Published separately from the weighted score when no category ratings are available.
-const EDITORIAL_SCORES = { "KRALBET": 7.8, "Epicbet": 6.7, "BetLabel": 6.6, "Jasino": 6.5, "Gamba": 7, "MelBet": 5.5, "Reybets": 6.5, "Sweatbet": 6.5, "MadMarket": 8.4, "Sportmarket": 8.4, "Hexabet": 6.4, "Velwins": 6.9, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
+const EDITORIAL_SCORES = { "BetWinner": 5.5, "Vave": 7.2, "KRALBET": 7.8, "Epicbet": 6.7, "BetLabel": 6.6, "Jasino": 6.5, "Gamba": 7, "MelBet": 5.5, "Reybets": 6.5, "Sweatbet": 6.5, "MadMarket": 8.4, "Sportmarket": 8.4, "Hexabet": 6.4, "Velwins": 6.9, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
 
 function computeTrustScore(name){
   const b = TRUST_BREAKDOWN[name];
@@ -2950,6 +2950,9 @@ function seedOperators(){
     ["Epicbet", "epicbet.com", null, null, null, null],
     ["BetLabel", "betlabel.com", null, null, null, null],
     ["KRALBET", "kralbet.com", null, null, null, null],
+    ["Double.com","double.com",null,null,null,null],
+    ["Vave","vave.com",null,null,null,null],
+    ["BetWinner","betwinner.com",null,null,null,null],
     // Temporarily unlisted: not a crypto-first operator. Restore this row to relist.
     // ["Pinnacle", "pinnacle.com", null, null, null, null],
     ["Sweatbet","sweatbet.io", null, null, null, null],
