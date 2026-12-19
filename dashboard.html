@@ -473,7 +473,6 @@
 
   .file-row{display:flex;align-items:center;gap:10px;}
   .file-row input[type=file]{font-size:12.5px;}
-.ki-source { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
 </style>
 <style>
 /* === Match homepage header === */
@@ -3404,8 +3403,8 @@ const DIRECTORY_VERIFIED_FACTS = {
 function directoryFact(op,key,fallback){
   const fact = DIRECTORY_VERIFIED_FACTS[op.id]?.[key];
   if(!fact) return fallback;
-  const [value,source,note] = fact;
-  return `<a class="ki-source" href="${cbgEscape(source)}" target="_blank" rel="noopener noreferrer" title="${cbgEscape(note)}">${cbgEscape(value)}</a>`;
+  const [value,,note] = fact;
+  return `<span title="${cbgEscape(note)}">${cbgEscape(value)}</span>`;
 }
 function renderList(){
   if(directoryData === undefined && document.querySelector("main #view")){
