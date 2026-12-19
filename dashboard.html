@@ -473,6 +473,7 @@
 
   .file-row{display:flex;align-items:center;gap:10px;}
   .file-row input[type=file]{font-size:12.5px;}
+.ki-source { color:inherit; text-decoration:underline; text-underline-offset:.18em; }
 </style>
 <style>
 /* === Match homepage header === */
@@ -3381,6 +3382,31 @@ function renderPagination(page, totalPages){
 // This module shares the same exact-domain monthly snapshot as Analytics.
 let directoryData;
 let directoryLoad;
+// Source-backed directory facts for fields without a specific existing value.
+const DIRECTORY_VERIFIED_FACTS = {
+  "vega-bet": {"payout": ["Varies", "https://vega.bet/en/blog/vega-bet-withdrawal-time", "Depends on verification, payment method and network confirmations."]},
+  "trustdice": {"payout": ["Targets 1h", "https://help.trustdice.win/en/articles/3357672-how-to-withdraw", "Operator target: within 1 hour; some withdrawals may take up to 48 hours."]},
+  "reybets": {"sports": ["Pre-match", "https://reybets.com/en/sportsbook", "Pre-match markets previously observed on the operator’s sportsbook."]},
+  "jasino": {"sports": ["Live + esports", "https://jasino.com/en-us/sportsbook/prelive/home?period=all", "In-play and esports sections observed on the operator’s sportsbook."]},
+  "epicbet": {"deposit": ["Check cashier", "https://help.epicbet.com/en/articles/9250686-accepted-crypto-currencies", "Operator lists limits by selected coin and network in the cashier."], "sports": ["Live betting", "https://epicbet.com/sports/live", "Operator’s live sportsbook."], "payout": ["Varies", "https://help.playepic.io/en/articles/9250814-how-to-withdraw-and-track-your-withdrawal", "The cashier estimate starts after approval; verification can delay approval."]},
+  "betlabel": {"sports": ["Live + esports", "https://betlabel.com/en/line", "Operator site lists pre-match, live and esports."]},
+  "kralbet": {"sports": ["Pre-match + live", "https://kralbet.com/en/sports/", "Pre-match and live markets previously observed on the operator’s sportsbook."]},
+  "double-com": {"deposit": ["Varies by network", "https://double.com/policies/terms-of-service", "Terms §6.2: an applicable network or platform minimum applies."], "payout": ["Varies", "https://double.com/policies/terms-of-service", "Terms §7.3: processing times may depend on the options shown by the operator."], "sports": ["Sports + esports", "https://double.com/sports", "Operator’s sportsbook includes esports."]},
+  "vave": {"deposit": ["3 USDT (SOL)", "https://help.vave.com/most-popular-questions/what-is-the-minimum-deposit-amount-at-vave/", "This minimum is for USDT on Solana; USDT on TRC20 is 5 USDT."], "payout": ["Varies by method", "https://help.vave.com/withdrawals/how-long-does-it-take-to-withdraw-money/", "Operator reports that processing depends on payment method."], "sports": ["Live betting", "https://blog.vave.com/betting/pros-and-cons-of-live-betting/", "Operator links to its live sportsbook."]},
+  "betwinner": {"payout": ["15m–24h (crypto)", "https://guidebook.betwinner.com/payment/cryptocurrency/", "Typical operator-stated crypto processing time; receipt depends on the network."], "sports": ["Sports + esports", "https://guidebook.betwinner.com/bet/esports/", "Operator’s esports guide."]},
+  "sweatbet": {"sports": ["Sports + esports", "https://www.sweatbet.io/sports", "Real-sport and esports markets previously observed on the operator site."]},
+  "melbet": {"sports": ["Live + esports", "https://ps.melbet.com/en/line", "Regional operator site lists live and esports betting; availability varies by region."]},
+  "gamba": {"deposit": ["1 USDT", "https://help.gamba.com/en/articles/8271519-minimum-deposit-withdrawal-limits", "Operator’s USDT deposit minimum. Other coins have different thresholds."], "payout": ["Varies", "https://help.gamba.com/en/articles/8271534-where-is-my-withdrawal", "Security checks and blockchain confirmations can affect arrival."]},
+  "sportmarket": {"sports": ["Books + exchanges", "https://help.sportmarket.com/en/articles/7206400-which-bookmakers-are-available-on-sportmarket", "Official list of partner sportsbooks and betting exchanges."]},
+  "bookie-ag": {"deposit": ["$25 (BTC)", "https://bookie.ag/funding/", "The published minimum applies to Bitcoin deposits."], "payout": ["Typically hours", "https://bookie.ag/sportsbook-withdrawal-methods/", "Operator estimate for Bitcoin and other crypto withdrawals, not a guarantee."], "sports": ["30+ sports", "https://bookie.ag/help-center/", "Number of sports stated by the operator."]},
+  "bitz-io": {"sports": ["Sports + esports", "https://bitz.io/sportsbook", "Operator’s sportsbook lists esports separately."]}
+};
+function directoryFact(op,key,fallback){
+  const fact = DIRECTORY_VERIFIED_FACTS[op.id]?.[key];
+  if(!fact) return fallback;
+  const [value,source,note] = fact;
+  return `<a class="ki-source" href="${cbgEscape(source)}" target="_blank" rel="noopener noreferrer" title="${cbgEscape(note)}">${cbgEscape(value)}</a>`;
+}
 function renderList(){
   if(directoryData === undefined && document.querySelector("main #view")){
     if(!directoryLoad) {
@@ -3527,9 +3553,9 @@ function renderList(){
             <div class="l">${rel.score===null ? "Payout reliability not scored" : "Payout reliability"}</div>
           </div>
           <div class="op-col-info">
-            <div class="ki-row"><span class="ki-label">Min deposit</span><span class="ki-val">${minDepositShort(op)}</span></div>
-            <div class="ki-row"><span class="ki-label">Payout time</span><span class="ki-val">${payoutTimeShort(op)}</span></div>
-            <div class="ki-row"><span class="ki-label">Sports</span><span class="ki-val">${sportsCount !== "—" ? cbgEscape(sportsCount) : (sportsTier.cls ? `<span class="sports-tag ${sportsTier.cls}">${sportsTier.label}</span>` : sportsTier.label)}</span></div>
+            <div class="ki-row"><span class="ki-label">Min deposit</span><span class="ki-val">${directoryFact(op,"deposit",minDepositShort(op))}</span></div>
+            <div class="ki-row"><span class="ki-label">Payout time</span><span class="ki-val">${directoryFact(op,"payout",payoutTimeShort(op))}</span></div>
+            <div class="ki-row"><span class="ki-label">Sports</span><span class="ki-val">${directoryFact(op,"sports",sportsCount !== "—" ? cbgEscape(sportsCount) : (sportsTier.cls ? `<span class="sports-tag ${sportsTier.cls}">${sportsTier.label}</span>` : sportsTier.label))}</span></div>
           </div>
           <div class="op-col-actions">
             <a class="btn btn-outline btn-sm" href="/sportsbooks/${op.id}">View profile</a>
