@@ -575,14 +575,17 @@ html[data-theme="dark"] .complaints-cta{background:linear-gradient(145deg,rgba(5
 @media(max-width:700px){.wrap{padding-left:16px!important;padding-right:16px!important}.hero-tools{flex-wrap:wrap}.hero-search{width:100%;flex-basis:100%}.cbg-side{grid-template-columns:1fr!important}.complaints-cta{grid-column:auto}.explorer-toolbar{grid-template-columns:1fr 1fr!important}.reset-btn{grid-column:1/-1}.page-hero h1{font-size:29px!important}}
 @media(max-width:700px){
   .complaints-table{font-size:10px!important}
-  .complaints-table tr{display:grid!important;grid-template-columns:1fr auto!important;column-gap:8px!important;row-gap:1px!important;padding:9px 14px!important}
-  .complaints-table td{padding:0!important;display:block!important;min-width:0!important}
-  .complaints-table td:nth-child(1){grid-column:1;grid-row:1}
-  .complaints-table td:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:2px!important}
-  .complaints-table td:nth-child(3){grid-column:1;grid-row:3;margin-top:3px!important}
-  .complaints-table td:nth-child(4){grid-column:2;grid-row:1;justify-self:end}
-  .complaints-table td:nth-child(5){grid-column:2;grid-row:3;justify-self:end;align-self:end}
-  .complaints-table td:nth-child(6){grid-column:1/-1;grid-row:4;margin-top:5px!important}
+  .complaints-table tbody tr.ct-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:6px;padding:12px 14px}
+  .complaints-table td{padding:0!important;min-width:0;white-space:normal;overflow-wrap:anywhere}
+  .ct-row td:nth-child(1){grid-column:1/-1;grid-row:1}
+  .ct-row td:nth-child(2){grid-column:1/-1;grid-row:2}
+  .ct-row td:nth-child(4){grid-column:1/-1;grid-row:3}
+  .ct-row td:nth-child(3){grid-column:1;grid-row:4}
+  .ct-row td:nth-child(5){grid-column:2;grid-row:4;text-align:right}
+  .ct-row td:nth-child(6){grid-column:1/-1;grid-row:5}
+  .ct-row :is(.ct-op a,.ct-cat,.ct-amount){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+  .ct-row td:nth-child(4) .ct-cat{white-space:normal;line-height:1.45;border-radius:8px}
+
   .ct-op{gap:6px!important}
   .ct-logo,.ct-logo-fallback{width:16px!important;height:16px!important}
   .ct-op a{font-size:10.5px!important}
@@ -639,6 +642,20 @@ html[data-theme="dark"] .complaints-main .ct-title{color:var(--ink)!important}
 .complaints-main .cbg-side .rank-value b{font-size:14px!important}
 .complaints-main .cbg-side :is(.rank-num,.rank-value small){font-size:11px!important}
 html[data-theme="dark"] .complaints-main .cbg-side :is(.rank-head span,.rank-num,.rank-value small){color:var(--ink-2)!important}
+.complaints-main .explorer-toolbar{grid-template-columns:repeat(5,minmax(0,1fr)) auto!important}
+.complaints-main .explorer-toolbar :is(.explorer-control,.cs-trigger-label){min-width:0;overflow-wrap:anywhere}
+.explorer-select select{background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:700;width:100%;min-width:0;border:0;cursor:pointer}
+html[data-theme="dark"] .explorer-select select{color-scheme:dark}
+.payout-filter-note{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:11px;line-height:1.4}
+.payout-confirmation{display:block;color:var(--brand-dark);font-size:10.5px;font-weight:700;margin-top:3px}
+html[data-theme="dark"] .payout-confirmation{color:#69e69c}
+@media(max-width:1240px){
+  .complaints-main .explorer-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:700px){
+  .complaints-main .explorer-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .complaints-main .reset-btn{grid-column:auto}
+}
 @media(max-width:700px){
   .page-hero h1{font-size:31px!important}
   .complaints-main .stat-tile .stat-value{font-size:23px!important}
@@ -708,7 +725,10 @@ html[data-theme="dark"] .complaints-main .cbg-side :is(.rank-head span,.rank-num
           <div class="explorer-control cs-control" id="categoryControl"><label>Issue type</label><button type="button" class="cs-trigger" aria-expanded="false"><span class="cs-trigger-label">All types</span><svg class="cs-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="cs-menu" id="categoryMenu"></div></div>
           <div class="explorer-control cs-control" id="statusControl"><label>Status</label><button type="button" class="cs-trigger" aria-expanded="false"><span class="cs-trigger-label">All statuses</span><svg class="cs-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="cs-menu"><div class="cs-option is-active" data-value="">All statuses</div><div class="cs-option" data-value="open">Open</div><div class="cs-option" data-value="closed">Closed</div><div class="cs-option" data-value="unknown">Unclear</div></div></div>
           <div class="explorer-control cs-control" id="sortControl"><label>Sort by</label><button type="button" class="cs-trigger" aria-expanded="false"><span class="cs-trigger-label">Amount (high→low)</span><svg class="cs-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="cs-menu"><div class="cs-option is-active" data-value="amount-desc">Amount (high→low)</div><div class="cs-option" data-value="operator-asc">Sportsbook (A→Z)</div></div></div>
+          <div class="explorer-control explorer-select"><label for="complaintOperator">Sportsbook</label><select id="complaintOperator" disabled><option value="">All sportsbooks</option></select></div>
+          <div class="explorer-control explorer-select"><label for="complaintPayout">Payout</label><select id="complaintPayout" aria-describedby="payoutFilterNote" disabled><option value="">Any outcome</option><option value="confirmed">Player confirmed</option><option value="full">Full payout</option><option value="partial">Partial payout</option><option value="unspecified">Extent unclear</option></select></div>
           <button type="button" class="reset-btn" id="resetFilters">Reset</button>
+          <p class="payout-filter-note" id="payoutFilterNote">This filter includes only cases we’ve checked for a public payout confirmation from the player. Other cases may still have been paid.</p>
         </div>
         <div class="explorer-summary"><div><span>Showing</span><b id="summaryShown">—</b></div><div><span>Open in view</span><b id="summaryUnresolved">—</b></div><div><span>Approx. amount in view</span><b id="summaryAmount">—</b></div></div>
         <div style="overflow-x:auto"><table class="complaints-table"><thead><tr><th>Sportsbook</th><th>Complaint</th><th>Amount</th><th>Status</th><th>Source</th><th></th></tr></thead><tbody id="complaintsRows"></tbody></table></div>
@@ -832,6 +852,35 @@ let CX = null; // the parsed complaints-index.json
 let filtered = [];
 let currentCategory = "";
 let currentStatus = "";
+const operatorSelect = document.getElementById("complaintOperator");
+const payoutSelect = document.getElementById("complaintPayout");
+// Case IDs reviewed individually against the public source. Do not infer receipt
+// from case status, an operator statement, or a credit to the betting balance.
+const PLAYER_CONFIRMED = new Map([
+  ["cblag455paid", "full"],
+  ["cbi6", "partial"],
+  ["cdb8", "full"],
+  ["crtag6", "unspecified"],
+  ["cbk4", "full"],
+  ["cagdec1015", "full"],
+  ["cagdec1040", "partial"],
+  ["cagdec1079", "full"],
+  ["cagdec1076", "full"],
+  ["cjackag4154paid", "unspecified"],
+]);
+const PAYOUT_LABELS = {
+  full: "Full payout confirmed by player",
+  partial: "Partial payout confirmed by player",
+  unspecified: "Player confirmed payout; extent unclear",
+};
+function populateOperatorSelect(){
+  const operators = [...new Map(CX.items.map(item => [item.operatorId, item.operatorName]))];
+  operators.sort((a,b) => a[1].localeCompare(b[1]));
+  for(const [id, name] of operators) operatorSelect.add(new Option(name, id));
+  operatorSelect.disabled = false;
+  payoutSelect.disabled = false;
+}
+
 let currentSort = "amount-desc";
 const PAGE_SIZE = 25;
 let currentPage = 1;
@@ -930,7 +979,13 @@ function populateCategoryMenu(){
 
 function applyFilters(){
   const q = document.getElementById("complaintSearch").value.trim().toLowerCase();
+  if(!CX) return;
+  const operator = operatorSelect.value;
+  const payout = payoutSelect.value;
   filtered = CX.items.filter(item => {
+    if(operator && item.operatorId !== operator) return false;
+    const confirmed = PLAYER_CONFIRMED.get(item.id);
+    if(payout && (payout === "confirmed" ? !confirmed : confirmed !== payout)) return false;
     if(currentCategory && item.category !== currentCategory) return false;
     if(currentStatus && item.caseState !== currentStatus) return false;
     if(q && !(item.operatorName.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.issueTag.toLowerCase().includes(q))) return false;
@@ -971,6 +1026,7 @@ function renderTable(){
     root.innerHTML = pageItems.map(item => {
       const [statusClass, stateLabel] = {open:["bad","Open"], closed:["good","Closed"], unknown:["neutral","Unclear"]}[item.caseState];
       const details = [item.status, item.payoutOutcome && "Payout: " + item.payoutOutcome].filter(Boolean).join(" · ");
+      const payoutLabel = PAYOUT_LABELS[PLAYER_CONFIRMED.get(item.id)];
       const amountHtml = item.amountUsdApprox != null
         ? `<span class="ct-amount">~${fmtUsd(item.amountUsdApprox)}<small>${escapeHtml(item.amount)}</small></span>`
         : `<span class="ct-amount" style="color:var(--ink-muted);font-weight:500;">${escapeHtml(item.amount||"Not stated")}</span>`;
@@ -979,7 +1035,7 @@ function renderTable(){
         <td><div class="ct-op">${logoImg(item.operatorLogoDomain, item.operatorName, "ct-logo", "ct-logo-fallback")}<a href="/sportsbooks/${item.operatorId}">${item.operatorName}</a></div></td>
         <td><span class="ct-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}${item.verified ? '<span class="verified-badge">&#10003; verified</span>' : ''}</span><span class="ct-cat">${item.category}</span></td>
         <td>${amountHtml}</td>
-        <td><span class="status-pill ${statusClass}">${stateLabel}</span>${details ? `<span class="ct-cat">${escapeHtml(details)}</span>` : ""}</td>
+        <td><span class="status-pill ${statusClass}">${stateLabel}</span>${details ? `<span class="ct-cat">${escapeHtml(details)}</span>` : ""}${payoutLabel ? `<span class="payout-confirmation">${payoutLabel}</span>` : ""}</td>
         <td>${escapeHtml(item.source||"—")}</td>
         <td><a class="ct-view" href="/complaints/${item.slug}">View case &rarr;</a></td>
       </tr>`;
@@ -1038,8 +1094,12 @@ document.addEventListener("click", ()=>closeAllCustomSelects());
 document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeAllCustomSelects(); });
 
 document.getElementById("complaintSearch").addEventListener("input", applyFilters);
+operatorSelect.addEventListener("change", applyFilters);
+payoutSelect.addEventListener("change", applyFilters);
 document.getElementById("resetFilters").addEventListener("click", ()=>{
   document.getElementById("complaintSearch").value = "";
+  operatorSelect.value = "";
+  payoutSelect.value = "";
   setCustomSelect("categoryControl", "", "All types");
   setCustomSelect("statusControl", "", "All statuses");
   setCustomSelect("sortControl", "amount-desc", "Amount (high→low)");
@@ -1087,7 +1147,7 @@ fetch("/complaints-index.json").then(r=>r.json()).then(data => {
   renderLeaderboard();
   renderCategoryBars();
   populateCategoryMenu();
-  filtered = CX.items.slice();
+  populateOperatorSelect();
   applyFilters();
 }).catch(err => {
   document.getElementById("heroMeta").textContent = "Complaint data failed to load — please refresh.";
