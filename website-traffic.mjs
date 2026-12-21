@@ -2,6 +2,7 @@
 export const period = "November 2026";
 export const periodId = "2026-11";
 export const estimates = Object.freeze({
+  "22bet.com": "361K",
   "stake.com": "55.5M",
   "gamba.com": "616.2K",
   "bc.game": "3.3M",
@@ -153,6 +154,7 @@ export function escapeTrafficText(value){
 
 // Resolve verified report domains separately from existing operator/logo keys.
 const reportDomains = Object.freeze({ "razedcasino.com": "razed.com", "cryptorino.com": "cryptorino.io" });
+const checkedDec21 = new Set(["22bet.com"]);
 const checkedDec10 = new Set(["razed.com", "reybets.com", "melbet.com", "cryptorino.io", "jasino.com"]);
 
 export function trafficSourceDomain(domain){
@@ -322,6 +324,6 @@ export function renderTrafficProfile(domain){
     </div>
     ${combined ? "" : comparisonBar(comparison,value)}
     ${domain === "bc.game" ? renderBcDomainTraffic() : ""}
-    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${combined ? `<a href="${similarwebReport("csgo500.com")}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for csgo500.com">csgo500.com ↗</a>` : ""}${periodId==="2026-11" ? checkedDec10.has(domain) ? '<span>Checked <time datetime="2026-12-10">Dec 10</time></span>' : '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
+    <div class="wt-credit"><a href="${similarwebReport(domain)}" target="_blank" rel="noopener noreferrer">Source: <b>Similarweb ↗</b></a>${combined ? `<a href="${similarwebReport("csgo500.com")}" target="_blank" rel="noopener noreferrer" aria-label="Similarweb report for csgo500.com">csgo500.com ↗</a>` : ""}${periodId==="2026-11" ? checkedDec21.has(domain) ? '<span>Checked <time datetime="2026-12-21">Dec 21</time></span>' : checkedDec10.has(domain) ? '<span>Checked <time datetime="2026-12-10">Dec 10</time></span>' : '<span>Checked <time datetime="2026-12-09">Dec 9</time></span>' : ''}</div>
   </aside>`;
 }

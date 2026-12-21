@@ -1946,8 +1946,10 @@ const SPORTSBOOK_PROVIDER = {
   // MelBet and BetLabel are editorial classifications supplied by the site owner.
   "MelBet": "BetB2B",
   "BetLabel": "BetB2B",
-  // BetB2B names BetWinner among its clients: https://app.swapcard.com/event/igb-live/exhibitor/RXhoaWJpdG9yXzE1MTI2MA%3D%3D
+  // Provider names these clients: https://app.swapcard.com/event/igb-live/exhibitor/RXhoaWJpdG9yXzE1MTI2MA%3D%3D
   "BetWinner": "BetB2B",
+  "22Bet": "BetB2B",
+  "1xBit": "BetB2B",
 };
 const SPORTSBOOK_PROVIDER_LABEL = { "BetBy": "BetBy", "Digitain": "Digitain", "Data.bet": "Data.bet", "BetB2B": "BetB2B" };
 function sportsbookProviderOf(name){ return SPORTSBOOK_PROVIDER[name] || null; }
@@ -2676,6 +2678,7 @@ function reputationScore(name){
 // one number; several of those operators also carry a LIMITED_WITHDRAWAL_WARNING
 // red badge on their profile covering that risk in more detail.
 const PAYOUT_TIME_SHORT = {
+  "22Bet": "Varies",
   "Sportmarket":"~1h",
   "Stake":"Instant","BC.Game":"Instant","Rainbet":"~15m","Roobet":"Instant","500Casino":"Instant",
   "Betpanda":"Varies","Gamdom":"~1h","Duelbits":"~10m","Winna":"~15m","Razed":"Varies",
@@ -2700,7 +2703,7 @@ const PAYOUT_TIME_SHORT = {
 };
 
 // Published separately from the weighted score when an editorial score is set.
-const EDITORIAL_SCORES = { "Moon Roll": 6.9, "Dexsport": 6.7, "1xBit": 5, "Megapari": 6.7, "22Bet": 5.5, "Double.com": 7.3, "BetWinner": 5.5, "Vave": 7.2, "KRALBET": 7.8, "Epicbet": 6.7, "BetLabel": 6.6, "Jasino": 6.5, "Gamba": 7, "MelBet": 5.5, "Reybets": 6.5, "Sweatbet": 6.5, "MadMarket": 8.4, "Sportmarket": 8.4, "Hexabet": 6.4, "Velwins": 6.9, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
+const EDITORIAL_SCORES = { "bet105.ag": 7.4, "Moon Roll": 6.9, "Dexsport": 6.7, "1xBit": 5, "Megapari": 6.7, "22Bet": 5.5, "Double.com": 7.3, "BetWinner": 5.5, "Vave": 7.2, "KRALBET": 7.8, "Epicbet": 6.7, "BetLabel": 6.6, "Jasino": 6.5, "Gamba": 7, "MelBet": 5.5, "Reybets": 6.5, "Sweatbet": 6.5, "MadMarket": 8.4, "Sportmarket": 8.4, "Hexabet": 6.4, "Velwins": 6.9, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
 
 function computeTrustScore(name){
   const b = TRUST_BREAKDOWN[name];
@@ -2726,6 +2729,7 @@ const LOGO_OVERRIDES = {
 // the plain domain when present. Only operators with a supplied link are set;
 // everyone else falls back to their bare domain (see visitUrl()).
 const AFFILIATE_URLS = {
+  "WinWinBet": "https://refpa49781.com/L?tag=d_6525872m_64485c_&site=6525872&ad=64485",
   "Moon Roll": "https://moonroll.io/r/cryptobetgrade",
   "Double.com": "https://double.com/?ref=WSEU8E8CTQV958BQ58",
   "22Bet": "https://che.fluxbrox.com/redirect.aspx?pid=203808&bid=1484&lpid=15",
@@ -3409,7 +3413,7 @@ let directoryLoad;
 // Source-backed directory facts for fields without a specific existing value.
 const DIRECTORY_VERIFIED_FACTS = {
   "velwins": {"sports": ["Not verified","https://velwins.pro/en/sport","A sportsbook section was found, but current markets were not independently verified."]},
-  "22bet": {"sports": ["Sports + esports","https://news.22bet.com/wiki/betting-guide/esports-tournament-betting/","Operator publishes sports and esports offerings, including live esports."]},
+  "22bet": {"sports":["Sports + esports","https://news.22bet.com/wiki/betting-guide/esports-tournament-betting/","Operator publishes sports and esports offerings, including live esports."],"deposit":["Varies","https://news.22bet.com/wiki/22bet-guide/22bet-minimum-deposit-by-country/","The cashier shows the applicable minimum. It varies by country, currency and payment method."],"payout":["Varies","https://news.22bet.com/wiki/22bet-guide/how-to-transfer-money-from-one-account-to-another/","Availability depends on the account and payment method. No standard crypto payout time verified."]},
   "hexabet": {"sports": ["Not verified","https://hexabet.io/en/sport","Sportsbook reported; current markets not independently verified."]},
   "jb-com": {"sports": ["Sports + esports","https://jb.com/sports","Operator’s sportsbook identifies both sports and esports."]},
   "jack": {"sports": ["Sports + esports","https://blog.jack.com/en/crypto-esports-betting/","Operator describes esports and conventional sports in its sportsbook."]},
