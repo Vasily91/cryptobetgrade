@@ -3120,8 +3120,10 @@ function complaintStats(op){
 /* the withdrawal-time summaries in PAYOUT_TIME_SHORT). Nothing here is a    */
 /* new invented metric; "—" / "Varies" is used wherever the underlying text  */
 /* doesn't cleanly reduce to a short value.                                  */
+// Standalone editorial payout ratings do not change the overall Trust Score.
+const DIRECTORY_PAYOUT_RATINGS = {"trustdice":8,"velwins":7};
 function reliabilityInfo(op){
-  const s = op.breakdown ? op.breakdown.payout : null;
+  const s = DIRECTORY_PAYOUT_RATINGS[op.id] ?? op.breakdown?.payout ?? null;
   if(s===null || s===undefined) return { score:null, label:"—", cls:"rel-none", bar:"" };
   if(s>=8) return { score:s, label:"Very reliable", cls:"rel-good", bar:"good" };
   if(s>=6) return { score:s, label:"Good", cls:"rel-ok", bar:"ok" };
@@ -3376,7 +3378,7 @@ function goToPage(p){
 function sortValue(op, key){
   if(key==="trust") return (op.score===null || op.score===undefined) ? -1 : op.score;
   if(key==="traffic") return directoryData?.directoryVisits(op.logoDomain) ?? -1;
-  if(key==="reliability"){ const b = op.breakdown ? op.breakdown.payout : null; return (b===null||b===undefined) ? -1 : b; }
+  if(key==="reliability") return reliabilityInfo(op).score ?? -1;
   return 0;
 }
 function sortArrowSvg(dir){
@@ -3398,11 +3400,20 @@ let directoryData;
 let directoryLoad;
 // Source-backed directory facts for fields without a specific existing value.
 const DIRECTORY_VERIFIED_FACTS = {
+  "velwins": {"sports": ["Not verified","https://velwins.pro/en/sport","A sportsbook section was found, but current markets were not independently verified."]},
+  "22bet": {"sports": ["Sports + esports","https://news.22bet.com/wiki/betting-guide/esports-tournament-betting/","Operator publishes sports and esports offerings, including live esports."]},
+  "hexabet": {"sports": ["Not verified","https://hexabet.io/en/sport","Sportsbook reported; current markets not independently verified."]},
+  "jb-com": {"sports": ["Sports + esports","https://jb.com/sports","Operator’s sportsbook identifies both sports and esports."]},
+  "jack": {"sports": ["Sports + esports","https://blog.jack.com/en/crypto-esports-betting/","Operator describes esports and conventional sports in its sportsbook."]},
+  "kings-game": {"sports": ["Sports + esports","https://kings.game/help-center/terms-of-sport","Operator’s sportsbook rules cover real sports and esports."]},
+  "fairpari": {"sports": ["Sports + esports","https://fairpari.com/en/esports/real","Operator lists live real-sport and esports markets separately."]},
+  "betbolt": {"sports": ["Sports betting","https://betbolt.com/sport","Operator’s dedicated sportsbook; live and esports availability not verified."]},
+  "96-com": {"sports": ["Pre-match + live","https://96.com/sports/football","Operator lists pre-match and live markets."]},
   "dexsport": {"sports":["Pre-match + live","https://dexsport.io/sports/","The operator lists pre-match and live sporting events."]},
   "moon-roll": {"sports":["Pre-match + live","https://moonroll.io/","The operator lists pre-match and live sportsbook markets."]},
   "1xbit": {"sports":["Sports betting","https://blog.1xbit.com/news/mexico-defeats-us-gold-cup-final","Operator’s coverage of football markets."]},
-  "vega-bet": {"payout": ["Varies", "https://vega.bet/en/blog/vega-bet-withdrawal-time", "Depends on verification, payment method and network confirmations."]},
-  "trustdice": {"payout": ["Targets 1h", "https://help.trustdice.win/en/articles/3357672-how-to-withdraw", "Operator target: within 1 hour; some withdrawals may take up to 48 hours."]},
+  "vega-bet": {"payout": ["Varies", "https://vega.bet/en/blog/vega-bet-withdrawal-time", "Depends on verification, payment method and network confirmations."], "sports": ["Sports + esports","https://vega.bet/es/sport","Operator’s sportsbook lists sports and esports separately."]},
+  "trustdice": {"payout": ["Targets 1h", "https://help.trustdice.win/en/articles/3357672-how-to-withdraw", "Operator target: within 1 hour; some withdrawals may take up to 48 hours."], "sports": ["Sports + esports","https://trustdice.win/sports","Operator lists conventional sports and esports, including pre-match and in-play."]},
   "reybets": {"sports": ["Pre-match", "https://reybets.com/en/sportsbook", "Pre-match markets previously observed on the operator’s sportsbook."]},
   "jasino": {"sports": ["Live + esports", "https://jasino.com/en-us/sportsbook/prelive/home?period=all", "In-play and esports sections observed on the operator’s sportsbook."]},
   "epicbet": {"deposit": ["Check cashier", "https://help.epicbet.com/en/articles/9250686-accepted-crypto-currencies", "Operator lists limits by selected coin and network in the cashier."], "sports": ["Live betting", "https://epicbet.com/sports/live", "Operator’s live sportsbook."], "payout": ["Varies", "https://help.playepic.io/en/articles/9250814-how-to-withdraw-and-track-your-withdrawal", "The cashier estimate starts after approval; verification can delay approval."]},
@@ -3413,7 +3424,7 @@ const DIRECTORY_VERIFIED_FACTS = {
   "betwinner": {"payout": ["15m–24h (crypto)", "https://guidebook.betwinner.com/payment/cryptocurrency/", "Typical operator-stated crypto processing time; receipt depends on the network."], "sports": ["Sports + esports", "https://guidebook.betwinner.com/bet/esports/", "Operator’s esports guide."]},
   "sweatbet": {"sports": ["Sports + esports", "https://www.sweatbet.io/sports", "Real-sport and esports markets previously observed on the operator site."]},
   "melbet": {"sports": ["Live + esports", "https://ps.melbet.com/en/line", "Regional operator site lists live and esports betting; availability varies by region."]},
-  "gamba": {"deposit": ["1 USDT", "https://help.gamba.com/en/articles/8271519-minimum-deposit-withdrawal-limits", "Operator’s USDT deposit minimum. Other coins have different thresholds."], "payout": ["Varies", "https://help.gamba.com/en/articles/8271534-where-is-my-withdrawal", "Security checks and blockchain confirmations can affect arrival."]},
+  "gamba": {"deposit": ["1 USDT", "https://help.gamba.com/en/articles/8271519-minimum-deposit-withdrawal-limits", "Operator’s USDT deposit minimum. Other coins have different thresholds."], "payout": ["Varies", "https://help.gamba.com/en/articles/8271534-where-is-my-withdrawal", "Security checks and blockchain confirmations can affect arrival."], "sports": ["Sports + esports","https://gamba.com/sports","Operator identifies both sports and esports in its sportsbook."]},
   "sportmarket": {"sports": ["Books + exchanges", "https://help.sportmarket.com/en/articles/7206400-which-bookmakers-are-available-on-sportmarket", "Official list of partner sportsbooks and betting exchanges."]},
   "bookie-ag": {"deposit": ["$25 (BTC)", "https://bookie.ag/funding/", "The published minimum applies to Bitcoin deposits."], "payout": ["Typically hours", "https://bookie.ag/sportsbook-withdrawal-methods/", "Operator estimate for Bitcoin and other crypto withdrawals, not a guarantee."], "sports": ["30+ sports", "https://bookie.ag/help-center/", "Number of sports stated by the operator."]},
   "bitz-io": {"sports": ["Sports + esports", "https://bitz.io/sportsbook", "Operator’s sportsbook lists esports separately."]}
@@ -3565,9 +3576,9 @@ function renderList(){
             ${directoryData?.directoryTrafficHtml(op.logoDomain) ?? '<div class="directory-visit-number" aria-label="Monthly visits unavailable">—</div><div class="directory-visit-caption">No traffic data</div>'}
           </div>
           <div class="op-col-reliability ${rel.cls}">
-            <div class="n">${rel.label}</div>
+            <div class="n"${Object.hasOwn(DIRECTORY_PAYOUT_RATINGS, op.id) ? ` title="Editorial payout reliability: ${rel.score}/10"` : ""}>${rel.score===null ? "Not rated" : rel.label}</div>
             ${rel.score===null ? "" : `<div class="rel-bar" aria-hidden="true">${[0,1,2,3,4].map(i => `<span class="${i<filledBars ? "on "+rel.bar : ""}"></span>`).join("")}</div>`}
-            <div class="l">${rel.score===null ? "Payout reliability not scored" : "Payout reliability"}</div>
+            <div class="l">Payout reliability</div>
           </div>
           <div class="op-col-info">
             <div class="ki-row"><span class="ki-label">Min deposit</span><span class="ki-val">${directoryFact(op,"deposit",minDepositShort(op))}</span></div>
