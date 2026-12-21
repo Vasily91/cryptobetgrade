@@ -3963,6 +3963,8 @@ function renderOverviewTab(op, id, editing, ctx){
         <div class="ov-grid">
           <div class="ov-main">
             <div class="section-title" style="margin-top:0;">Overview</div>
+            ${document.getElementById("cbg-review-summary")?.dataset?.operator === id
+              ? document.getElementById("cbg-review-summary").innerHTML : ""}
             <div class="overview-text">${op.overview ? op.overview : '<span class="empty-note">No overview written yet.</span>'}</div>
             ${overviewStatTilesHtml(op)}
             ${overviewComplaintsPreviewHtml(op, id)}
