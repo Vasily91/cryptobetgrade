@@ -2678,6 +2678,7 @@ function reputationScore(name){
 // one number; several of those operators also carry a LIMITED_WITHDRAWAL_WARNING
 // red badge on their profile covering that risk in more detail.
 const PAYOUT_TIME_SHORT = {
+  "Playbet.io": "Instant (crypto)",
   "1xBit": "~5 min",
   "Moon Roll": "Instant (stated)",
   "Dexsport": "Instant send (stated)",
@@ -2984,6 +2985,9 @@ function seedOperators(){
     ["1xBit","1xbit.com",null,null,null,null],
     ["Vave","vave.com",null,null,null,null],
     ["BetWinner","betwinner.com",null,null,null,null],
+    ["Winz.io","winz.io",null,null,null,null],
+    ["Playbet.io","playbet.io",null,null,null,null],
+    ["Coinplay","coinplay.com",null,null,null,null],
     // Temporarily unlisted: not a crypto-first operator. Restore this row to relist.
     // ["Pinnacle", "pinnacle.com", null, null, null, null],
     ["Sweatbet","sweatbet.io", null, null, null, null],
@@ -3416,6 +3420,9 @@ let directoryData;
 let directoryLoad;
 // Source-backed directory facts for fields without a specific existing value.
 const DIRECTORY_VERIFIED_FACTS = {
+  "winz-io": {"sports":["Pre-match + live","https://winz.io/sports","Listed in the operator’s public sportsbook."]},
+  "playbet-io": {"sports":["Sports + esports","https://www.playbet.io/sportsbook","Listed in the operator’s public sportsbook."],"deposit":["10 USDT","https://www.playbet.io/payments","Published USDT minimum; other assets differ."],"payout":["Instant (crypto)","https://www.playbet.io/payments","Timing shown in the operator’s crypto withdrawal table."]},
+  "coinplay": {"sports":["Sports betting","https://coinplay.com/","Listed in the operator’s public sportsbook."]},
   "velwins": {"sports": ["Not verified","https://velwins.pro/en/sport","A sportsbook section was found, but current markets were not independently verified."]},
   "22bet": {"sports":["Sports + esports","https://news.22bet.com/wiki/betting-guide/esports-tournament-betting/","Operator publishes sports and esports offerings, including live esports."],"deposit":["Varies","https://news.22bet.com/wiki/22bet-guide/22bet-minimum-deposit-by-country/","The cashier shows the applicable minimum. It varies by country, currency and payment method."],"payout":["Varies","https://news.22bet.com/wiki/22bet-guide/how-to-transfer-money-from-one-account-to-another/","Availability depends on the account and payment method. No standard crypto payout time verified."]},
   "hexabet": {"sports": ["Not verified","https://hexabet.io/en/sport","Sportsbook reported; current markets not independently verified."]},
