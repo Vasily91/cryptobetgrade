@@ -3,6 +3,10 @@ export const period = "November 2026";
 export const periodId = "2026-11";
 export const estimates = Object.freeze({
   "22bet.com": "361K",
+  "betwinner.com": "187.2K",
+  "vave.com": "88.1K",
+  "moonroll.io": "43K",
+  "1xbit.com": "26.9K",
   "stake.com": "55.5M",
   "gamba.com": "616.2K",
   "bc.game": "3.3M",
@@ -154,7 +158,7 @@ export function escapeTrafficText(value){
 
 // Resolve verified report domains separately from existing operator/logo keys.
 const reportDomains = Object.freeze({ "razedcasino.com": "razed.com", "cryptorino.com": "cryptorino.io" });
-const checkedDec21 = new Set(["22bet.com"]);
+const checkedDec21 = new Set(["22bet.com","betwinner.com","vave.com","moonroll.io","1xbit.com"]);
 const checkedDec10 = new Set(["razed.com", "reybets.com", "melbet.com", "cryptorino.io", "jasino.com"]);
 
 export function trafficSourceDomain(domain){
