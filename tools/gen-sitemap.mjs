@@ -10,50 +10,66 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 const DATA = JSON.parse(fs.readFileSync(path.join(root, "data.json"), "utf8"));
 
-const STATIC_URLS = [
-  { loc: "https://cryptobetgrade.com/complaints", changefreq: "daily", priority: "0.8" },
-  { loc: "https://cryptobetgrade.com/research-sharp-player-limits-vs-confiscation", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-degen-weak-lines-value-betting", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/file-a-complaint.html", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/write-a-review.html", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-crypto-sportsbook-withdrawal-evidence", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-house-bet-risk", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-crypto-sportsbook-withdrawal-disputes", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-cloudbet-betting-integrity-reviews", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-rainbet-visits-deposits-complaints", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/", changefreq: "daily", priority: "1.0" },
-  { loc: "https://cryptobetgrade.com/dashboard", changefreq: "daily", priority: "0.9" },
-  { loc: "https://cryptobetgrade.com/analytics", changefreq: "daily", priority: "0.8" },
-  { loc: "https://cryptobetgrade.com/methodology", changefreq: "monthly", priority: "0.6" },
-  { loc: "https://cryptobetgrade.com/research", changefreq: "weekly", priority: "0.6" },
-  { loc: "https://cryptobetgrade.com/research-verifying-sportsbook-complaints", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-confiscated-winnings-value-betting", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-betby-sportsbook-complaints", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-arbitrage-vs-value-betting", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-no-kyc-sportsbooks-requested-kyc", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/research-bcgame-vs-500casino-same-bet-different-outcome", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/about", changefreq: "monthly", priority: "0.5" },
-  { loc: "https://cryptobetgrade.com/privacy-policy", changefreq: "yearly", priority: "0.2" },
-  { loc: "https://cryptobetgrade.com/cookies", changefreq: "yearly", priority: "0.2" },
-];
+const SITE = 'https://cryptobetgrade.com';
+const STATIC_PATHS = ['/complaints',
+  '/research-sharp-player-limits-vs-confiscation',
+  '/research-degen-weak-lines-value-betting',
+  '/file-a-complaint',
+  '/write-a-review',
+  '/research-crypto-sportsbook-withdrawal-evidence',
+  '/research-house-bet-risk',
+  '/research-crypto-sportsbook-withdrawal-disputes',
+  '/research-cloudbet-betting-integrity-reviews',
+  '/research-rainbet-visits-deposits-complaints',
+  '/',
+  '/dashboard',
+  '/analytics',
+  '/methodology',
+  '/research',
+  '/research-verifying-sportsbook-complaints',
+  '/research-confiscated-winnings-value-betting',
+  '/research-betby-sportsbook-complaints',
+  '/research-arbitrage-vs-value-betting',
+  '/research-no-kyc-sportsbooks-requested-kyc',
+  '/research-bcgame-vs-500casino-same-bet-different-outcome',
+  '/about',
+  '/privacy-policy',
+  '/cookies'];
 
-const urls = [...STATIC_URLS];
+const paths = new Set(STATIC_PATHS);
 for (const op of DATA.operators) {
+  const profile = `/sportsbooks/${op.id}`;
   if (!op.directoryHidden) {
-    urls.push({ loc: `https://cryptobetgrade.com/sportsbooks/${op.id}`, changefreq: "weekly", priority: "0.8" });
-    urls.push({ loc: `https://cryptobetgrade.com/sportsbooks/${op.id}/reviews`, changefreq: "weekly", priority: "0.6" });
+    paths.add(profile);
+    // Visitor-only review tabs remain accessible but are not part of the
+    // generated sitemap, which cannot know if they have approved reviews.
+    if (op.reviewsHtml) paths.add(profile + "/reviews");
   }
-  if (op.complaints.length) {
-    urls.push({ loc: `https://cryptobetgrade.com/sportsbooks/${op.id}/complaints`, changefreq: "weekly", priority: "0.7" });
-  }
-  for (const c of op.complaints) {
-    urls.push({ loc: `https://cryptobetgrade.com/complaints/${c.slug}`, changefreq: "monthly", priority: "0.6" });
-  }
+  if (op.complaints.length) paths.add(profile + "/complaints");
+  for (const c of op.complaints) paths.add(`/complaints/${c.slug}`);
 }
-
-const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
-  .map(u => `  <url><loc>${u.loc}</loc><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`)
+const escape = s => String(s).replace(/[&<>"']/g, ch =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...paths]
+  .map(url => `  <url><loc>${escape(SITE + url)}</loc></url>`)
   .join("\n")}\n</urlset>\n`;
-
 fs.writeFileSync(path.join(root, "sitemap.xml"), xml);
-console.log(`sitemap.xml written with ${urls.length} URLs (${urls.length - STATIC_URLS.length} new).`);
+
+// Useful navigation even before JavaScript runs. Keep it compact in the
+// normal UI and keep both hub lists in sync with the same data as the sitemap.
+const ordered = [...DATA.operators].sort((a,b) => a.name.localeCompare(b.name, "en"));
+function writeLinks(file, operators, title, suffix) {
+  const start = "<!--CRAWL_LINKS:START-->";
+  const end = "<!--CRAWL_LINKS:END-->";
+  const target = path.join(root,file);
+  let page = fs.readFileSync(target,"utf8");
+  const i = page.indexOf(start), j = page.indexOf(end);
+  if (i < 0 || j < i) throw new Error(`Missing crawl links markers: ${file}`);
+  const links = operators.map(op => `<li><a href="/sportsbooks/${escape(op.id)}${suffix}">${escape(op.name)}</a></li>`);
+  const markup = `<nav class="wrap cbg-crawl-nav" aria-label="${title}"><details><summary>${title}</summary><ul>${links.join("")}</ul></details></nav>`;
+  page = page.slice(0, i + start.length) + markup + page.slice(j);
+  fs.writeFileSync(target,page);
+}
+writeLinks("dashboard.html", ordered.filter(op => !op.directoryHidden), "Browse sportsbook profiles A–Z", "");
+writeLinks("complaints.html", ordered.filter(op => op.complaints.length), "Browse complaints by sportsbook A–Z", "/complaints");
+console.log(`sitemap.xml written with ${paths.size} URLs; hub links refreshed.`);

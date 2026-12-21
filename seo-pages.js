@@ -922,6 +922,32 @@ ${jsonLdBlocks}
   // tags swaps the whole default body for the single-complaint view
   // without disturbing the nav/header/tab-bar chrome above it.
   let viewHtml = meta.viewHtml;
+  if (match.kind === "operator-complaints") {
+    const op = OPERATORS_BY_ID.get(match.id);
+    const byId = new Map(op.complaints.map(c => [c.id, c.slug]));
+    // Newly extracted cases can precede the build-time slug-map update.
+    // Always give every server-rendered case card a real canonical link.
+    viewHtml = viewHtml.replace(
+      /(<div class="complaint" onclick="goComplaint\('[a-z0-9-]+','([^']+)'\)"[^>]*>[\s\S]*?<div class="ctitle">)([\s\S]*?)(<\/div>)/g,
+      (all, before, id, label, after) => {
+        if (!byId.has(id)) return all;
+        const href = `/complaints/${esc(byId.get(id))}`;
+        const anchor = label.startsWith("<a ")
+          ? label.replace(/href="[^"]*"/, `href="${href}"`)
+          : `<a href="${href}" style="color:inherit;text-decoration:none;">${label}</a>`;
+        return before + anchor + after;
+      }
+    );
+  }
+  // The interactive client still owns the tab state after hydration. The
+  // server HTML exposes links for navigation without JS, including crawlers.
+  viewHtml = viewHtml.replace(
+    /<button class="(tab-btn[^"]*)" onclick="setDetailTab\('([a-z0-9-]+)','(overview|complaints|reviews)'\)">(.*?)<\/button>/g,
+    (_, cls, id, tab, label) => `<a class="${cls}" href="/sportsbooks/${id}${tab === "overview" ? "" : "/" + tab}">${label}</a>`
+  );
+  // This navigation belongs only to the directory, not each detail page.
+  html = html.replace(/<!--CRAWL_LINKS:START-->[\s\S]*?<!--CRAWL_LINKS:END-->/, "");
+
   if (match.kind === "community-complaint") {
     const anchor = '<div class="section-title" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">';
     const anchorIdx = viewHtml.indexOf(anchor);
