@@ -1723,6 +1723,7 @@ const RELIABILITY_SCORE = {
 // KYC paragraph in each operator's profile, not as a separate badge state —
 // that's where the detail and the sourcing already live.
 const KYC_STANCE = {
+  "Moon Roll": "required",
   "Gamba": "conditional",
   "MadMarket": "required",
   "Sportmarket": "required",
@@ -2459,6 +2460,9 @@ function matchRealPath(pathname){
 // "Licence & jurisdiction" field — nothing here is lost, just not repeated
 // in the tag.
 const JURISDICTION_SHORT = {
+  "Dexsport": "Anjouan · ALSI-202508043-FI2",
+  "Moon Roll": "Anjouan · ALSI-202412032-FI2",
+  "1xBit": "Anjouan · ALSI-202409027-FI2",
   "22Bet": "Curaçao",
   "Gamba": "Anjouan",
   "Kings Game": "Anjouan",
@@ -2690,8 +2694,8 @@ const PAYOUT_TIME_SHORT = {
 "Kings Game":"Varies","Jack":"Varies",
 };
 
-// Published separately from the weighted score when no category ratings are available.
-const EDITORIAL_SCORES = { "22Bet": 5.5, "Double.com": 7.3, "BetWinner": 5.5, "Vave": 7.2, "KRALBET": 7.8, "Epicbet": 6.7, "BetLabel": 6.6, "Jasino": 6.5, "Gamba": 7, "MelBet": 5.5, "Reybets": 6.5, "Sweatbet": 6.5, "MadMarket": 8.4, "Sportmarket": 8.4, "Hexabet": 6.4, "Velwins": 6.9, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
+// Published separately from the weighted score when an editorial score is set.
+const EDITORIAL_SCORES = { "1xBit": 5, "Megapari": 6.7, "22Bet": 5.5, "Double.com": 7.3, "BetWinner": 5.5, "Vave": 7.2, "KRALBET": 7.8, "Epicbet": 6.7, "BetLabel": 6.6, "Jasino": 6.5, "Gamba": 7, "MelBet": 5.5, "Reybets": 6.5, "Sweatbet": 6.5, "MadMarket": 8.4, "Sportmarket": 8.4, "Hexabet": 6.4, "Velwins": 6.9, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
 
 function computeTrustScore(name){
   const b = TRUST_BREAKDOWN[name];
@@ -2699,6 +2703,7 @@ function computeTrustScore(name){
   const full = {...b, reputation: reputationScore(name)};
   let total = 0;
   for(const k in TRUST_CATEGORY_WEIGHTS) total += (full[k]||0) * TRUST_CATEGORY_WEIGHTS[k];
+  if(Object.hasOwn(EDITORIAL_SCORES, name)) return { breakdown: full, score: EDITORIAL_SCORES[name], editorial:true };
   return { breakdown: full, score: Math.round(total*10)/10 };
 }
 
@@ -2958,6 +2963,9 @@ function seedOperators(){
     // Temporarily unlisted: not a crypto-first operator.
     // ["KRALBET", "kralbet.com", null, null, null, null],
     ["Double.com","double.com",null,null,null,null],
+    ["Dexsport","dexsport.io",null,null,null,null],
+    ["Moon Roll","moonroll.io",null,null,null,null],
+    ["1xBit","1xbit.com",null,null,null,null],
     ["Vave","vave.com",null,null,null,null],
     ["BetWinner","betwinner.com",null,null,null,null],
     // Temporarily unlisted: not a crypto-first operator. Restore this row to relist.
@@ -3389,6 +3397,9 @@ let directoryData;
 let directoryLoad;
 // Source-backed directory facts for fields without a specific existing value.
 const DIRECTORY_VERIFIED_FACTS = {
+  "dexsport": {"sports":["Pre-match + live","https://dexsport.io/sports/","The operator lists pre-match and live sporting events."]},
+  "moon-roll": {"sports":["Pre-match + live","https://moonroll.io/","The operator lists pre-match and live sportsbook markets."]},
+  "1xbit": {"sports":["Sports betting","https://blog.1xbit.com/news/mexico-defeats-us-gold-cup-final","Operator’s coverage of football markets."]},
   "vega-bet": {"payout": ["Varies", "https://vega.bet/en/blog/vega-bet-withdrawal-time", "Depends on verification, payment method and network confirmations."]},
   "trustdice": {"payout": ["Targets 1h", "https://help.trustdice.win/en/articles/3357672-how-to-withdraw", "Operator target: within 1 hour; some withdrawals may take up to 48 hours."]},
   "reybets": {"sports": ["Pre-match", "https://reybets.com/en/sportsbook", "Pre-match markets previously observed on the operator’s sportsbook."]},
