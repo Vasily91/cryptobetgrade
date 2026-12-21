@@ -2459,6 +2459,7 @@ function matchRealPath(pathname){
 // "Licence & jurisdiction" field — nothing here is lost, just not repeated
 // in the tag.
 const JURISDICTION_SHORT = {
+  "22Bet": "Curaçao",
   "Gamba": "Anjouan",
   "Kings Game": "Anjouan",
   "Jack": "Curaçao",
@@ -2690,7 +2691,7 @@ const PAYOUT_TIME_SHORT = {
 };
 
 // Published separately from the weighted score when no category ratings are available.
-const EDITORIAL_SCORES = { "Double.com": 7.3, "BetWinner": 5.5, "Vave": 7.2, "KRALBET": 7.8, "Epicbet": 6.7, "BetLabel": 6.6, "Jasino": 6.5, "Gamba": 7, "MelBet": 5.5, "Reybets": 6.5, "Sweatbet": 6.5, "MadMarket": 8.4, "Sportmarket": 8.4, "Hexabet": 6.4, "Velwins": 6.9, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
+const EDITORIAL_SCORES = { "22Bet": 5.5, "Double.com": 7.3, "BetWinner": 5.5, "Vave": 7.2, "KRALBET": 7.8, "Epicbet": 6.7, "BetLabel": 6.6, "Jasino": 6.5, "Gamba": 7, "MelBet": 5.5, "Reybets": 6.5, "Sweatbet": 6.5, "MadMarket": 8.4, "Sportmarket": 8.4, "Hexabet": 6.4, "Velwins": 6.9, "Bookie.ag": 6.4, "Bitz.io": 4.1, "Trust Dice": 6.9, "Vega.bet": 5.9, "JB.COM": 7.2 };
 
 function computeTrustScore(name){
   const b = TRUST_BREAKDOWN[name];
@@ -2715,6 +2716,7 @@ const LOGO_OVERRIDES = {
 // the plain domain when present. Only operators with a supplied link are set;
 // everyone else falls back to their bare domain (see visitUrl()).
 const AFFILIATE_URLS = {
+  "22Bet": "https://che.fluxbrox.com/redirect.aspx?pid=203808&bid=1484&lpid=15",
   "BetLabel": "https://che.fluxbrox.com/redirect.aspx?pid=203808&bid=1650&lpid=1112",
   "Jasino": "https://jasino.to/?p=Jjg6",
   "DuckDice": "https://duckytower.com/dxqy8fk1k",
@@ -2951,6 +2953,7 @@ function seedOperators(){
     ["Jasino","jasino.com", null, null, null, null],
     ["Epicbet", "epicbet.com", null, null, null, null],
     ["BetLabel", "betlabel.com", null, null, null, null],
+    ["22Bet", "22bet.com", null, null, null, null],
     ["KRALBET", "kralbet.com", null, null, null, null],
     ["Double.com","double.com",null,null,null,null],
     ["Vave","vave.com",null,null,null,null],
