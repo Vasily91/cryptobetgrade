@@ -8,6 +8,7 @@ export const estimates = Object.freeze({
   "moonroll.io": "43K",
   "1xbit.com": "26.9K",
   "winz.io": "399.6K",
+  "yep.casino": "11.5K",
   "stake.com": "55.5M",
   "gamba.com": "616.2K",
   "bc.game": "3.3M",
@@ -82,6 +83,7 @@ export const estimates = Object.freeze({
 // Signed Previous Month Change from the same worldwide report. Do not mix periods.
 export const changePeriodId = "2026-11";
 export const monthlyChange = Object.freeze({
+  "yep.casino": 194.3,
   "1win.com": 10,
   "500.casino": 0.25,
   "96.com": 6.16,
@@ -159,7 +161,7 @@ export function escapeTrafficText(value){
 
 // Resolve verified report domains separately from existing operator/logo keys.
 const reportDomains = Object.freeze({ "razedcasino.com": "razed.com", "cryptorino.com": "cryptorino.io" });
-const checkedDec21 = new Set(["22bet.com","betwinner.com","vave.com","moonroll.io","1xbit.com","winz.io"]);
+const checkedDec21 = new Set(["22bet.com","betwinner.com","vave.com","moonroll.io","1xbit.com","winz.io","yep.casino"]);
 const checkedDec10 = new Set(["razed.com", "reybets.com", "melbet.com", "cryptorino.io", "jasino.com"]);
 
 export function trafficSourceDomain(domain){
