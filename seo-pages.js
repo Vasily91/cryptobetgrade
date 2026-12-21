@@ -462,7 +462,9 @@ function faqJsonLd(op) {
   const qas = [];
   qas.push({
     q: `Is ${op.name} safe and trustworthy?`,
-    a: op.scoreSource === "editorial"
+    a: op.id === "sportmarket"
+      ? `CryptoBetGrade rates ${op.name} ${op.score.toFixed(1)}/10. The Trust Score is not a guarantee of payouts.`
+      : op.scoreSource === "editorial"
       ? `CryptoBetGrade gives ${op.name} an editorial score of ${op.score.toFixed(1)}/10. It is not a weighted score or a guarantee of payouts.`
       : typeof op.score === "number" && !Number.isNaN(op.score)
       ? `CryptoBetGrade rates ${op.name} ${op.score.toFixed(1)}/10 (${op.gradeLabel}), based on licensing, payout reliability, KYC practice, complaint record and terms fairness — see the full sourced breakdown on this page.`
@@ -891,13 +893,13 @@ export async function renderSeoPage(match, env, request) {
 <meta property="og:title" content="${esc(meta.title)}">
 <meta property="og:description" content="${esc(meta.description)}">
 <meta property="og:url" content="${canonical}">
-<meta property="og:image" content="${SITE_URL}/og-image.png">
+<meta property="og:image" content="${SITE_URL}/og-cryptobetgrade.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(meta.title)}">
 <meta name="twitter:description" content="${esc(meta.description)}">
-<meta name="twitter:image" content="${SITE_URL}/og-image.png">
+<meta name="twitter:image" content="${SITE_URL}/og-cryptobetgrade.png">
 ${jsonLdBlocks}
 </head>`;
 

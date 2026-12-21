@@ -45,6 +45,8 @@ export default {
     // Retired / malformed URLs -> 301 to the closest live page (keeps old
     // links and Search Console 404s tidy).
     const REDIRECTS = {
+      "/complaints/legzo-casino-5162-eur-funds-locked-review-2": "/complaints/legzo-casino-5162-eur-funds-locked-review",
+      "/complaints/legzo-casino-50-eur-funds-locked-review-2": "/complaints/legzo-casino-50-eur-funds-locked-review",
       "/complaints/roobet-eur-1300-account-blocked-no-explanation": "/complaints/roobet-1300-eur-account-blocked-restricted-pending-review",
       "/complaints/roobet-250000-usd-withdrawal-held-for-review": "/complaints/roobet-250000-usd-withdrawal-delayed-stuck",
       "/sportsbooks/": "/",
