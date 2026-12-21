@@ -3124,7 +3124,7 @@ function complaintStats(op){
 /* new invented metric; "—" / "Varies" is used wherever the underlying text  */
 /* doesn't cleanly reduce to a short value.                                  */
 // Standalone editorial payout ratings do not change the overall Trust Score.
-const DIRECTORY_PAYOUT_RATINGS = {"trustdice":8,"velwins":7,"gamba":8};
+const DIRECTORY_PAYOUT_RATINGS = {"trustdice":8,"velwins":7,"gamba":8,"vega-bet":6,"jb-com":7,"hexabet":7,"reybets":7,"jasino":7,"betlabel":7,"vave":8,"betwinner":7,"sweatbet":7,"melbet":7,"bookie-ag":8,"bitz-io":5};
 function reliabilityInfo(op){
   const s = DIRECTORY_PAYOUT_RATINGS[op.id] ?? op.breakdown?.payout ?? null;
   if(s===null || s===undefined) return { score:null, label:"—", cls:"rel-none", bar:"" };
