@@ -2816,6 +2816,8 @@ const AFFILIATE_URLS = {
   "BetAnything": "https://record.masteraffiliates.eu/_6MtWymiah3Rc2ijwkygES2Nd7ZgqdRLk/1/"
 };
 
+// Temporarily unlisted operators retain their public complaint records.
+const DIRECTORY_UNLISTED = new Set(["Epicbet"]);
 function seedOperators(){
   const seed = [
     // name, logoDomain, deposits24h, uaw24h, balance, rank
@@ -2990,6 +2992,7 @@ function seedOperators(){
     return {
       id: OPERATOR_ID_OVERRIDES[name] || slug(name),
       name, type,
+      ...(DIRECTORY_UNLISTED.has(name) ? { directoryHidden: true } : {}),
       logoDomain: domain, logoData: LOGO_OVERRIDES[name] || null,
       officialUrl: "", affiliateUrl: AFFILIATE_URLS[name] || "",
       grade: null, score: trust.score,
@@ -3121,7 +3124,7 @@ function complaintStats(op){
 /* new invented metric; "—" / "Varies" is used wherever the underlying text  */
 /* doesn't cleanly reduce to a short value.                                  */
 // Standalone editorial payout ratings do not change the overall Trust Score.
-const DIRECTORY_PAYOUT_RATINGS = {"trustdice":8,"velwins":7};
+const DIRECTORY_PAYOUT_RATINGS = {"trustdice":8,"velwins":7,"gamba":8};
 function reliabilityInfo(op){
   const s = DIRECTORY_PAYOUT_RATINGS[op.id] ?? op.breakdown?.payout ?? null;
   if(s===null || s===undefined) return { score:null, label:"—", cls:"rel-none", bar:"" };
@@ -3275,7 +3278,7 @@ function render(){
   normalizeOperators();
   renderAdminBar();
   const pathMatch = matchRealPath(location.pathname);
-  if(pathMatch && findOp(pathMatch.opId)){
+  if(pathMatch && findOp(pathMatch.opId) && (!findOp(pathMatch.opId).directoryHidden || pathMatch.tab === "complaints")){
     if(pathMatch.opId !== lastDetailOpId) detailTab = "overview";
     lastDetailOpId = pathMatch.opId;
     detailTab = pathMatch.tab;
@@ -3286,7 +3289,7 @@ function render(){
   }
   const hash = location.hash || "#/";
   const m = hash.match(/^#\/operator\/([^\/]+)(?:\/complaint\/([^\/]+))?$/);
-  if(m && findOp(decodeURIComponent(m[1]))){
+  if(m && findOp(decodeURIComponent(m[1])) && (!findOp(decodeURIComponent(m[1])).directoryHidden || m[2])){
     const opId = decodeURIComponent(m[1]);
     const complaintId = m[2] ? decodeURIComponent(m[2]) : null;
     if(opId !== lastDetailOpId) detailTab = "overview";
@@ -3457,7 +3460,8 @@ function renderList(){
   const hadFocus = document.activeElement === searchEl;
   const selStart = searchEl ? searchEl.selectionStart : null;
   const selEnd = searchEl ? searchEl.selectionEnd : null;
-  let rows = state.operators.filter(o => o.name.toLowerCase().includes(q) || (o.logoDomain || "").toLowerCase().includes(q));
+  const listedOperators = state.operators.filter(o => !o.directoryHidden);
+  let rows = listedOperators.filter(o => o.name.toLowerCase().includes(q) || (o.logoDomain || "").toLowerCase().includes(q));
 
   const f = state.listFilters;
   if(f.kyc.length) rows = rows.filter(o => f.kyc.includes(kycStanceOf(o.name)));
@@ -3490,7 +3494,7 @@ function renderList(){
       <div class="sportsbooks-heading"><div class="sportsbooks-heading-line"><h1>Crypto sportsbooks</h1><span class="sportsbooks-count">${rows.length} ${rows.length===1?"sportsbook":"sportsbooks"} found</span></div><p>Compare crypto sportsbooks by Trust Score, estimated website visits and key terms.</p></div>
       <div class="list-controls">
         <div class="search"><svg class="sportsbooks-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="searchBox" aria-label="Search crypto sportsbooks" placeholder="Search crypto sportsbooks…" value="${cbgEscape(rawQ)}" oninput="state.listPage=1;renderList()"></div>
-        <span class="result-count">${rows.length} of ${state.operators.length} shown</span>
+        <span class="result-count">${rows.length} of ${listedOperators.length} shown</span>
         <div style="position:relative;">
           <button type="button" class="filter-btn ${activeFilterCount?"has-active":""}" aria-expanded="${state.filterPanelOpen}" aria-controls="directoryFilters" onclick="toggleFilterPanel()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="4 4 20 4 14 12 14 19 10 21 10 12 4 4"></polygon></svg>
@@ -3669,7 +3673,7 @@ function renderDetail(id){
                  </div>`
             }
           </div>
-          ${!editing && visitUrl(op) ? `<div class="profile-visit-wrap"><a href="${visitUrl(op)}" target="_blank" rel="${op.type === 'Betting broker' && !op.affiliateUrl ? 'noopener noreferrer' : 'sponsored noopener nofollow'}" class="btn profile-visit-btn">${op.type === 'Betting broker' ? 'Visit broker' : 'Visit sportsbook'} ↗</a></div>` : ""}
+          ${!editing && !op.directoryHidden && visitUrl(op) ? `<div class="profile-visit-wrap"><a href="${visitUrl(op)}" target="_blank" rel="${op.type === 'Betting broker' && !op.affiliateUrl ? 'noopener noreferrer' : 'sponsored noopener nofollow'}" class="btn profile-visit-btn">${op.type === 'Betting broker' ? 'Visit broker' : 'Visit sportsbook'} ↗</a></div>` : ""}
         </div>
       </div>
 
@@ -3781,10 +3785,10 @@ function renderDetail(id){
       ` : ""}
 
       <div class="tab-bar">
-        <button class="tab-btn ${detailTab==='overview'?'active':''}" onclick="setDetailTab('${id}','overview')">Overview</button>
+        ${op.directoryHidden ? "" : `<button class="tab-btn ${detailTab==='overview'?'active':''}" onclick="setDetailTab('${id}','overview')">Overview</button>`}
         <button class="tab-btn ${detailTab==='complaints'?'active':''}" onclick="setDetailTab('${id}','complaints')">Complaints${op.complaints.length?` (${op.complaints.length})`:""}</button>
-        <button class="tab-btn ${detailTab==='reviews'?'active':''}" onclick="setDetailTab('${id}','reviews')">Reviews</button>
-        <button class="tab-btn ${detailTab==='analytics'?'active':''}" onclick="setDetailTab('${id}','analytics')">Analytics</button>
+        ${op.directoryHidden ? "" : `<button class="tab-btn ${detailTab==='reviews'?'active':''}" onclick="setDetailTab('${id}','reviews')">Reviews</button>`}
+        ${op.directoryHidden ? "" : `<button class="tab-btn ${detailTab==='analytics'?'active':''}" onclick="setDetailTab('${id}','analytics')">Analytics</button>`}
       </div>
       <div class="tab-panel">
         ${detailTab==="overview" ? renderOverviewTab(op, id, editing, {keyPros, keyCons, checklist, sidebar, bottomStats, breakdownLabels, escAttr, checkIcon, xIcon}) : ""}

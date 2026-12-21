@@ -13,7 +13,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.join(__dirname, "..");
 const DATA = JSON.parse(fs.readFileSync(path.join(root, "data.json"), "utf8"));
 
-const entries = DATA.operators.map(op => `{name:${JSON.stringify(op.name)}, id:${JSON.stringify(op.id)}}`);
+const listed = DATA.operators.filter(op => !op.directoryHidden);
+const entries = listed.map(op => `{name:${JSON.stringify(op.name)}, id:${JSON.stringify(op.id)}}`);
 
 // Wrap at a readable width (matches the hand-authored file's look) rather
 // than one operator per line or one giant line.
@@ -51,4 +52,4 @@ ${END}`;
 
 const patched = html.slice(0, startIdx) + block + html.slice(endIdx + END.length);
 fs.writeFileSync(dashboardPath, patched);
-console.log(`index.html patched: ${DATA.operators.length} operators in HERO_SEARCH_OPERATORS.`);
+console.log(`index.html patched: ${listed.length} operators in HERO_SEARCH_OPERATORS.`);

@@ -10,7 +10,7 @@ const validDomains = new Set(operators.map(o=>trafficSourceDomain(o.logoDomain))
 for (const [domain, value] of Object.entries(estimates)){
   if (!validDomains.has(domain) || visitsNumber(value) === null) throw new Error("Invalid traffic entry: " + domain);
 }
-const rows = operators.map(o => ({...o, sourceDomain:trafficSourceDomain(o.logoDomain), value:operatorTrafficEstimate(o.logoDomain), combined:combinedTraffic(o.logoDomain)}));
+const rows = operators.filter(o => !o.directoryHidden).map(o => ({...o, sourceDomain:trafficSourceDomain(o.logoDomain), value:operatorTrafficEstimate(o.logoDomain), combined:combinedTraffic(o.logoDomain)}));
 rows.sort((a,b)=>(visitsNumber(b.value)??-1)-(visitsNumber(a.value)??-1) || a.name.localeCompare(b.name));
 const ranks = new Map(rows.filter(o=>o.value!==null).map((o,i)=>[o.id,i+1]));
 const covered = ranks.size, total = rows.reduce((sum,o)=>sum+(visitsNumber(o.value) ?? 0),0);

@@ -42,7 +42,7 @@ function cryptoShortOf(op) {
   return count ? `${count}+ coins` : undefined;
 }
 
-const withScore = DATA.operators.filter(op => typeof op.score === "number");
+const withScore = DATA.operators.filter(op => !op.directoryHidden && typeof op.score === "number");
 if (!withScore.length) {
   console.error("No operators with a numeric score in data.json — aborting.");
   process.exit(1);
