@@ -205,22 +205,7 @@ const OPERATOR_REVIEW_NOTES = {
       ]
     ]
   ],
-  "bets-io": [
-    "Bets.io Review: Withdrawals, KYC & Complaints",
-    "A look at Bets.io withdrawal reviews, identity checks and public complaints, including a reported 4 BTC payout and disputed account closures.",
-    "What do Bets.io’s withdrawal complaints show?",
-    "The outcomes differ. A 4 BTC withdrawal was reported paid after a public complaint. In a separate account-closure dispute, AskGamblers accepted the operator’s position and the eligible deposit was returned. Neither case tells us how long a future withdrawal will take.",
-    [
-      [
-        "/complaints/bets-io-4-btc-funds-locked-review",
-        "4 BTC withdrawal case"
-      ],
-      [
-        "/complaints/bets-io-balance-confiscated",
-        "Account-closure case"
-      ]
-    ]
-  ],
+  "bets-io": ["Bets.io Review: Withdrawals, KYC & Complaints", "Bets.io withdrawal review with sourced cases: a player confirmed part of a payout after an account lock, while another basketball dispute closed without a public receipt.", "Bets.io: What the payout records show", "", []],
   "500casino": [
     "500Casino (CSGO500) Review: Payouts & Disputes",
     "Is CSGO500 the same as 500Casino? See the brand history and compare a reported €24,000 payout with a rejected account-freeze complaint.",
@@ -237,22 +222,7 @@ const OPERATOR_REVIEW_NOTES = {
       ]
     ]
   ],
-  "shuffle": [
-    "Shuffle Casino Review: Withdrawals & Sportsbook Complaints",
-    "Read Shuffle’s withdrawal and sportsbook complaint history, including a resolved $20,000 case and an unresolved $12,859 winnings dispute.",
-    "What does the Shuffle Casino complaint record show?",
-    "A roughly $20,000 withdrawal dispute was marked resolved. A separate $12,859 sportsbook winnings dispute was marked unresolved. The case records show what the players and operator reported and distinguish a complaint status from evidence of payment.",
-    [
-      [
-        "/complaints/shuffle-20000-usd-funds-locked-review",
-        "$20,000 withdrawal case"
-      ],
-      [
-        "/complaints/shuffle-12859-usd-winnings-confiscated",
-        "$12,859 sportsbook case"
-      ]
-    ]
-  ],
+  "shuffle": ["Shuffle Casino Review: Withdrawals, KYC & Complaints", "Compare Shuffle’s public withdrawal cases, including a compliance hold marked resolved and a separate $12,859 sportsbook dispute that stayed unresolved.", "Shuffle: What happened after verification?", "", []],
   "sportbet-one": [
     "Sportbet.one Review: Licensing, Restrictions & Complaints",
     "See the licence Sportbet.one lists, why it is not proof of local authorisation, and what public reports say about held deposits and voided bets.",
@@ -285,34 +255,77 @@ const OPERATOR_REVIEW_NOTES = {
       ]
     ]
   ],
+  "chancer": ["Chancer Casino Review: Operator, Licence & Payout Evidence", "Chancer’s operator name differs across published sources, and our archive has no sourced case that establishes its payout record. See what we could verify.", "Chancer: What is verified?", "", []],
+  "lucky-block": ["Lucky Block Casino Review: Withdrawals, KYC & Complaints", "In one Lucky Block account-closure dispute, the player confirmed receiving 9,500 USDT back, while the winnings remained disputed. See the evidence and separate sports cases.", "Lucky Block: A deposit refund is not a full payout", "", []],
+};
+
+const REVIEW_AT_A_GLANCE = {
+  "bets-io": [
+    [
+      "Account access and payout are separate. One player regained access after a provider-side issue and confirmed receiving the first part of the withdrawal. The public record does not confirm the rest.",
+      "/complaints/bets-io-1200-gbp-balance-account-access-restricted-dispute",
+      "Read the partial-payout case"
+    ],
+    [
+      "A 7,200 USDT basketball settlement dispute was closed by Casino Guru after the player marked it resolved. The public record does not confirm receipt.",
+      "/complaints/bets-io-7200-usdt-bet-settlement-balance-adjustment-dispute",
+      "Read the basketball settlement case"
+    ]
+  ],
+  "shuffle": [
+    [
+      "A player reported a roughly $20,000 withdrawal hold after identity checks. AskGamblers marked it resolved, but its public thread does not show a payout confirmation.",
+      "/complaints/shuffle-20000-usd-funds-locked-review",
+      "Read the compliance-hold case"
+    ],
+    [
+      "In a separate $12,859 sportsbook dispute, the player said verification was approved before winnings were confiscated. Shuffle disputed the account activity; AskGamblers lists the complaint as unresolved.",
+      "/complaints/shuffle-12859-usd-winnings-confiscated",
+      "Read the sportsbook dispute"
+    ]
+  ],
   "chancer": [
-    "Chancer Casino Review: Operator, Licence Claims & KYC",
-    "Our Chancer review looks at conflicting reports about the operator, licensing claims and identity-check terms, and explains what we could not verify.",
-    "What could we verify about Chancer Casino?",
-    "Public sources give conflicting names for the company behind Chancer. The licence cited by third-party reviews should be checked against the exact operator and domain. We do not have a sourced complaint in this profile, which does not establish a payout record.",
-    []
+    [
+      "Published sources disagree on the name of the operator. They cite an Anjouan licence, but we have not independently confirmed the exact company and domain for that licence.",
+      "https://anjouangaming.com/license-register/",
+      "Check the official licence register"
+    ],
+    [
+      "We have no sourced Chancer case in our archive. That does not establish payout reliability or show whether identity checks delayed a withdrawal.",
+      "/methodology",
+      "See how we assess payout evidence"
+    ]
   ],
   "lucky-block": [
-    "Lucky Block Casino Review: KYC & Sportsbook Complaints",
-    "Compare Lucky Block’s sportsbook complaints, including accounts reportedly closed after KYC and a case where an offered refund did not resolve the winnings dispute.",
-    "What did players report about Lucky Block’s sportsbook?",
-    "Several publicly sourced reports describe account closures or disputed balances after sports betting. In one case involving about $27,444, a deposit refund was offered; the winnings remained disputed. An offer is not evidence that the payment was received.",
     [
-      [
-        "/complaints/lucky-block-27444-usd-balance-confiscated",
-        "$27,444 account-closure case"
-      ],
-      [
-        "/complaints/lucky-block-1300-usd-balance-confiscated",
-        "$1,300 sportsbook case"
-      ]
+      "The player reported a 27,444 USDT withdrawal dispute and publicly confirmed receiving 9,500 USDT back. The remaining balance was still disputed; Lucky Block alleged multiple accounts and the player disputed the allegation.",
+      "/complaints/lucky-block-27444-usd-balance-confiscated",
+      "Read the confirmed deposit refund"
+    ],
+    [
+      "In a separate $1,300 sports case, the player reported closure after identity checks. Casino Guru declined to rule on the sports-betting investigation. There is no public receipt.",
+      "/complaints/lucky-block-1300-usd-balance-confiscated",
+      "Read the separate sportsbook complaint"
     ]
   ]
 };
 
+function reviewAtAGlanceHtml(op) {
+  const items = REVIEW_AT_A_GLANCE[op.id];
+  if (!items) return "";
+  const heading = OPERATOR_REVIEW_NOTES[op.id][2];
+  return `<section class="sidebar-box" aria-labelledby="review-at-a-glance" style="margin:0 0 16px;">
+    <h2 id="review-at-a-glance" style="margin:0 0 8px;font-size:17px;">${esc(heading)}</h2>
+    <ul class="overview-text" style="padding-inline-start:20px;margin:0;">
+      ${items.map(([point,href,label]) => `<li style="margin:0 0 6px;">${esc(point)} <a href="${esc(href)}" style="text-decoration:underline;">${esc(label)}</a>.</li>`).join("")}
+    </ul>
+  </section>`;
+}
+const OVERVIEW_HEADING = '<div class="section-title" style="margin-top:0;">Overview</div>';
+
 function operatorReviewNoteHtml(op) {
   const note = OPERATOR_REVIEW_NOTES[op.id];
-  if (!note) return "";
+  if (!note || REVIEW_AT_A_GLANCE[op.id]) return "";
   const [, , question, answer, sources] = note;
   const links = [...sources, ["/sportsbooks/" + op.id + "/complaints", op.name + " complaints"]];
   return `<section class="wrap" aria-labelledby="operator-review-note" style="margin-block:0 24px;">
@@ -922,6 +935,15 @@ ${jsonLdBlocks}
   // tags swaps the whole default body for the single-complaint view
   // without disturbing the nav/header/tab-bar chrome above it.
   let viewHtml = meta.viewHtml;
+  const profile = (match.kind === "operator" || match.kind === "operator-complaints" || match.kind === "operator-reviews")
+    ? OPERATORS_BY_ID.get(match.id) : null;
+  const highlights = profile ? reviewAtAGlanceHtml(profile) : "";
+  if (match.kind === "operator" && highlights) {
+    viewHtml = viewHtml.replace(OVERVIEW_HEADING, OVERVIEW_HEADING + highlights);
+  }
+  const highlightsTemplate = highlights
+    ? `<template id="cbg-review-summary" data-operator="${esc(profile.id)}">${highlights}</template>` : "";
+
   if (match.kind === "operator-complaints") {
     const op = OPERATORS_BY_ID.get(match.id);
     const byId = new Map(op.complaints.map(c => [c.id, c.slug]));
@@ -959,7 +981,7 @@ ${jsonLdBlocks}
   }
   html = html.replace(
     '<div class="wrap" id="view"></div>',
-    `${operatorRouteGuideHtml(match)}<div class="wrap" id="view">${viewHtml}</div>${match.kind === "operator" ? operatorReviewNoteHtml(OPERATORS_BY_ID.get(match.id)) : ""}`
+    `${operatorRouteGuideHtml(match)}<div class="wrap" id="view">${viewHtml}</div>${highlightsTemplate}${match.kind === "operator" ? operatorReviewNoteHtml(OPERATORS_BY_ID.get(match.id)) : ""}`
   );
 
   // Splice in the live, visitor-submitted complaints list for the normal
