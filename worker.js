@@ -24,7 +24,7 @@ const MAGIC_LINK_MINUTES = 15;
 // complaints, /complaints/{slug}. See seo-pages.js for why these exist and
 // how they're generated/kept in sync with dashboard.html.
 // ---------------------------------------------------------------------
-import { matchSeoRoute, renderSeoPage } from "./seo-pages.js";
+import { isUnlistedOperatorPage, matchSeoRoute, renderSeoPage } from "./seo-pages.js";
 
 export default {
   async fetch(request, env, ctx) {
@@ -66,6 +66,12 @@ export default {
 
     const seoMatch = matchSeoRoute(url.pathname);
     if (seoMatch) {
+      if (isUnlistedOperatorPage(seoMatch)) {
+        return new Response(null, {
+          status: 302,
+          headers: { Location: url.origin + "/dashboard", "Cache-Control": "no-store" },
+        });
+      }
       try {
         const rendered = await renderSeoPage(seoMatch, env, request);
         if (rendered) {

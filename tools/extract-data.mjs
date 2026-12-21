@@ -224,7 +224,8 @@ const out = {
     const stats = sandbox.complaintStats(op);
 
     fakeLocation.hash = `#/operator/${op.id}`;
-    sandbox.render();
+    if (op.directoryHidden) sandbox.setDetailTab(op.id, "overview");
+    else sandbox.render();
     const overviewHtml = viewHtml();
     let reviewsHtml;
     if (op.editorialReview) {
@@ -262,6 +263,7 @@ const out = {
       id: op.id,
       name: op.name,
       type: op.type,
+      ...(op.directoryHidden ? { directoryHidden: true } : {}),
       score: op.score,
       ...(op.scoreSource ? { scoreSource: op.scoreSource } : {}),
       gradeLabel: grade.label,

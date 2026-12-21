@@ -39,8 +39,10 @@ const STATIC_URLS = [
 
 const urls = [...STATIC_URLS];
 for (const op of DATA.operators) {
-  urls.push({ loc: `https://cryptobetgrade.com/sportsbooks/${op.id}`, changefreq: "weekly", priority: "0.8" });
-  urls.push({ loc: `https://cryptobetgrade.com/sportsbooks/${op.id}/reviews`, changefreq: "weekly", priority: "0.6" });
+  if (!op.directoryHidden) {
+    urls.push({ loc: `https://cryptobetgrade.com/sportsbooks/${op.id}`, changefreq: "weekly", priority: "0.8" });
+    urls.push({ loc: `https://cryptobetgrade.com/sportsbooks/${op.id}/reviews`, changefreq: "weekly", priority: "0.6" });
+  }
   if (op.complaints.length) {
     urls.push({ loc: `https://cryptobetgrade.com/sportsbooks/${op.id}/complaints`, changefreq: "weekly", priority: "0.7" });
   }

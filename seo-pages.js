@@ -844,7 +844,13 @@ function reviewsHtmlBlocks(rows, operatorName) {
 // metadata + the pre-rendered view content.
 // ---------------------------------------------------------------------
 
+export function isUnlistedOperatorPage(match) {
+  return (match.kind === "operator" || match.kind === "operator-reviews")
+    && OPERATORS_BY_ID.get(match.id)?.directoryHidden === true;
+}
+
 export async function renderSeoPage(match, env, request) {
+  if (isUnlistedOperatorPage(match)) return null;
   // "community-complaint" needs a live D1 fetch (the specific thread) to
   // build its meta/title/description, so it can't go through metaFor's
   // synchronous data.json-only lookup like every other kind.
