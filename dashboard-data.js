@@ -900,7 +900,7 @@ const PROFILE_SIDEBAR = {
     launched: "2024",
     welcomeBonus: "100% house-edge rakeback on first $1,000 wagered",
     minDeposit: "~$5 in crypto (sources cite $3-$20)",
-    cryptocurrencies: "20+ coins incl. BTC, ETH, SOL, USDT, USDC, XRP, ADA; no fiat",
+    cryptocurrencies: "30+ cryptocurrencies (operator-stated), including BTC, ETH, SOL, USDT, USDC, XRP and ADA",
     source: "rakebit.com, ccn.com, bitcoin.com, casinosblockchain.io", checked: "2026-08-22"
   },
   "Fresh Casino": {
@@ -3037,8 +3037,8 @@ const COMPANY_INFO = {
     ownership: { parent: "Perfect Storm B.V. (Curaçao)", jurisdiction: "Curaçao Gaming Control Board licence OGL/2024/1354/0882 (an earlier licence, #8048/JAZ2021-088, was cited under the pre-2023 master-licence regime)", related: "500Play (500play.com) — same operator, Perfect Storm B.V." }
   },
   "Rakebit": {
-    overview: "Rakebit is a crypto-only casino and sportsbook launched in 2024, licensed by the Anjouan Gaming Board (Union of Comoros). Its beneficial owner is reported by compliance outlet Fintelegram to be Konstantin Katsev, a former co-founder of the now-closed TrueFlip.io casino; the operating company itself changed hands from Innovex Tech Holdings Ltd to Nile King Media LTD in early 2026, per the Anjouan public register — a recent ownership transfer worth noting rather than treating as settled history.",
-    ownership: { parent: "Nile King Media LTD (as of ~Feb 2026; previously Innovex Tech Holdings Ltd)", jurisdiction: "Anjouan Gaming Board, Union of Comoros (licence ALSI-202602030-FI2, issued Feb 2026; an earlier licence number is cited for the pre-transfer operator — unconfirmed pending a direct registry check)", related: "" }
+    overview: "Rakebit is a crypto casino and sportsbook launched in 2024. The Anjouan public licence register lists Nile King Media Ltd as the licensed operator for rakebit.com. The individual beneficial ownership has not been independently verified.",
+    ownership: { parent: "Nile King Media Ltd (registration no. 16272, Anjouan)", jurisdiction: "Anjouan Gaming, Union of Comoros (licence ALSI-202602030-FI2; listed valid in the public register, issued 18 February 2026, expiry 17 February 2027; checked 23 December 2026).", related: "" }
   },
   "Fresh Casino": {
     overview: "Fresh Casino is an online casino accepting both fiat and cryptocurrency, established in 2018 and operated by Galaktika N.V. under a Curaçao gambling licence. It's one of a large group of sister brands under the same corporate umbrella — several others (Jet Casino, Starda Casino, Sol Casino, 1Go Casino, Legzo Casino, Irwin Casino) are also listed in this database; casino.guru describes the wider group as covering roughly 19 casino brands in total.",
