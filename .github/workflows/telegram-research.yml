@@ -1,15 +1,15 @@
-name: Announce new Research on Telegram
+name: Announce CryptoBetGrade news on Telegram
 'on':
   push:
     branches: [main, ops/telegram-research-announcements]
-    paths: [research.html, sitemap.xml, .github/workflows/telegram-research.yml]
+    paths: [research.html, sitemap.xml, complaints-index.json, .github/workflows/telegram-research.yml]
 permissions: {}
 jobs:
   announce:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - name: Check for newly published Research and announce it
+      - name: Check deployed Research and complaint updates, then announce news
         env:
           BOT_TOKEN: ${{ github.ref == 'refs/heads/main' && secrets.CRYPTOBETGRADE_BOT || '' }}
         run: |
@@ -32,6 +32,75 @@ jobs:
               return sorted((links(after_index) - links(before_index)) &
                             (urls(after_sitemap) - urls(before_sitemap)))
 
+          def complaint_rows(index):
+              rows = json.loads(index)["items"]
+              by_id = {}
+              for row in rows:
+                  key = row["id"]
+                  if key in by_id:
+                      raise ValueError("Duplicate complaint ID")
+                  if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", row["slug"]):
+                      raise ValueError("Invalid complaint slug")
+                  by_id[key] = row
+              return by_id
+
+          def stable_text(value):
+              # Routine "as checked on" date refreshes are not news.
+              value = re.sub(r"\s+as checked on [A-Za-z]+ \d{1,2}, \d{4}\.?", "", str(value or ""), flags=re.I)
+              return re.sub(r"[^a-z0-9]+", " ", value.lower()).strip()
+
+          def outcome_key(row):
+              return (row.get("caseState"), stable_text(row.get("status")),
+                      stable_text(row.get("payoutOutcome")))
+
+          def complaint_changes(before_index, after_index):
+              old = complaint_rows(before_index)
+              new = complaint_rows(after_index)
+              added = [row for key, row in new.items() if key not in old]
+              updated = [row for key, row in new.items()
+                         if key in old and outcome_key(row) != outcome_key(old[key])]
+              # Only public additions and actual outcome changes, never deletions,
+              # ordinary title rewrites, amount fixes or routine date-only checks.
+              added.sort(key=lambda r: (r.get("caseState") == "open",
+                                        r.get("amountUsdApprox") or 0), reverse=True)
+              updated.sort(key=lambda r: (r.get("caseState") == "closed",
+                                          r.get("amountUsdApprox") or 0), reverse=True)
+              return added, updated
+
+          def short(value, length):
+              return " ".join(str(value or "").split())[:length]
+
+          def complaint_line(row, prefix):
+              # Do not echo allegations or names from the underlying complaint title.
+              label = short(row.get("operatorName"), 65)
+              amount = short(row.get("amount"), 45)
+              state = short(row.get("status"), 80)
+              url = SITE + "/complaints/" + row["slug"]
+              description = f"{prefix}: {label}"
+              if amount:
+                  description += f" | Reported amount: {amount}"
+              if state:
+                  description += f" | Case status: {state}"
+              return f"{description}\n{url}"
+
+          def complaint_message(added, updated):
+              if not added and not updated:
+                  return ""
+              lines = ["CryptoBetGrade complaint update",
+                       f"New records: {len(added)} | Updated outcomes: {len(updated)}",
+                       "These are reports from public sources, not findings of wrongdoing or proof of payment."]
+              selected = []
+              # Prefer one of each if available, then fill up to three.
+              for rows, label in ((added[:1], "New"), (updated[:1], "Updated"),
+                                  (added[1:], "New"), (updated[1:], "Updated")):
+                  for row in rows:
+                      if len(selected) == 3:
+                          break
+                      selected.append(row)
+                      lines.append(complaint_line(row, label))
+              lines.append(SITE + "/complaints")
+              return "\n\n".join(lines)
+
           def test():
               old = "/research-existing"
               new = "/research-release"
@@ -43,6 +112,18 @@ jobs:
               assert not candidates(index(old), index(old, new), sitemap(old), sitemap(old))
               assert not candidates(index(old), index(old), sitemap(old), sitemap(old))
               assert not candidates(index(old), index(old, "/sportsbooks/test"), sitemap(old), sitemap(old, "/sportsbooks/test"))
+
+              row = {"id":"a", "slug":"a", "operatorName":"Example",
+                     "caseState":"open","status":"Pending",
+                     "payoutOutcome":"No receipt confirmed as checked on December 21, 2026."}
+              index_json = lambda *rows: json.dumps({"items": rows})
+              same = {**row, "title":"renamed", "payoutOutcome":"No receipt confirmed as checked on December 22, 2026."}
+              closed = {**row, "caseState":"closed", "status":"Closed"}
+              added = {**row, "id":"b", "slug":"b"}
+              assert complaint_changes(index_json(row), index_json(same)) == ([], [])
+              assert complaint_changes(index_json(row), index_json()) == ([], [])
+              assert complaint_changes(index_json(row), index_json(closed, added)) == ([added], [closed])
+              assert complaint_message([added], [closed]).count(SITE + "/complaints/") == 2
 
           test()
           print("Selection tests passed.")
@@ -67,21 +148,22 @@ jobs:
           direct = urllib.request.build_opener(NoRedirect)
           raw_base = "https://raw.githubusercontent.com/Vasily91/cryptobetgrade"
           def load(url):
-              with direct.open(url, timeout=9) as response:
+              request = urllib.request.Request(url, headers={
+                  "User-Agent": "CryptoBetGrade-News/1.0", "Cache-Control": "no-cache"})
+              with direct.open(request, timeout=12) as response:
                   return response.read(2500000).decode("utf-8", "replace")
           def raw(sha, path):
               return load(f"{raw_base}/{sha}/{path}")
 
-          with ThreadPoolExecutor(max_workers=4) as pool:
+          with ThreadPoolExecutor(max_workers=6) as pool:
               files = list(pool.map(lambda p: raw(*p), [
                   (before, "research.html"), (after, "research.html"),
-                  (before, "sitemap.xml"), (after, "sitemap.xml")]))
-          paths = candidates(*files)
+                  (before, "sitemap.xml"), (after, "sitemap.xml"),
+                  (before, "complaints-index.json"), (after, "complaints-index.json")]))
+          paths = candidates(*files[:4])
+          added, updated = complaint_changes(*files[4:])
           if len(paths) > 3:
               sys.exit("More than three candidates; nothing sent.")
-          if not paths:
-              print("No new Research articles. Nothing sent.")
-              sys.exit(0)
 
           def article_title(page):
               m = re.search(r"<title\b[^>]*>(.*?)</title>", page, re.I | re.S)
@@ -104,30 +186,56 @@ jobs:
               if not expected_title or len(expected_title) > 280:
                   sys.exit("Invalid article title. Nothing sent.")
               pending.append((SITE + path, expected_title))
-          if not pending:
+          digest = complaint_message(added, updated)
+          if not pending and not digest:
+              print("No new Research or substantive complaint updates. Nothing sent.")
               sys.exit(0)
 
-          deadline = time.monotonic() + 155
-          while pending:
-              available = []
+          def canonical_matches(page, url):
+              for match in re.findall(r"<link\b[^>]*>", page, re.I):
+                  if re.search(r"""rel\s*=\s*["']canonical["']""", match, re.I):
+                      href = re.search(r"""href\s*=\s*["']([^"']+)["']""", match, re.I)
+                      if href and html.unescape(href.group(1)) == url:
+                          return True
+              return False
+
+          def deployment_ready():
               for url, title in pending:
-                  try:
-                      page = load(url)
-                      if article_title(page) == title and url in page:
-                          available.append((url, title))
-                  except (OSError, ValueError):
-                      pass
-              if len(available) == len(pending):
-                  break
+                  page = load(url)
+                  if article_title(page) != title or not canonical_matches(page, url):
+                      return False
+              if digest:
+                  current = complaint_rows(load(SITE + "/complaints-index.json"))
+                  for row in added + updated:
+                      live = current.get(row["id"])
+                      if not live or live["slug"] != row["slug"] or outcome_key(live) != outcome_key(row):
+                          return False
+                  # Check the actual linked cases as well as the downstream index.
+                  selected = (added[:1] + updated[:1] + added[1:] + updated[1:])[:3]
+                  for row in selected:
+                      url = SITE + "/complaints/" + row["slug"]
+                      if not canonical_matches(load(url), url):
+                          return False
+              return True
+
+          # Cloudflare deployments can take longer than the old 155-second window.
+          deadline = time.monotonic() + 600
+          while True:
+              try:
+                  if deployment_ready():
+                      break
+              except (OSError, ValueError, KeyError) as error:
+                  # Log only the exception class, never request credentials.
+                  print("Deployment check pending:", type(error).__name__)
               if time.monotonic() >= deadline:
-                  sys.exit("New Research is not visibly deployed. Nothing sent.")
-              time.sleep(8)
+                  sys.exit("New content is not visibly deployed. Nothing sent.")
+              time.sleep(20)
 
           token = os.environ.get("BOT_TOKEN", "")
           if not re.fullmatch(r"[0-9]+:[A-Za-z0-9_-]+", token):
               sys.exit("Telegram credential unavailable. Nothing sent.")
-          def send(url, title):
-              payload = json.dumps({"chat_id": CHANNEL, "text": f"New CryptoBetGrade Research\n\n{title}\n{url}"}).encode()
+          def send(message):
+              payload = json.dumps({"chat_id": CHANNEL, "text": message}).encode()
               request = urllib.request.Request(
                   "https://api.telegram.org/bot" + token + "/sendMessage",
                   data=payload, headers={"Content-Type": "application/json"})
@@ -141,7 +249,11 @@ jobs:
               return True
 
           for url, title in pending:
-              if not send(url, title):
+              if not send(f"New CryptoBetGrade Research\n\n{title}\n{url}"):
                   sys.exit("Telegram did not confirm delivery. Do not retry blindly.")
               print(f"Telegram confirmed announcement for {url}.")
+          if digest:
+              if not send(digest):
+                  sys.exit("Telegram did not confirm complaint update. Do not retry blindly.")
+              print(f"Telegram confirmed complaint update: {len(added)} new; {len(updated)} updated.")
           PY
